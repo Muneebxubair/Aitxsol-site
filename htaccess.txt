@@ -1,0 +1,29 @@
+# Send every visit to https://aitxsol.com (HTTPS, no www).
+RewriteEngine On
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://aitxsol.com%{REQUEST_URI} [L,R=301]
+
+# Branded page for missing URLs (the page is marked noindex).
+ErrorDocument 404 /404.html
+
+# Security headers (ignored harmlessly if mod_headers is unavailable).
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=15552000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always unset X-Powered-By
+  # Content-Security-Policy: enforcing. Checked with no violations in real Chrome
+  # (tests/csp_check.py) with reCAPTCHA loaded. Re-check after any change to scripts or fonts.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/ https://www.linkedin.com/embed/feed/; connect-src 'self' https://www.google.com/recaptcha/ https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+</IfModule>
+
+# Never serve secrets, logs, backups or source files, even if one lands in this folder by mistake.
+<FilesMatch "(^\.|\.(bak|old|orig|log|sql|py|sh|md)$|~$|^recaptcha-secret)">
+  Require all denied
+</FilesMatch>
+<Files "google7a9202405f52f89f.html">
+  Require all granted
+</Files>

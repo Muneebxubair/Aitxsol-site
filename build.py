@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Build index.html (home), team/index.html and sitemap.xml from src.html.
+Each output contains only its own page (one <h1>, one <main>).
+Add a page: add an entry to PAGES. Sitemap is generated from PAGES."""
+import re, os, datetime
+ROOT=os.path.dirname(os.path.abspath(__file__))
+SITE=os.environ.get('SITE_URL','https://aitxsol.com').rstrip('/')
+src=open(os.path.join(ROOT,'src.html')).read()
+TODAY=datetime.date.today().isoformat()
+
+def drop_main(t, open_tag):
+    i=t.index(open_tag); j=t.index('</main>',i)+len('</main>')
+    return (t[:i]+t[j:]).replace('\n\n\n','\n\n')
+
+ROUTE=re.compile(r"\(function\(\)\{\n  var home=document\.getElementById\('top'\).*?\n  route\(\);\n\}\)\(\);",re.S)
+HOME_JS="""(function(){
+  if(location.hash==='#team'){location.replace('/team/');return}
+  var h=location.hash;
+  function go(){var h=location.hash; if(h&&h!=='#top'){var el=document.getElementById(h.slice(1)); if(el)setTimeout(function(){el.scrollIntoView()},0)}}
+  window.addEventListener('hashchange',go); go();
+})();"""
+TEAM_JS="""(function(){
+  var l=document.querySelector('nav.main a[href="/team/"]'); if(l)l.setAttribute('aria-current','page');
+  window.scrollTo(0,0);
+})();"""
+
+home=drop_main(drop_main(src,'<main id="team-view" hidden>'),'<main id="jellies-view" hidden>')
+assert ROUTE.search(home); home=ROUTE.sub(lambda m:HOME_JS,home)
+
+t=drop_main(drop_main(src,'<main id="top" class="view-home">'),'<main id="jellies-view" hidden>')
+t=t.replace('<main id="team-view" hidden>','<main id="team-view">')
+assert ROUTE.search(t); t=ROUTE.sub(lambda m:TEAM_JS,t)
+for k in ['contact','engagement','process','services','values','work','staff-augmentation']: t=t.replace(f'href="#{k}"',f'href="/#{k}"')
+t=t.replace('href="#top"','href="/"')
+R=[("<title>AiTxSol – Where AI, IT and Technology become solutions</title>","<title>Our team – AiTxSol</title>"),
+('content="AiTxSol is a software, AI and customer support company. Honest estimates, visible progress, clear ownership and work built to a high standard."','content="Meet the people behind AiTxSol: our founder Muneeb Zubair and the architects, developers, DevOps, support and HR leads who work as one family."'),
+('<link rel="canonical" href="https://aitxsol.com/">','<link rel="canonical" href="https://aitxsol.com/team/">'),
+('<meta property="og:title" content="AiTxSol – Where AI, IT and Technology become solutions">','<meta property="og:title" content="Our team – AiTxSol">'),
+('<meta property="og:description" content="Software, AI and customer support delivered with honest estimates, visible progress and clear ownership.">','<meta property="og:description" content="Meet the founder and the go-to people in the AiTxSol family.">'),
+('<meta property="og:url" content="https://aitxsol.com/">','<meta property="og:url" content="https://aitxsol.com/team/">'),
+('<meta name="twitter:title" content="AiTxSol – Where AI, IT and Technology become solutions">','<meta name="twitter:title" content="Our team – AiTxSol">'),
+('<meta name="twitter:description" content="Software, AI and customer support delivered with honest estimates, visible progress and clear ownership.">','<meta name="twitter:description" content="Meet the founder and the go-to people in the AiTxSol family.">')]
+for a,b in R:
+    assert a in t,a[:60]; t=t.replace(a,b,1)
+
+
+# ---- Golden Jellies page ----
+J_JS="""(function(){
+  window.scrollTo(0,0);
+})();"""
+jp=drop_main(drop_main(src,'<main id="top" class="view-home">'),'<main id="team-view" hidden>')
+jp=jp.replace('<main id="jellies-view" hidden>','<main id="jellies-view">')
+assert ROUTE.search(jp); jp=ROUTE.sub(lambda m:J_JS,jp)
+for k in ['contact','engagement','process','services','values','work','staff-augmentation']: jp=jp.replace(f'href="#{k}"',f'href="/#{k}"')
+jp=jp.replace('href="#top"','href="/"')
+JR=[("<title>AiTxSol – Where AI, IT and Technology become solutions</title>","<title>Golden Jellies – AiTxSol</title>"),
+('content="AiTxSol is a software, AI and customer support company. Honest estimates, visible progress, clear ownership and work built to a high standard."','content="Golden Jellies: short, practical tips on software, AI and support from the AiTxSol team, shared on LinkedIn."'),
+('<link rel="canonical" href="https://aitxsol.com/">','<link rel="canonical" href="https://aitxsol.com/golden-jellies/">'),
+('<meta property="og:title" content="AiTxSol – Where AI, IT and Technology become solutions">','<meta property="og:title" content="Golden Jellies – AiTxSol">'),
+('<meta property="og:description" content="Software, AI and customer support delivered with honest estimates, visible progress and clear ownership.">','<meta property="og:description" content="Short, practical tips from the AiTxSol team, shared on LinkedIn.">'),
+('<meta property="og:url" content="https://aitxsol.com/">','<meta property="og:url" content="https://aitxsol.com/golden-jellies/">'),
+('<meta name="twitter:title" content="AiTxSol – Where AI, IT and Technology become solutions">','<meta name="twitter:title" content="Golden Jellies – AiTxSol">'),
+('<meta name="twitter:description" content="Software, AI and customer support delivered with honest estimates, visible progress and clear ownership.">','<meta name="twitter:description" content="Short, practical tips from the AiTxSol team, shared on LinkedIn.">')]
+for a_,b_ in JR:
+    assert a_ in jp,a_[:60]; jp=jp.replace(a_,b_,1)
+
+import ar as AR
+import re as _re
+def _twin(html, lang):
+    # Each post may carry data-urn-ar (its Arabic twin on LinkedIn). The Arabic page embeds the twin,
+    # the English page ignores it. Posts without data-urn-ar use the same post on both pages.
+    def fix(m):
+        art=m.group(0)
+        t=_re.search(r' data-urn-ar="([^"]*)"',art)
+        if not t: return art
+        art=art.replace(t.group(0),'')
+        if lang=='ar':
+            old=_re.search(r'data-urn="([^"]*)"',art).group(1)
+            art=art.replace(old,t.group(1))
+        return art
+    return _re.sub(r'<article class="jx"[\s\S]*?</article>',fix,html)
+jp_en=_twin(jp,'en'); jp_ar=_twin(jp,'ar')
+PAGES=[('/','index.html',AR.english_alternates(home,'home')),('/team/','team/index.html',AR.english_alternates(t,'team')),
+       ('/golden-jellies/','golden-jellies/index.html',AR.english_alternates(jp_en,'jellies')),
+       ('/ar/','ar/index.html',AR.arabic(home,'home')),('/ar/team/','ar/team/index.html',AR.arabic(t,'team')),
+       ('/ar/golden-jellies/','ar/golden-jellies/index.html',AR.arabic(jp_ar,'jellies'))]
+os.makedirs(os.path.join(ROOT,'ar','team'),exist_ok=True)
+os.makedirs(os.path.join(ROOT,'team'),exist_ok=True)
+os.makedirs(os.path.join(ROOT,'golden-jellies'),exist_ok=True)
+os.makedirs(os.path.join(ROOT,'ar','golden-jellies'),exist_ok=True)
+for path,f,html in PAGES: open(os.path.join(ROOT,f),'w').write(html)
+ALT={'/':'/ar/','/team/':'/ar/team/','/golden-jellies/':'/ar/golden-jellies/','/ar/':'/','/ar/team/':'/team/','/ar/golden-jellies/':'/golden-jellies/'}
+def entry(p):
+    en,arp=(p,ALT[p]) if not p.startswith('/ar/') else (ALT[p],p)
+    return (f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod>\n'
+            f'    <xhtml:link rel="alternate" hreflang="en" href="{SITE}{en}"/>\n'
+            f'    <xhtml:link rel="alternate" hreflang="ar" href="{SITE}{arp}"/>\n  </url>\n')
+urls=''.join(entry(p) for p,_,_ in PAGES)
+open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+urls+'</urlset>\n')
+open(os.path.join(ROOT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+
+# ---- 404 page (not in sitemap; served by ErrorDocument) ----
+NF_CSS="""
+.nf{background:var(--navy);color:var(--white);padding:104px 0 128px;position:relative;overflow:hidden}
+.nf .nfw{max-width:var(--wrap);margin:0 auto;padding:0 28px;position:relative;z-index:2}
+.nf .nf-code{color:var(--amber);font-weight:600;font-size:1rem;margin:0 0 14px}
+.nf h1{font-size:clamp(2.4rem,5vw,4rem);font-weight:700;max-width:14em;color:var(--white)}
+.nf p.lede{margin-top:22px;font-size:1.2rem;color:#D3D6DB;max-width:34em}
+.nf .actions{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.nf .ar-note{margin-top:34px;font-size:1rem;color:#D3D6DB}
+.nf .ar-note a{color:var(--white);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:640px){.nf{padding:64px 0 88px}}
+"""
+NF_MAIN='''<main id="top" class="view-404">
+  <section class="nf">
+    <div class="nfw">
+      <p class="nf-code">Error 404</p>
+      <h1>That page isn't here.</h1>
+      <p class="lede">The link may be out of date, or the address was typed a little differently. These will get you back on track.</p>
+      <div class="actions">
+        <a class="btn btn-amber" href="/">Back to home</a>
+        <a class="btn btn-light" href="/team/">Meet the team</a>
+        <a class="btn btn-light" href="/#contact">Talk to us</a>
+      </div>
+      <p class="ar-note" dir="rtl" lang="ar" style="text-align:left"><a href="/ar/" hreflang="ar">الصفحة غير موجودة. العودة إلى النسخة العربية</a></p>
+    </div>
+  </section>
+</main>'''
+nf=drop_main(drop_main(src,'<main id="team-view" hidden>'),'<main id="jellies-view" hidden>')
+nf=ROUTE.sub(lambda m:"(function(){})();",nf)
+i=nf.index('<main id="top" class="view-home">'); j=nf.index('</main>',i)+len('</main>')
+nf=nf[:i]+NF_MAIN+nf[j:]
+for k in ['contact','engagement','process','services','values','work','staff-augmentation']: nf=nf.replace(f'href="#{k}"',f'href="/#{k}"')
+nf=nf.replace('href="#top"','href="/"')
+nf=re.sub(r'<script type="application/ld\+json">.*?</script>\n?','',nf,flags=re.S)
+nf=re.sub(r'<link rel="(canonical|alternate)"[^>]*>\n?','',nf)
+nf=re.sub(r'<meta property="og:[^>]*>\n?|<meta name="twitter:[^>]*>\n?','',nf)
+nf=nf.replace('<meta name="robots" content="index, follow, max-image-preview:large">','<meta name="robots" content="noindex">')
+nf=nf.replace("<title>AiTxSol – Where AI, IT and Technology become solutions</title>","<title>Page not found – AiTxSol</title>")
+nf=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="This page could not be found.">',nf,count=1)
+nf=nf.replace('</style>',NF_CSS+'</style>',1)
+assert 'noindex' in nf and 'Error 404' in nf
+open(os.path.join(ROOT,'404.html'),'w').write(nf)
+open(os.path.join(ROOT,'404.shtml'),'w').write(nf)   # GoDaddy/cPanel serves 404.shtml for missing URLs
+print('built',[f for _,f,_ in PAGES])
