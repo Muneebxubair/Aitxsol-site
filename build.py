@@ -6,6 +6,9 @@ import re, os, datetime
 ROOT=os.path.dirname(os.path.abspath(__file__))
 SITE=os.environ.get('SITE_URL','https://aitxsol.com').rstrip('/')
 src=open(os.path.join(ROOT,'src.html')).read()
+import services as SV
+src=src.replace('<!--SERVICES-GRID-->',SV.home_grid())
+src=src.replace('<!--FOOTER-SERVICES-->','\n          '.join(f'<li><a href="/services/{s["slug"]}/">{s["name"][0]}</a></li>' for s in SV.SERVICES))
 TODAY=datetime.date.today().isoformat()
 
 def drop_main(t, open_tag):
@@ -14,7 +17,8 @@ def drop_main(t, open_tag):
 
 ROUTE=re.compile(r"\(function\(\)\{\n  var home=document\.getElementById\('top'\).*?\n  route\(\);\n\}\)\(\);",re.S)
 HOME_JS="""(function(){
-  if(location.hash==='#team'){location.replace('/team/');return}
+  var old={'#team':'/team/','#staff-augmentation':'/services/staff-augmentation/','#digital-marketing':'/services/digital-marketing/'};
+  if(old[location.hash]){location.replace(old[location.hash]);return}
   var h=location.hash;
   function go(){var h=location.hash; if(h&&h!=='#top'){var el=document.getElementById(h.slice(1)); if(el)setTimeout(function(){el.scrollIntoView()},0)}}
   window.addEventListener('hashchange',go); go();
@@ -30,7 +34,7 @@ assert ROUTE.search(home); home=ROUTE.sub(lambda m:HOME_JS,home)
 t=drop_main(drop_main(src,'<main id="top" class="view-home">'),'<main id="jellies-view" hidden>')
 t=t.replace('<main id="team-view" hidden>','<main id="team-view">')
 assert ROUTE.search(t); t=ROUTE.sub(lambda m:TEAM_JS,t)
-for k in ['contact','engagement','process','services','values','work','staff-augmentation']: t=t.replace(f'href="#{k}"',f'href="/#{k}"')
+for k in ['contact','engagement','process','services','values','work','staff-augmentation','digital-marketing']: t=t.replace(f'href="#{k}"',f'href="/#{k}"')
 t=t.replace('href="#top"','href="/"')
 R=[("<title>AiTxSol – Where AI, IT and Technology become solutions</title>","<title>Our team – AiTxSol</title>"),
 ('content="AiTxSol is a software, AI and customer support company. Honest estimates, visible progress, clear ownership and work built to a high standard."','content="Meet the people behind AiTxSol: our founder Muneeb Zubair and the architects, developers, DevOps, support and HR leads who work as one family."'),
@@ -51,7 +55,7 @@ J_JS="""(function(){
 jp=drop_main(drop_main(src,'<main id="top" class="view-home">'),'<main id="team-view" hidden>')
 jp=jp.replace('<main id="jellies-view" hidden>','<main id="jellies-view">')
 assert ROUTE.search(jp); jp=ROUTE.sub(lambda m:J_JS,jp)
-for k in ['contact','engagement','process','services','values','work','staff-augmentation']: jp=jp.replace(f'href="#{k}"',f'href="/#{k}"')
+for k in ['contact','engagement','process','services','values','work','staff-augmentation','digital-marketing']: jp=jp.replace(f'href="#{k}"',f'href="/#{k}"')
 jp=jp.replace('href="#top"','href="/"')
 JR=[("<title>AiTxSol – Where AI, IT and Technology become solutions</title>","<title>Golden Jellies – AiTxSol</title>"),
 ('content="AiTxSol is a software, AI and customer support company. Honest estimates, visible progress, clear ownership and work built to a high standard."','content="Golden Jellies: short, practical tips on software, AI and support from the AiTxSol team, shared on LinkedIn."'),
@@ -63,6 +67,30 @@ JR=[("<title>AiTxSol – Where AI, IT and Technology become solutions</title>","
 ('<meta name="twitter:description" content="Software, AI and customer support delivered with honest estimates, visible progress and clear ownership.">','<meta name="twitter:description" content="Short, practical tips from the AiTxSol team, shared on LinkedIn.">')]
 for a_,b_ in JR:
     assert a_ in jp,a_[:60]; jp=jp.replace(a_,b_,1)
+
+
+# ---- Service pages ----
+SV_JS="(function(){\n  window.scrollTo(0,0);\n})();"
+def service_page(s):
+    p=drop_main(drop_main(src,'<main id="team-view" hidden>'),'<main id="jellies-view" hidden>')
+    i=p.index('<main id="top" class="view-home">'); j=p.index('</main>',i)+len('</main>')
+    p=p[:i]+SV.main_html(s)+p[j:]
+    assert ROUTE.search(p); p=ROUTE.sub(lambda m:SV_JS,p)
+    for k in ['contact','engagement','process','services','values','work']: p=p.replace(f'href="#{k}"',f'href="/#{k}"')
+    p=p.replace('href="#top"','href="/"')
+    url=f'https://aitxsol.com/services/{s["slug"]}/'; ti=SV.title(s); d=s['desc'][0]
+    H=[("<title>AiTxSol – Where AI, IT and Technology become solutions</title>",f"<title>{ti}</title>"),
+    ('content="AiTxSol is a software, AI and customer support company. Honest estimates, visible progress, clear ownership and work built to a high standard."',f'content="{d}"'),
+    ('<link rel="canonical" href="https://aitxsol.com/">',f'<link rel="canonical" href="{url}">'),
+    ('<meta property="og:title" content="AiTxSol – Where AI, IT and Technology become solutions">',f'<meta property="og:title" content="{ti}">'),
+    ('<meta property="og:description" content="Software, AI and customer support delivered with honest estimates, visible progress and clear ownership.">',f'<meta property="og:description" content="{d}">'),
+    ('<meta property="og:url" content="https://aitxsol.com/">',f'<meta property="og:url" content="{url}">'),
+    ('<meta name="twitter:title" content="AiTxSol – Where AI, IT and Technology become solutions">',f'<meta name="twitter:title" content="{ti}">'),
+    ('<meta name="twitter:description" content="Software, AI and customer support delivered with honest estimates, visible progress and clear ownership.">',f'<meta name="twitter:description" content="{d}">')]
+    for a_,b_ in H:
+        assert a_ in p,a_[:60]; p=p.replace(a_,b_,1)
+    return p
+SPAGES={s['slug']:service_page(s) for s in SV.SERVICES}
 
 import ar as AR
 import re as _re
@@ -84,12 +112,22 @@ PAGES=[('/','index.html',AR.english_alternates(home,'home')),('/team/','team/ind
        ('/golden-jellies/','golden-jellies/index.html',AR.english_alternates(jp_en,'jellies')),
        ('/ar/','ar/index.html',AR.arabic(home,'home')),('/ar/team/','ar/team/index.html',AR.arabic(t,'team')),
        ('/ar/golden-jellies/','ar/golden-jellies/index.html',AR.arabic(jp_ar,'jellies'))]
+for s_ in SV.SERVICES:
+    sl=s_['slug']
+    PAGES.append((f'/services/{sl}/',f'services/{sl}/index.html',AR.english_alternates(SPAGES[sl],'svc-'+sl)))
+for s_ in SV.SERVICES:
+    sl=s_['slug']
+    PAGES.append((f'/ar/services/{sl}/',f'ar/services/{sl}/index.html',AR.arabic(SPAGES[sl],'svc-'+sl)))
 os.makedirs(os.path.join(ROOT,'ar','team'),exist_ok=True)
 os.makedirs(os.path.join(ROOT,'team'),exist_ok=True)
 os.makedirs(os.path.join(ROOT,'golden-jellies'),exist_ok=True)
 os.makedirs(os.path.join(ROOT,'ar','golden-jellies'),exist_ok=True)
-for path,f,html in PAGES: open(os.path.join(ROOT,f),'w').write(html)
+for path,f,html in PAGES:
+    os.makedirs(os.path.dirname(os.path.join(ROOT,f)),exist_ok=True)
+    open(os.path.join(ROOT,f),'w').write(html)
 ALT={'/':'/ar/','/team/':'/ar/team/','/golden-jellies/':'/ar/golden-jellies/','/ar/':'/','/ar/team/':'/team/','/ar/golden-jellies/':'/golden-jellies/'}
+for s_ in SV.SERVICES:
+    ALT[f'/services/{s_["slug"]}/']=f'/ar/services/{s_["slug"]}/'; ALT[f'/ar/services/{s_["slug"]}/']=f'/services/{s_["slug"]}/'
 def entry(p):
     en,arp=(p,ALT[p]) if not p.startswith('/ar/') else (ALT[p],p)
     return (f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod>\n'
@@ -130,7 +168,7 @@ nf=drop_main(drop_main(src,'<main id="team-view" hidden>'),'<main id="jellies-vi
 nf=ROUTE.sub(lambda m:"(function(){})();",nf)
 i=nf.index('<main id="top" class="view-home">'); j=nf.index('</main>',i)+len('</main>')
 nf=nf[:i]+NF_MAIN+nf[j:]
-for k in ['contact','engagement','process','services','values','work','staff-augmentation']: nf=nf.replace(f'href="#{k}"',f'href="/#{k}"')
+for k in ['contact','engagement','process','services','values','work','staff-augmentation','digital-marketing']: nf=nf.replace(f'href="#{k}"',f'href="/#{k}"')
 nf=nf.replace('href="#top"','href="/"')
 nf=re.sub(r'<script type="application/ld\+json">.*?</script>\n?','',nf,flags=re.S)
 nf=re.sub(r'<link rel="(canonical|alternate)"[^>]*>\n?','',nf)

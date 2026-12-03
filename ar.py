@@ -133,6 +133,27 @@ TEXT = {
 'Active': 'نشط',
 'Starting': 'يبدأ قريباً', 'UI/UX designer': 'مصمّم واجهات وتجربة مستخدم', 'Your product team': 'فريق منتجك',
 'Illustration of how added people join a team. Not client data.': 'رسم توضيحي لكيفية انضمام أشخاص إضافيين إلى فريق. وليس بيانات عميل.',
+'Digital marketing': 'التسويق الرقمي',
+'Marketing that reaches the right people.': 'تسويق يصل إلى الأشخاص المناسبين.',
+'Digital marketing for businesses that want more of the right customers. Search, social media, email and paid campaigns, planned around your goals and reported in plain language.': 'تسويق رقمي للشركات التي تريد المزيد من العملاء المناسبين. حملات البحث ووسائل التواصل الاجتماعي والبريد الإلكتروني والإعلانات المدفوعة، تُخطَّط وفق أهدافك وتُعرض نتائجها بلغة واضحة.',
+'A plan built around your audience and goals, agreed before we start': 'خطة مبنية على جمهورك وأهدافك، نتفق عليها قبل أن نبدأ',
+'Search, social media, email and paid campaigns run by one lead': 'حملات البحث ووسائل التواصل والبريد الإلكتروني والإعلانات المدفوعة يديرها قائد واحد',
+'Plain monthly reports on what worked and what we will change': 'تقارير شهرية واضحة عمّا نجح وما سنغيّره',
+'Talk to us about marketing': 'تحدّث إلينا عن التسويق',
+'Your campaign plan': 'خطة حملتك',
+'Channel': 'القناة',
+'Focus': 'التركيز',
+'Search': 'البحث',
+'Social media': 'وسائل التواصل الاجتماعي',
+'Paid ads': 'الإعلانات المدفوعة',
+'Being found by people looking for you': 'أن يجدك من يبحثون عنك',
+'Regular posts and replies': 'منشورات وردود منتظمة',
+'Updates to your customers': 'تحديثات لعملائك',
+'Reaching new audiences': 'الوصول إلى جماهير جديدة',
+'Illustration of a campaign plan. Not client data.': 'رسم توضيحي لخطة حملة. وليس بيانات عميل.',
+'Muhammad Kamran': 'محمد كامران',
+'Digital Marketing Lead': 'قائد التسويق الرقمي',
+'Leads our digital marketing. Brings a long background in sales and customer service, and a habit of coaching teams to reach their targets.': 'يقود التسويق الرقمي لدينا. يملك خبرة طويلة في المبيعات وخدمة العملاء، وعادة تدريب الفرق على بلوغ أهدافها.',
 "Rates and payment terms are written into every proposal. If something in a quote does not make sense to you, ask and we will explain it.":
 "الأسعار وشروط الدفع مكتوبة في كل عرض. وإن بدا لك شيء في العرض غير مفهوم، اسألنا وسنشرحه.",
 # work
@@ -259,6 +280,8 @@ ATTR = {
 'alt="Portrait of Usama Chaudary"': 'alt="صورة شخصية لأسامة تشودري"',
 'alt="Portrait of Ahsan Saleem"': 'alt="صورة شخصية لأحسن سليم"',
 'alt="Portrait of Gehna Eman"': 'alt="صورة شخصية لغهنا إيمان"',
+'alt="Portrait of Muhammad Kamran"': 'alt="صورة شخصية لمحمد كامران"',
+'aria-label="Muhammad Kamran on LinkedIn (opens in a new tab)"': 'aria-label="محمد كامران على لينكدإن (يفتح في تبويب جديد)"',
 'alt="Portrait of Hassam Mubeen"': 'alt="صورة شخصية لحسام مبين"',
 'aria-label="Hassam Mubeen on LinkedIn (opens in a new tab)"': 'aria-label="حسام مبين على لينكدإن (يفتح في تبويب جديد)"',
 }
@@ -324,7 +347,12 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
 SW_EN = '<a class="lang" href="%s" hreflang="ar" lang="ar">العربية</a>\n      '
 SW_AR = '<a class="lang" href="%s" hreflang="en" lang="en">English</a>\n      '
 
+import services as _SV
+for _k,_v in _SV.AR_TEXT.items(): TEXT.setdefault(_k,_v)
+for _k,_v in _SV.AR_META.items(): META.setdefault(_k,_v)
+JS["var old={'#team':'/team/','#staff-augmentation':'/services/staff-augmentation/','#digital-marketing':'/services/digital-marketing/'};"]="var old={'#team':'/ar/team/','#staff-augmentation':'/ar/services/staff-augmentation/','#digital-marketing':'/ar/services/digital-marketing/'};"
 PATHS = {'home': ('/', '/ar/'), 'team': ('/team/', '/ar/team/'), 'jellies': ('/golden-jellies/', '/ar/golden-jellies/')}
+for _s in _SV.SERVICES: PATHS['svc-'+_s['slug']] = (f'/services/{_s["slug"]}/', f'/ar/services/{_s["slug"]}/')
 
 def _tr_text(html):
     parts = re.split(r'(<script\b.*?</script>|<style\b.*?</style>)', html, flags=re.S)
@@ -352,7 +380,7 @@ def arabic(html, page):
     h = h.replace('content="Our team – AiTxSol"', f'content="{TEXT["Our team – AiTxSol"]}"')
     h = h.replace('<span class="cf-count" id="cf-count">', '<span class="cf-count" id="cf-count" dir="ltr">').replace('<span class="cf-count" id="mf-count">', '<span class="cf-count" id="mf-count" dir="ltr">')
     # internal links -> Arabic pages
-    h = h.replace('href="/team/"', 'href="/ar/team/"').replace('href="/golden-jellies/"', 'href="/ar/golden-jellies/"').replace('href="/#', 'href="/ar/#')
+    h = h.replace('href="/team/"', 'href="/ar/team/"').replace('href="/golden-jellies/"', 'href="/ar/golden-jellies/"').replace('href="/services/', 'href="/ar/services/').replace('href="/#', 'href="/ar/#')
     if page != 'home': h = h.replace('href="/"', 'href="/ar/"')
     h = re.sub(r'(<a class="wordmark" href=")(#top|/ar/)(")', lambda m: m.group(1) + ('/ar/' if page != 'home' else '#top') + m.group(3), h)
     # language switch (header) + CSS
