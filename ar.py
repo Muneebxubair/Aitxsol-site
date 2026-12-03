@@ -18,7 +18,7 @@ TEXT = {
 # strip
 "AI solutions": "حلول الذكاء الاصطناعي", "Automation": "الأتمتة", "Web applications": "تطبيقات الويب",
 "Mobile apps": "تطبيقات الجوال", "UI/UX design": "تصميم الواجهات وتجربة المستخدم", "Cloud and DevOps": "السحابة وDevOps",
-"Call center support": "دعم مراكز الاتصال", "Quality assurance": "ضمان الجودة", "Staff augmentation": "تعزيز الفريق بكفاءات إضافية",
+"Call center operations": "عمليات مراكز الاتصال", "Quality assurance": "ضمان الجودة", "Staff augmentation": "تعزيز الفريق بكفاءات إضافية",
 # feature 1
 "AI that does real work, not demos.": "ذكاء اصطناعي يؤدي عملاً حقيقياً، لا عروضاً تجريبية.",
 "We apply AI to the tasks that cost your team time every day, and we are upfront about where it helps and where it does not.":
@@ -63,7 +63,7 @@ TEXT = {
 "your sign-off": "موافقتك",
 "Illustration of a typical release checklist.": "رسم توضيحي لقائمة فحص إصدار معتادة.",
 # feature 4
-"Call center support that keeps customers.": "دعم مركز اتصال يحافظ على عملائك.",
+"Call center operations that keep customers.": "عمليات مركز اتصال تحافظ على عملائك.",
 "Inbound call center and helpdesk support, from first-line answers to technical escalation, run with clear expectations and regular reporting.":
 "دعم مراكز الاتصال الواردة ومكاتب المساعدة، من الإجابات الأولى حتى التصعيد التقني، بتوقعات واضحة وتقارير دورية.",
 "First-line support with a clear path to specialists": "دعم من الخط الأول مع مسار واضح إلى المختصين",
