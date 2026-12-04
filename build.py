@@ -99,6 +99,10 @@ def _twin(html, lang):
     # the English page ignores it. Posts without data-urn-ar use the same post on both pages.
     def fix(m):
         art=m.group(0)
+        k=_re.search(r' data-kw-ar="([^"]*)"',art)
+        if k:
+            art=art.replace(k.group(0),'')
+            if lang=='ar': art=_re.sub(r'(data-keywords="[^"]*)"',lambda m:m.group(1)+' '+k.group(1)+'"',art,count=1)
         t=_re.search(r' data-urn-ar="([^"]*)"',art)
         if not t: return art
         art=art.replace(t.group(0),'')
@@ -107,6 +111,30 @@ def _twin(html, lang):
             art=art.replace(old,t.group(1))
         return art
     return _re.sub(r'<article class="jx"[\s\S]*?</article>',fix,html)
+import json as _json
+def _render_posts():
+    posts=_json.load(open(os.path.join(ROOT,'posts.json'),encoding='utf-8'))
+    posts=sorted([p for p in posts if p.get('published',1)],key=lambda p:-p['num'])
+    assert posts, 'posts.json has no published posts'
+    out=[]
+    for p in posts:
+        for k in ('urn','urn_ar'):
+            if p.get(k): assert _re.fullmatch(r'urn:li:(activity|share|ugcPost):\d{10,25}',p[k]),(p['num'],k)
+        for k in ('title','keywords','keywords_ar'):
+            assert '<' not in p.get(k,'') and '>' not in p.get(k,'') and '"' not in p.get(k,''),(p['num'],k)
+        ua=f' data-urn-ar="{p["urn_ar"]}"' if p.get('urn_ar') else ''
+        ka=f' data-kw-ar="{p["keywords_ar"]}"' if p.get('keywords_ar') else ''
+        out.append(f'''<article class="jx" data-num="{p['num']}" data-urn="{p['urn']}"{ua} data-keywords="{p['keywords']}"{ka}>
+          <h2 lang="en" dir="ltr">{p['title']}</h2>
+          <div class="jbox">
+            <p>LinkedIn shows this post. It loads as you scroll to it.</p>
+            <button type="button" class="btn btn-amber jload">Show post from LinkedIn</button>
+          </div>
+          <a class="jlink" href="https://www.linkedin.com/feed/update/{p['urn']}/" target="_blank" rel="noopener noreferrer">Open on LinkedIn</a>
+        </article>''')
+    return '\n        '.join(out)
+assert '<!--POSTS-->' in jp
+jp=jp.replace('<!--POSTS-->',_render_posts())
 jp_en=_twin(jp,'en'); jp_ar=_twin(jp,'ar')
 PAGES=[('/','index.html',AR.english_alternates(home,'home')),('/team/','team/index.html',AR.english_alternates(t,'team')),
        ('/golden-jellies/','golden-jellies/index.html',AR.english_alternates(jp_en,'jellies')),

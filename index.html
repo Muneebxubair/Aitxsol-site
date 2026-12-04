@@ -1179,23 +1179,24 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
   });
 })();
 (function(){
-  var q=document.getElementById('jq'), none=document.querySelector('.jnone'), cards=document.querySelectorAll('.jx');
-  if(!q||!none) return;
+  var q=document.getElementById('jq'), none=document.querySelector('.jnone'), grid=document.querySelector('.jgrid');
+  if(!grid) return;
+  var URN=/^urn:li:(activity|share|ugcPost):\d+$/, ar=document.documentElement.lang==='ar';
   function norm(x){return (x||'').toLowerCase()}
-  q.addEventListener('input',function(){
+  function filter(){
+    if(!q||!none) return;
     var words=norm(q.value).split(/\s+/).filter(Boolean), shown=0;
-    cards.forEach(function(c){
+    grid.querySelectorAll('.jx').forEach(function(c){
       var h=c.querySelector('h2'), hay=norm((h?h.textContent:'')+' '+(c.getAttribute('data-keywords')||''));
       var ok=words.every(function(w){return hay.indexOf(w)!==-1});
       c.hidden=!ok; if(ok) shown++;
     });
     none.hidden=shown>0;
-  });
-})();
-(function(){
-  document.querySelectorAll('.jx').forEach(function(card){
+  }
+  if(q) q.addEventListener('input',filter);
+  function init(card){
     var b=card.querySelector('.jload'), box=card.querySelector('.jbox'), u=card.getAttribute('data-urn')||'';
-    if(!b||!box||!/^urn:li:(activity|share|ugcPost):\d+$/.test(u)) return;
+    if(!b||!box||!URN.test(u)) return;
     var done=false;
     function load(){
       if(done) return; done=true;
@@ -1211,7 +1212,33 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
       },{rootMargin:'200px'});
       io.observe(box);
     } else { load() }
-  });
+  }
+  var first=grid.querySelector('.jx'), tpl=first?first.cloneNode(true):null;
+  grid.querySelectorAll('.jx').forEach(init);
+  // The page ships with the posts known at build time. The list below comes from the posts API, so a new
+  // Golden Jelly shows up without rebuilding the site. If the API is unreachable the built-in list stays.
+  function nums(list){return list.map(function(p){return p.num}).join(',')}
+  function fromApi(posts){
+    var shown=[].map.call(grid.querySelectorAll('.jx'),function(c){return +c.getAttribute('data-num')});
+    if(!tpl||!posts.length||shown.join(',')===nums(posts)) return;
+    var ok=posts.filter(function(p){return p&&typeof p.title==='string'&&URN.test(ar&&p.urn_ar?p.urn_ar:p.urn)});
+    if(!ok.length) return;
+    grid.querySelectorAll('.jx').forEach(function(c){c.remove()});
+    ok.forEach(function(p){
+      var urn=ar&&p.urn_ar?p.urn_ar:p.urn, c=tpl.cloneNode(true), box=c.querySelector('.jbox');
+      c.hidden=false;
+      c.setAttribute('data-num',String(p.num)); c.setAttribute('data-urn',urn);
+      c.setAttribute('data-keywords',(p.keywords||'')+(ar&&p.keywords_ar?' '+p.keywords_ar:''));
+      c.querySelector('h2').textContent=p.title;
+      c.querySelector('.jlink').setAttribute('href','https://www.linkedin.com/feed/update/'+urn+'/');
+      grid.appendChild(c); init(c);
+    });
+    filter();
+  }
+  if(window.fetch){
+    fetch('/api/posts.php',{credentials:'omit'}).then(function(r){return r.ok?r.json():null})
+      .then(function(j){if(j&&Array.isArray(j.posts)) fromApi(j.posts)}).catch(function(){});
+  }
 })();
 (function(){
   var old={'#team':'/team/','#staff-augmentation':'/services/staff-augmentation/','#digital-marketing':'/services/digital-marketing/'};

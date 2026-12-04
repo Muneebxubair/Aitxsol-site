@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.."
 python3 build.py
 php -l contact.php
 bash tests/contact_test.sh
+bash tests/api_test.sh
 echo "Static checks:"
 ! grep -nE "innerHTML|document\.write|eval\(|insertAdjacentHTML" index.html team/index.html golden-jellies/index.html services/*/index.html ar/services/*/index.html && echo "PASS no dangerous DOM sinks"
 ! grep -n "fonts.googleapis\|fonts.gstatic" index.html team/index.html golden-jellies/index.html && echo "PASS no Google Fonts requests"
