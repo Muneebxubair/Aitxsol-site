@@ -83,8 +83,10 @@ p{margin:0}
 .svc-grid{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .svc-card{display:flex;flex-direction:column;height:100%;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:28px 24px 24px;text-decoration:none;transition:border-color .2s,transform .2s,box-shadow .2s}
 .svc-card:hover,.svc-card:focus-visible{border-color:var(--amber);transform:translateY(-4px);box-shadow:0 18px 32px -20px rgba(42,45,50,.55)}
-.svc-ico{display:flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:18px;background:linear-gradient(145deg,#2A2D32,#1B1D20);color:var(--amber);transition:background .2s,color .2s}
+.svc-ico{display:flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:18px;background:transparent;border:1.5px solid var(--amber);color:var(--amber);transition:background .2s,color .2s}
 .svc-ico svg{width:44px;height:44px;display:block}
+.svc-ico .mk{fill:#fff;transition:fill .2s}
+.svc-card:hover .svc-ico .mk,.svc-card:focus-visible .svc-ico .mk{fill:var(--amber)}
 .svc-card:hover .svc-ico,.svc-card:focus-visible .svc-ico{background:var(--amber);color:#fff}
 .svc-card h3{margin-top:22px}
 .svc-card h3{font-size:1.28rem;font-weight:700;color:var(--navy)}
@@ -668,7 +670,7 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
           <span class="more">Learn more</span>
         </a></li>
         <li><a class="svc-card" href="/services/web-and-mobile-apps/">
-          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="28" height="22" rx="3"/><path d="M5 15h28"/><rect x="29" y="19" width="14" height="22" rx="3" fill="#2A2D32"/><path d="M34 37h4"/></svg></span>
+          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="28" height="22" rx="3"/><path d="M5 15h28"/><rect x="29" y="19" width="14" height="22" rx="3" class="mk"/><path d="M34 37h4"/></svg></span>
           <h3>Web and mobile apps</h3>
           <p>Web and mobile apps, designed, built and shipped by one team.</p>
           <span class="more">Learn more</span>
@@ -680,7 +682,7 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
           <span class="more">Learn more</span>
         </a></li>
         <li><a class="svc-card" href="/services/ui-ux-design/">
-          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="30" height="24" rx="3"/><path d="M6 15h30M14 15v17"/><path d="M30 28l3 14 4-5 6 3-8-10z" fill="#2A2D32"/></svg></span>
+          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="30" height="24" rx="3"/><path d="M6 15h30M14 15v17"/><path d="M30 28l3 14 4-5 6 3-8-10z" class="mk"/></svg></span>
           <h3>UI/UX design</h3>
           <p>Flows and screens that are easy to understand and use.</p>
           <span class="more">Learn more</span>
