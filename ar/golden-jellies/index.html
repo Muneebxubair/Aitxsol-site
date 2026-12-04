@@ -307,6 +307,14 @@ footer.site .legal{border-top:1px solid #383C42;padding:22px 0 28px;display:flex
 
 /* team page */
 .tp-hero{background:var(--navy);color:var(--white);padding:96px 0 84px;position:relative;overflow:hidden}
+.tp-hero.gj-hero{background:#1F2124;padding:128px 0 112px}
+.gj-hero::before{content:"";position:absolute;inset:0;background:url(/img/golden-jellies-banner.jpg) right center/cover no-repeat}
+.gj-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(31,33,36,.78) 0%,rgba(31,33,36,.35) 45%,rgba(31,33,36,0) 70%)}
+html[dir=rtl] .gj-hero::before{transform:scaleX(-1)}
+html[dir=rtl] .gj-hero::after{background:linear-gradient(270deg,rgba(31,33,36,.78) 0%,rgba(31,33,36,.35) 45%,rgba(31,33,36,0) 70%)}
+.gj-hero .wrap{position:relative;z-index:1}
+.gj-hero h1{font-size:clamp(2rem,3.6vw,3rem);max-width:13em;text-wrap:balance}
+.gj-hero p{max-width:28em}
 .tp-hero h1{font-size:clamp(2.3rem,5vw,4rem);font-weight:700;max-width:14em}
 .tp-hero p{margin-top:22px;color:#D3D6DB;font-size:1.2rem;max-width:36em}
 .jellies{padding:72px 0 96px;background:var(--white)}
@@ -385,6 +393,10 @@ footer.site .legal{border-top:1px solid #383C42;padding:22px 0 28px;display:flex
 @media (max-width:640px){
   .kin{grid-template-columns:1fr}
   .tp-hero{padding:64px 0}
+  .tp-hero.gj-hero{padding:84px 0 72px}
+  .gj-hero::before{background-image:url(/img/golden-jellies-banner-m.jpg);background-position:70% center}
+  .gj-hero::after{background:linear-gradient(90deg,rgba(31,33,36,.82) 0%,rgba(31,33,36,.5) 60%,rgba(31,33,36,.2) 100%)}
+  html[dir=rtl] .gj-hero::after{background:linear-gradient(270deg,rgba(31,33,36,.82) 0%,rgba(31,33,36,.5) 60%,rgba(31,33,36,.2) 100%)}
   .founder,.family,.objective{padding:68px 0}
 }
 [hidden]{display:none !important}
@@ -641,10 +653,10 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
 
 
 <main id="jellies-view">
-  <div class="tp-hero">
+  <div class="tp-hero gj-hero">
     <div class="wrap">
-      <h1>Golden Jellies</h1>
-      <p>نصائح قصيرة وعملية من فريقنا، تُنشر على لينكدإن. فكرة واحدة في كل مرة، بلغة بسيطة.</p>
+      <h1>مشاركة ما نعرفه لا تقل أهمية عن استخدامه.</h1>
+      <p>Golden Jellies هي طريقتنا في مشاركة نصائح وإرشادات عملية مستمدة من خبرتنا.</p>
     </div>
   </div>
 
@@ -656,13 +668,13 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
       </div>
       <p class="jnone" role="status" hidden>لا توجد نصائح مطابقة لبحثك. جرّب كلمة أخرى.</p>
       <div class="jgrid">
-        <article class="jx" data-urn="urn:li:activity:7534317117857406976" data-keywords="launch core mvp start small grow first release product إطلاق أساس نواة ابدأ صغيرا نمو منتج أول">
+        <article class="jx" data-urn="urn:li:activity:7534207336555565056" data-keywords="launch core mvp start small grow first release product إطلاق أساس نواة ابدأ صغيرا نمو منتج أول">
           <h2 lang="en" dir="ltr">Golden Jellies #1: Launch core first, grow from there</h2>
           <div class="jbox">
             <p>تعرض لينكدإن هذا المنشور، ويُحمَّل أثناء تمريرك للوصول إليه.</p>
             <button type="button" class="btn btn-amber jload">عرض المنشور من لينكدإن</button>
           </div>
-          <a class="jlink" href="https://www.linkedin.com/feed/update/urn:li:activity:7534317117857406976/" target="_blank" rel="noopener noreferrer">افتح على لينكدإن</a>
+          <a class="jlink" href="https://www.linkedin.com/feed/update/urn:li:activity:7534207336555565056/" target="_blank" rel="noopener noreferrer">افتح على لينكدإن</a>
         </article>
       </div>
       <div class="follow-band">

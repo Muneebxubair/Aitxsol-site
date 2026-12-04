@@ -174,6 +174,8 @@ TEXT = {
 "أرسل نبذة قصيرة عن مشروعك حتى لو كان تصوره غير مكتمل. سنردّ بأسئلة صادقة، وبخطوة تالية واضحة حيثما كان ذلك مناسباً.",
 "Email": "البريد الإلكتروني", "WhatsApp": "واتساب", "Based in": "مقرّنا", "Based in Lahore, Pakistan": "مقرّنا: لاهور، باكستان",
 "Short, practical tips from our team, shared on LinkedIn. One idea at a time, in plain language.": "نصائح قصيرة وعملية من فريقنا، تُنشر على لينكدإن. فكرة واحدة في كل مرة، بلغة بسيطة.",
+"Sharing what we know matters as much as using it.": "مشاركة ما نعرفه لا تقل أهمية عن استخدامه.",
+"Golden Jellies are our way of sharing practical tips and advice based on our experience.": "Golden Jellies هي طريقتنا في مشاركة نصائح وإرشادات عملية مستمدة من خبرتنا.",
 "LinkedIn shows this post. It loads as you scroll to it.": "تعرض لينكدإن هذا المنشور، ويُحمَّل أثناء تمريرك للوصول إليه.",
 "Show post from LinkedIn": "عرض المنشور من لينكدإن",
 "Open on LinkedIn": "افتح على لينكدإن",

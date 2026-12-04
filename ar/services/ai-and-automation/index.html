@@ -307,6 +307,14 @@ footer.site .legal{border-top:1px solid #383C42;padding:22px 0 28px;display:flex
 
 /* team page */
 .tp-hero{background:var(--navy);color:var(--white);padding:96px 0 84px;position:relative;overflow:hidden}
+.tp-hero.gj-hero{background:#1F2124;padding:128px 0 112px}
+.gj-hero::before{content:"";position:absolute;inset:0;background:url(/img/golden-jellies-banner.jpg) right center/cover no-repeat}
+.gj-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(31,33,36,.78) 0%,rgba(31,33,36,.35) 45%,rgba(31,33,36,0) 70%)}
+html[dir=rtl] .gj-hero::before{transform:scaleX(-1)}
+html[dir=rtl] .gj-hero::after{background:linear-gradient(270deg,rgba(31,33,36,.78) 0%,rgba(31,33,36,.35) 45%,rgba(31,33,36,0) 70%)}
+.gj-hero .wrap{position:relative;z-index:1}
+.gj-hero h1{font-size:clamp(2rem,3.6vw,3rem);max-width:13em;text-wrap:balance}
+.gj-hero p{max-width:28em}
 .tp-hero h1{font-size:clamp(2.3rem,5vw,4rem);font-weight:700;max-width:14em}
 .tp-hero p{margin-top:22px;color:#D3D6DB;font-size:1.2rem;max-width:36em}
 .jellies{padding:72px 0 96px;background:var(--white)}
@@ -385,6 +393,10 @@ footer.site .legal{border-top:1px solid #383C42;padding:22px 0 28px;display:flex
 @media (max-width:640px){
   .kin{grid-template-columns:1fr}
   .tp-hero{padding:64px 0}
+  .tp-hero.gj-hero{padding:84px 0 72px}
+  .gj-hero::before{background-image:url(/img/golden-jellies-banner-m.jpg);background-position:70% center}
+  .gj-hero::after{background:linear-gradient(90deg,rgba(31,33,36,.82) 0%,rgba(31,33,36,.5) 60%,rgba(31,33,36,.2) 100%)}
+  html[dir=rtl] .gj-hero::after{background:linear-gradient(270deg,rgba(31,33,36,.82) 0%,rgba(31,33,36,.5) 60%,rgba(31,33,36,.2) 100%)}
   .founder,.family,.objective{padding:68px 0}
 }
 [hidden]{display:none !important}
