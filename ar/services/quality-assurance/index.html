@@ -564,7 +564,7 @@ html[dir=rtl] .gj-hero::after{background:linear-gradient(270deg,rgba(31,33,36,.7
   .mbar svg{width:18px;height:18px;flex:none}
   footer.site{padding-bottom:96px}
   .mbar{transition:transform .22s ease,visibility .22s}
-  body.mbar-off .mbar{transform:translateY(110%);visibility:hidden}
+  body.mbar-off .mbar,body.mbar-hero .mbar{transform:translateY(110%);visibility:hidden}
   body:not(.mbar-off) .grecaptcha-badge{visibility:hidden!important}
   @media (prefers-reduced-motion:reduce){.mbar{transition:none}}
 }
@@ -1406,6 +1406,12 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
   });
   ['contact'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
   var f=document.querySelector('footer.site');if(f)io.observe(f);
+  var hs=new Set();
+  var ih=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting)hs.add(e.target);else hs.delete(e.target)});
+    document.body.classList.toggle('mbar-hero',hs.size>0);
+  });
+  document.querySelectorAll('.hero,.sv-hero').forEach(function(el){ih.observe(el)});
 })();
 </script>
 </body>
