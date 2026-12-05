@@ -23,15 +23,17 @@ try {
   $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
   $db->exec('CREATE TABLE IF NOT EXISTS posts (
     num INTEGER PRIMARY KEY, title TEXT NOT NULL, urn TEXT NOT NULL, urn_ar TEXT NOT NULL DEFAULT "",
-    keywords TEXT NOT NULL DEFAULT "", keywords_ar TEXT NOT NULL DEFAULT "",
+    keywords TEXT NOT NULL DEFAULT "", keywords_ar TEXT NOT NULL DEFAULT "", title_ar TEXT NOT NULL DEFAULT "",
     published INTEGER NOT NULL DEFAULT 1, updated_at TEXT NOT NULL)');
+  $have = array_column($db->query('PRAGMA table_info(posts)')->fetchAll(PDO::FETCH_ASSOC), 'name');
+  if (!in_array('title_ar', $have, true)) $db->exec('ALTER TABLE posts ADD COLUMN title_ar TEXT NOT NULL DEFAULT ""');
 } catch (Throwable $e) { out(500, ['error' => 'storage unavailable']); }
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 if ($method === 'GET') {
   header('Cache-Control: public, max-age=300');
-  $rows = $db->query('SELECT num,title,urn,urn_ar,keywords,keywords_ar FROM posts WHERE published=1 ORDER BY num DESC')->fetchAll(PDO::FETCH_ASSOC);
+  $rows = $db->query('SELECT num,title,title_ar,urn,urn_ar,keywords,keywords_ar FROM posts WHERE published=1 ORDER BY num DESC')->fetchAll(PDO::FETCH_ASSOC);
   foreach ($rows as &$r) $r['num'] = (int)$r['num'];
   out(200, ['posts' => $rows]);
 }
@@ -64,6 +66,7 @@ $str = function ($k, int $max, bool $req = false) use ($in): string {
 $num = $in['num'] ?? null;
 if (!is_int($num) || $num < 1 || $num > 100000) out(400, ['error' => 'num must be a positive integer']);
 $title = $str('title', 140, true);
+$titleAr = $str('title_ar', 140);
 $urn = $str('urn', 80, true);
 $urnAr = $str('urn_ar', 80);
 if (!preg_match($URN, $urn)) out(400, ['error' => 'urn is not a valid LinkedIn post id']);
@@ -72,8 +75,8 @@ $kw = $str('keywords', 300);
 $kwAr = $str('keywords_ar', 300);
 $pub = array_key_exists('published', $in) ? ((int)(bool)$in['published']) : 1;
 
-$st = $db->prepare('INSERT INTO posts(num,title,urn,urn_ar,keywords,keywords_ar,published,updated_at)
-  VALUES(:n,:t,:u,:ua,:k,:ka,:p,:ts)
-  ON CONFLICT(num) DO UPDATE SET title=:t,urn=:u,urn_ar=:ua,keywords=:k,keywords_ar=:ka,published=:p,updated_at=:ts');
-$st->execute([':n' => $num, ':t' => $title, ':u' => $urn, ':ua' => $urnAr, ':k' => $kw, ':ka' => $kwAr, ':p' => $pub, ':ts' => gmdate('c')]);
+$st = $db->prepare('INSERT INTO posts(num,title,title_ar,urn,urn_ar,keywords,keywords_ar,published,updated_at)
+  VALUES(:n,:t,:ta,:u,:ua,:k,:ka,:p,:ts)
+  ON CONFLICT(num) DO UPDATE SET title=:t,title_ar=:ta,urn=:u,urn_ar=:ua,keywords=:k,keywords_ar=:ka,published=:p,updated_at=:ts');
+$st->execute([':n' => $num, ':t' => $title, ':ta' => $titleAr, ':u' => $urn, ':ua' => $urnAr, ':k' => $kw, ':ka' => $kwAr, ':p' => $pub, ':ts' => gmdate('c')]);
 out(200, ['ok' => true, 'num' => $num]);

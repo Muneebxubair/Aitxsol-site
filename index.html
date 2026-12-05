@@ -1247,13 +1247,16 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
     if(!tpl||!posts.length||shown.join(',')===nums(posts)) return;
     var ok=posts.filter(function(p){return p&&typeof p.title==='string'&&URN.test(ar&&p.urn_ar?p.urn_ar:p.urn)});
     if(!ok.length) return;
+    var keep={};
+    grid.querySelectorAll('.jx').forEach(function(c){var h=c.querySelector('h2');if(h&&h.getAttribute('lang')==='ar')keep[c.getAttribute('data-num')]=h.textContent});
     grid.querySelectorAll('.jx').forEach(function(c){c.remove()});
     ok.forEach(function(p){
       var urn=ar&&p.urn_ar?p.urn_ar:p.urn, c=tpl.cloneNode(true), box=c.querySelector('.jbox');
       c.hidden=false;
       c.setAttribute('data-num',String(p.num)); c.setAttribute('data-urn',urn);
       c.setAttribute('data-keywords',(p.keywords||'')+(ar&&p.keywords_ar?' '+p.keywords_ar:''));
-      c.querySelector('h2').textContent=p.title;
+      var h=c.querySelector('h2'), tAr=ar&&((typeof p.title_ar==='string'&&p.title_ar)||keep[String(p.num)]);
+      h.textContent=tAr?tAr:p.title; h.setAttribute('lang',tAr?'ar':'en'); h.setAttribute('dir',tAr?'rtl':'ltr');
       c.querySelector('.jlink').setAttribute('href','https://www.linkedin.com/feed/update/'+urn+'/');
       grid.appendChild(c); init(c);
     });

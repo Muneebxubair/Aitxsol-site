@@ -654,6 +654,14 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
       </div>
       <p class="jnone" role="status" hidden>No tips match your search. Try another word.</p>
       <div class="jgrid">
+        <article class="jx" data-num="3" data-urn="urn:li:activity:7534831647096188928" data-keywords="process automation fix mess checklist repeat tasks human loop workflow">
+          <h2 lang="en" dir="ltr">Golden Jellies #3: Fix the process, then automate</h2>
+          <div class="jbox">
+            <p>LinkedIn shows this post. It loads as you scroll to it.</p>
+            <button type="button" class="btn btn-amber jload">Show post from LinkedIn</button>
+          </div>
+          <a class="jlink" href="https://www.linkedin.com/feed/update/urn:li:activity:7534831647096188928/" target="_blank" rel="noopener noreferrer">Open on LinkedIn</a>
+        </article>
         <article class="jx" data-num="2" data-urn="urn:li:activity:7534469185918275584" data-keywords="measure tracking spend ads budget leads qualified seo marketing checklist growth">
           <h2 lang="en" dir="ltr">Golden Jellies #2: Measure first, then spend</h2>
           <div class="jbox">
@@ -1038,13 +1046,16 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
     if(!tpl||!posts.length||shown.join(',')===nums(posts)) return;
     var ok=posts.filter(function(p){return p&&typeof p.title==='string'&&URN.test(ar&&p.urn_ar?p.urn_ar:p.urn)});
     if(!ok.length) return;
+    var keep={};
+    grid.querySelectorAll('.jx').forEach(function(c){var h=c.querySelector('h2');if(h&&h.getAttribute('lang')==='ar')keep[c.getAttribute('data-num')]=h.textContent});
     grid.querySelectorAll('.jx').forEach(function(c){c.remove()});
     ok.forEach(function(p){
       var urn=ar&&p.urn_ar?p.urn_ar:p.urn, c=tpl.cloneNode(true), box=c.querySelector('.jbox');
       c.hidden=false;
       c.setAttribute('data-num',String(p.num)); c.setAttribute('data-urn',urn);
       c.setAttribute('data-keywords',(p.keywords||'')+(ar&&p.keywords_ar?' '+p.keywords_ar:''));
-      c.querySelector('h2').textContent=p.title;
+      var h=c.querySelector('h2'), tAr=ar&&((typeof p.title_ar==='string'&&p.title_ar)||keep[String(p.num)]);
+      h.textContent=tAr?tAr:p.title; h.setAttribute('lang',tAr?'ar':'en'); h.setAttribute('dir',tAr?'rtl':'ltr');
       c.querySelector('.jlink').setAttribute('href','https://www.linkedin.com/feed/update/'+urn+'/');
       grid.appendChild(c); init(c);
     });

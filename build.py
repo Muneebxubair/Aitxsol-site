@@ -103,6 +103,10 @@ def _twin(html, lang):
         if k:
             art=art.replace(k.group(0),'')
             if lang=='ar': art=_re.sub(r'(data-keywords="[^"]*)"',lambda m:m.group(1)+' '+k.group(1)+'"',art,count=1)
+        ta=_re.search(r' data-title-ar="([^"]*)"',art)
+        if ta:
+            art=art.replace(ta.group(0),'')
+            if lang=='ar': art=_re.sub(r'<h2 lang="en" dir="ltr">[^<]*</h2>',lambda m:'<h2 lang="ar" dir="rtl">'+ta.group(1)+'</h2>',art,count=1)
         t=_re.search(r' data-urn-ar="([^"]*)"',art)
         if not t: return art
         art=art.replace(t.group(0),'')
@@ -120,10 +124,11 @@ def _render_posts():
     for p in posts:
         for k in ('urn','urn_ar'):
             if p.get(k): assert _re.fullmatch(r'urn:li:(activity|share|ugcPost):\d{10,25}',p[k]),(p['num'],k)
-        for k in ('title','keywords','keywords_ar'):
+        for k in ('title','title_ar','keywords','keywords_ar'):
             assert '<' not in p.get(k,'') and '>' not in p.get(k,'') and '"' not in p.get(k,''),(p['num'],k)
         ua=f' data-urn-ar="{p["urn_ar"]}"' if p.get('urn_ar') else ''
         ka=f' data-kw-ar="{p["keywords_ar"]}"' if p.get('keywords_ar') else ''
+        ka+=f' data-title-ar="{p["title_ar"]}"' if p.get('title_ar') else ''
         out.append(f'''<article class="jx" data-num="{p['num']}" data-urn="{p['urn']}"{ua} data-keywords="{p['keywords']}"{ka}>
           <h2 lang="en" dir="ltr">{p['title']}</h2>
           <div class="jbox">

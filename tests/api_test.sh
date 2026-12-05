@@ -7,7 +7,7 @@ php -S 127.0.0.1:$P -t . >/dev/null 2>&1 & S=$!; sleep 1
 U=http://127.0.0.1:$P/api/posts.php; T=testtoken-$RANDOM-$RANDOM
 chk(){ [ "$2" = "$3" ] && echo "PASS  $1" || { echo "FAIL  $1 (got $2, want $3)"; FAILED=1; }; }
 code(){ curl -s -o /dev/null -w '%{http_code}' "$@"; }
-J='{"num":2,"title":"Golden Jellies #2: Test post","urn":"urn:li:activity:7600000000000000001","urn_ar":"urn:li:activity:7600000000000000002","keywords":"test one","keywords_ar":"اختبار"}'
+J='{"num":2,"title":"Golden Jellies #2: Test post","urn":"urn:li:activity:7600000000000000001","urn_ar":"urn:li:activity:7600000000000000002","keywords":"test one","keywords_ar":"اختبار","title_ar":"عنوان"}'
 chk "GET empty list ok" "$(code $U)" 200
 chk "POST refused before config" "$(code -X POST -d "$J" $U)" 503
 printf '<?php return ["token_sha256"=>"%s"];' "$(printf %s "$T" | sha256sum | cut -d' ' -f1)" > "$D/config.php"
@@ -23,6 +23,8 @@ chk "oversized 413" "$(code -X POST -H "Authorization: Bearer $T" -d "$(head -c 
 chk "PUT 405" "$(code -X PUT $U)" 405
 L=$(curl -s $U)
 chk "list newest first" "$(echo "$L" | python3 -c 'import sys,json;print([p["num"] for p in json.load(sys.stdin)["posts"]])')" "[3, 2]"
+chk "title_ar round trip" "$(curl -s $U | python3 -c 'import sys,json;print(json.load(sys.stdin)["posts"][1]["title_ar"])')" "عنوان"
+chk "markup in title_ar 400" "$(code -X POST -H "Authorization: Bearer $T" -d '{"num":5,"title":"x","title_ar":"<b>","urn":"urn:li:activity:7600000000000000001"}' $U)" 400
 chk "unicode kept" "$(echo "$L" | python3 -c 'import sys,json;print(json.load(sys.stdin)["posts"][1]["keywords_ar"])')" "اختبار"
 curl -s -o /dev/null -X POST -H "Authorization: Bearer $T" -d '{"num":3,"title":"t","urn":"urn:li:activity:7600000000000000001","published":0}' $U
 chk "unpublish hides post" "$(curl -s $U | python3 -c 'import sys,json;print([p["num"] for p in json.load(sys.stdin)["posts"]])')" "[2]"

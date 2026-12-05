@@ -1,12 +1,22 @@
 [
   {
+    "num": 3,
+    "title": "Golden Jellies #3: Fix the process, then automate",
+    "urn": "urn:li:activity:7534831647096188928",
+    "urn_ar": "urn:li:activity:7534831890370056192",
+    "keywords": "process automation fix mess checklist repeat tasks human loop workflow",
+    "keywords_ar": "عملية أتمتة إصلاح فوضى قائمة مهام متكررة سير العمل",
+    "published": 1
+  },
+  {
     "num": 2,
     "title": "Golden Jellies #2: Measure first, then spend",
     "urn": "urn:li:activity:7534469185918275584",
     "urn_ar": "urn:li:activity:7534469444610187264",
     "keywords": "measure tracking spend ads budget leads qualified seo marketing checklist growth",
     "keywords_ar": "قياس تتبع إنفاق إعلانات ميزانية عملاء محتملين تسويق رقمي نمو",
-    "published": 1
+    "published": 1,
+    "title_ar": "Golden Jellies #2: قِس أولًا، ثم أنفق"
   },
   {
     "num": 1,
@@ -15,6 +25,7 @@
     "urn_ar": "urn:li:activity:7534317117857406976",
     "keywords": "launch core mvp start small grow first release product",
     "keywords_ar": "إطلاق أساس نواة ابدأ صغيرا نمو منتج أول",
-    "published": 1
+    "published": 1,
+    "title_ar": "Golden Jellies #1: ابدأ بالجوهر أولًا، ثم انمُ من هناك"
   }
 ]
