@@ -8,7 +8,7 @@ TEXT = {
 "Our team – AiTxSol": "فريقنا – AiTxSol",
 # nav / common
 "What we do": "ما نقدّمه", "How we work": "طريقة عملنا", "Our team": "فريقنا", "Process": "مراحل العمل",
-"Working together": "التعاون معنا", "Talk to us": "تواصل معنا",
+"Working together": "التعاون معنا", "Talk to us": "تواصل معنا", "WhatsApp": "واتساب", "Email us": "راسلنا",
 "Where AI, IT and Technology become solutions.": "حيث يصبح الذكاء الاصطناعي وتقنية المعلومات حلولاً.",
 # hero
 "AiTxSol is a software, AI and customer support company. We build products, automation and support operations for businesses that want honest estimates, progress they can see, and work they can rely on.":
@@ -276,6 +276,7 @@ ATTR = {
 'aria-label="Gehna Eman on LinkedIn (opens in a new tab)"': 'aria-label="غهنا إيمان على لينكدإن (يفتح في تبويب جديد)"',
 'aria-label="AiTxSol home"': 'aria-label="AiTxSol – الرئيسية"',
 'aria-label="Main"': 'aria-label="القائمة الرئيسية"',
+'aria-label="Quick contact"': 'aria-label="تواصل سريع"',
 'aria-label="The AiTxSol mark: a globe whose right half dissolves into circuit traces"': 'aria-label="شعار AiTxSol: كرة أرضية يتحوّل نصفها الأيمن إلى مسارات دوائر إلكترونية"',
 'alt="Muneeb Zubair, founder of AiTxSol"': 'alt="منيب زبير، مؤسس AiTxSol"',
 'aria-label="How would you like to reach us?"': 'aria-label="كيف تفضّل التواصل معنا؟"',
