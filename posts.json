@@ -1,5 +1,35 @@
 [
   {
+    "num": 8,
+    "title": "Golden Jellies #8: One owner for every task",
+    "urn": "urn:li:activity:7536281220289327105",
+    "urn_ar": "urn:li:activity:7536281444122497024",
+    "keywords": "project management task owner delivery teamwork kickoff checklist blockers accountability",
+    "keywords_ar": "إدارة المشاريع مسؤول مهمة تسليم عمل جماعي اجتماع انطلاق قائمة عوائق",
+    "published": 1,
+    "title_ar": "Golden Jellies #8: مسؤول واحد لكل مهمة"
+  },
+  {
+    "num": 7,
+    "title": "Golden Jellies #7: Plan the rollback first",
+    "urn": "urn:li:activity:7536280733422620674",
+    "urn_ar": "urn:li:activity:7536280983256412161",
+    "keywords": "devops release engineering rollback deployment cloud pipeline checklist friday",
+    "keywords_ar": "ديف أوبس هندسة الإصدارات تراجع نشر سحابة خطوط قائمة",
+    "published": 1,
+    "title_ar": "Golden Jellies #7: خطّط للتراجع أولًا"
+  },
+  {
+    "num": 6,
+    "title": "Golden Jellies #6: Keywords before content",
+    "urn": "urn:li:activity:7535979880518356992",
+    "urn_ar": "urn:li:activity:7535980285570682880",
+    "keywords": "seo digital marketing keywords search content campaign leads paid ads data",
+    "keywords_ar": "تسويق رقمي تحسين محركات البحث كلمات مفتاحية محتوى حملة إعلانات بيانات",
+    "published": 1,
+    "title_ar": "Golden Jellies #6: الكلمات المفتاحية قبل المحتوى"
+  },
+  {
     "num": 5,
     "title": "Golden Jellies #5: One screen, one goal",
     "urn": "urn:li:activity:7535557377337778176",
