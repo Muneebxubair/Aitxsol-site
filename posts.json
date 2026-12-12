@@ -1,5 +1,15 @@
 [
   {
+    "num": 11,
+    "title": "Golden Jellies #11: Test the hard cases first",
+    "urn": "urn:li:activity:7537368277409419264",
+    "urn_ar": "urn:li:activity:7537368504124137472",
+    "keywords": "qa software testing edge cases release checklist bugs quality assurance",
+    "keywords_ar": "ضمان الجودة اختبار البرمجيات حالات صعبة إصدار قائمة أخطاء",
+    "published": 1,
+    "title_ar": "Golden Jellies #11: ابدأ باختبار الحالات الصعبة"
+  },
+  {
     "num": 10,
     "title": "Golden Jellies #10: Match keywords to intent",
     "urn": "urn:li:activity:7536976680188502016",
