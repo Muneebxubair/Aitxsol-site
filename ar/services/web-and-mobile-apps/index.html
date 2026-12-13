@@ -89,6 +89,41 @@ p{margin:0}
 .svc-ico .mk{fill:#fff;transition:fill .2s}
 .svc-card:hover .svc-ico .mk,.svc-card:focus-visible .svc-ico .mk{fill:var(--amber)}
 .svc-card:hover .svc-ico,.svc-card:focus-visible .svc-ico{background:var(--amber);color:#fff}
+/* service icons: small idle motion (each card on its own timing) */
+.svc-ico svg *{transform-box:fill-box;transform-origin:center}
+.a-eye{animation:ico-blink 5.2s infinite}
+.a-wink{animation:ico-wink 5.2s infinite}
+.a-ant{animation:ico-nod 5.2s ease-in-out infinite}
+.svc-ico svg .a-ant{transform-origin:50% 100%}
+.w-win{animation:ico-turn-a 6s ease-in-out infinite}
+.w-ph{animation:ico-turn-b 6s ease-in-out infinite}
+.c-up{animation:ico-rise 3s ease-in-out infinite}
+.u-cur{animation:ico-tap 4.6s ease-in-out infinite}
+.svc-ico svg .u-cur{transform-origin:0 0}
+.q-tick{stroke-dasharray:1;animation:ico-draw 4.2s ease-in-out infinite}
+.k-ring{animation:ico-ring 3.4s ease-in-out infinite}
+.svc-ico svg .k-ring{transform-origin:50% 90%}
+.k-cup{animation:ico-cup 1.7s ease-in-out infinite}
+.k-cup.k-r{animation-delay:.85s}
+.s-new{animation:ico-join 3.2s ease-in-out infinite}
+.m-bars path{animation:ico-bar 3.6s ease-in-out infinite}
+.svc-ico svg .m-bars path{transform-origin:50% 100%}
+.m-bars path:nth-child(2){animation-delay:.25s}.m-bars path:nth-child(3){animation-delay:.5s}.m-bars path:nth-child(4){animation-delay:.75s}
+.svc-grid li:nth-child(2) .svc-ico svg *,.svc-grid li:nth-child(5) .svc-ico svg *{animation-delay:-1.3s}
+.svc-grid li:nth-child(3) .svc-ico svg *,.svc-grid li:nth-child(7) .svc-ico svg *{animation-delay:-2.6s}
+@keyframes ico-blink{0%,88%,100%{transform:scaleY(1)}92%{transform:scaleY(.1)}}
+@keyframes ico-wink{0%,60%,76%,100%{transform:scaleY(1)}66%,72%{transform:scaleY(.1)}}
+@keyframes ico-nod{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-8deg)}86%{transform:rotate(6deg)}}
+@keyframes ico-turn-a{0%,38%{opacity:1}50%,88%{opacity:.35}100%{opacity:1}}
+@keyframes ico-turn-b{0%,38%{opacity:.35}50%,88%{opacity:1}100%{opacity:.35}}
+@keyframes ico-rise{0%{transform:translateY(3px);opacity:0}30%{opacity:1}70%{opacity:1}100%{transform:translateY(-3px);opacity:0}}
+@keyframes ico-tap{0%,100%{transform:translate(0,0) scale(1)}30%{transform:translate(-5px,-7px) scale(1)}40%{transform:translate(-5px,-7px) scale(.86)}50%{transform:translate(-5px,-7px) scale(1)}}
+@keyframes ico-draw{0%{stroke-dashoffset:1}35%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+@keyframes ico-cup{0%,100%{transform:scale(1)}50%{transform:scale(1.22,1.12)}}
+@keyframes ico-ring{0%,52%,100%{transform:rotate(0)}56%{transform:rotate(-7deg)}60%{transform:rotate(7deg)}64%{transform:rotate(-6deg)}68%{transform:rotate(6deg)}72%{transform:rotate(-3deg)}76%{transform:rotate(0)}}
+@keyframes ico-join{0%,100%{opacity:.45;transform:translateX(2px)}50%{opacity:1;transform:translateX(0)}}
+@keyframes ico-bar{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.72)}}
+@media (prefers-reduced-motion:reduce){.svc-ico svg *{animation:none!important}}
 .svc-card h3{margin-top:22px}
 .svc-card h3{font-size:1.28rem;font-weight:700;color:var(--navy)}
 .svc-card p{margin:10px 0 18px;color:var(--steel);font-size:.98rem;flex:1}

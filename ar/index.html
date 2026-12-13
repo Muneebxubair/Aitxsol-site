@@ -89,6 +89,41 @@ p{margin:0}
 .svc-ico .mk{fill:#fff;transition:fill .2s}
 .svc-card:hover .svc-ico .mk,.svc-card:focus-visible .svc-ico .mk{fill:var(--amber)}
 .svc-card:hover .svc-ico,.svc-card:focus-visible .svc-ico{background:var(--amber);color:#fff}
+/* service icons: small idle motion (each card on its own timing) */
+.svc-ico svg *{transform-box:fill-box;transform-origin:center}
+.a-eye{animation:ico-blink 5.2s infinite}
+.a-wink{animation:ico-wink 5.2s infinite}
+.a-ant{animation:ico-nod 5.2s ease-in-out infinite}
+.svc-ico svg .a-ant{transform-origin:50% 100%}
+.w-win{animation:ico-turn-a 6s ease-in-out infinite}
+.w-ph{animation:ico-turn-b 6s ease-in-out infinite}
+.c-up{animation:ico-rise 3s ease-in-out infinite}
+.u-cur{animation:ico-tap 4.6s ease-in-out infinite}
+.svc-ico svg .u-cur{transform-origin:0 0}
+.q-tick{stroke-dasharray:1;animation:ico-draw 4.2s ease-in-out infinite}
+.k-ring{animation:ico-ring 3.4s ease-in-out infinite}
+.svc-ico svg .k-ring{transform-origin:50% 90%}
+.k-cup{animation:ico-cup 1.7s ease-in-out infinite}
+.k-cup.k-r{animation-delay:.85s}
+.s-new{animation:ico-join 3.2s ease-in-out infinite}
+.m-bars path{animation:ico-bar 3.6s ease-in-out infinite}
+.svc-ico svg .m-bars path{transform-origin:50% 100%}
+.m-bars path:nth-child(2){animation-delay:.25s}.m-bars path:nth-child(3){animation-delay:.5s}.m-bars path:nth-child(4){animation-delay:.75s}
+.svc-grid li:nth-child(2) .svc-ico svg *,.svc-grid li:nth-child(5) .svc-ico svg *{animation-delay:-1.3s}
+.svc-grid li:nth-child(3) .svc-ico svg *,.svc-grid li:nth-child(7) .svc-ico svg *{animation-delay:-2.6s}
+@keyframes ico-blink{0%,88%,100%{transform:scaleY(1)}92%{transform:scaleY(.1)}}
+@keyframes ico-wink{0%,60%,76%,100%{transform:scaleY(1)}66%,72%{transform:scaleY(.1)}}
+@keyframes ico-nod{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-8deg)}86%{transform:rotate(6deg)}}
+@keyframes ico-turn-a{0%,38%{opacity:1}50%,88%{opacity:.35}100%{opacity:1}}
+@keyframes ico-turn-b{0%,38%{opacity:.35}50%,88%{opacity:1}100%{opacity:.35}}
+@keyframes ico-rise{0%{transform:translateY(3px);opacity:0}30%{opacity:1}70%{opacity:1}100%{transform:translateY(-3px);opacity:0}}
+@keyframes ico-tap{0%,100%{transform:translate(0,0) scale(1)}30%{transform:translate(-5px,-7px) scale(1)}40%{transform:translate(-5px,-7px) scale(.86)}50%{transform:translate(-5px,-7px) scale(1)}}
+@keyframes ico-draw{0%{stroke-dashoffset:1}35%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+@keyframes ico-cup{0%,100%{transform:scale(1)}50%{transform:scale(1.22,1.12)}}
+@keyframes ico-ring{0%,52%,100%{transform:rotate(0)}56%{transform:rotate(-7deg)}60%{transform:rotate(7deg)}64%{transform:rotate(-6deg)}68%{transform:rotate(6deg)}72%{transform:rotate(-3deg)}76%{transform:rotate(0)}}
+@keyframes ico-join{0%,100%{opacity:.45;transform:translateX(2px)}50%{opacity:1;transform:translateX(0)}}
+@keyframes ico-bar{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.72)}}
+@media (prefers-reduced-motion:reduce){.svc-ico svg *{animation:none!important}}
 .svc-card h3{margin-top:22px}
 .svc-card h3{font-size:1.28rem;font-weight:700;color:var(--navy)}
 .svc-card p{margin:10px 0 18px;color:var(--steel);font-size:.98rem;flex:1}
@@ -739,49 +774,49 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
       <p class="sub">اختر خدمة لترى ما تشمله وكيف نعمل عليها.</p>
       <ul class="svc-grid">
         <li><a class="svc-card" href="/ar/services/ai-and-automation/">
-          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="14" width="30" height="22" rx="6"/><path d="M24 14V8M20 8h8"/><circle cx="18" cy="25" r="2.2"/><circle cx="30" cy="25" r="2.2"/><path d="M19 31h10"/></svg></span>
+          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="14" width="30" height="22" rx="6"/><path class="a-ant" d="M24 14V8M20 8h8"/><circle class="a-eye" cx="18" cy="25" r="2.2"/><circle class="a-eye a-wink" cx="30" cy="25" r="2.2"/><path class="a-mouth" d="M19 31h10"/></svg></span>
           <h3>الذكاء الاصطناعي والأتمتة</h3>
           <p>مساعدون وأتمتة للمهام التي تستهلك وقت فريقك.</p>
           <span class="more">اعرف المزيد</span>
         </a></li>
         <li><a class="svc-card" href="/ar/services/web-and-mobile-apps/">
-          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="28" height="22" rx="3"/><path d="M5 15h28"/><rect x="29" y="19" width="14" height="22" rx="3" class="mk"/><path d="M34 37h4"/></svg></span>
+          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="w-win"><rect x="5" y="9" width="28" height="22" rx="3"/><path d="M5 15h28"/></g><g class="w-ph"><rect x="29" y="19" width="14" height="22" rx="3" class="mk"/><path d="M34 37h4"/></g></svg></span>
           <h3>تطبيقات الويب والجوال</h3>
           <p>تطبيقات ويب وجوال يصمّمها ويبنيها ويسلّمها فريق واحد.</p>
           <span class="more">اعرف المزيد</span>
         </a></li>
         <li><a class="svc-card" href="/ar/services/cloud-and-devops/">
-          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 34a8 8 0 0 1-1-16 11 11 0 0 1 21 3 6.5 6.5 0 0 1-1 13z"/><path d="M20 27l4-4 4 4M24 23v10" /></svg></span>
+          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 34a8 8 0 0 1-1-16 11 11 0 0 1 21 3 6.5 6.5 0 0 1-1 13z"/><path class="c-up" d="M20 27l4-4 4 4M24 23v10"/></svg></span>
           <h3>السحابة وDevOps</h3>
           <p>استضافة وإصدارات ومراقبة تُبقي البرمجيات تعمل.</p>
           <span class="more">اعرف المزيد</span>
         </a></li>
         <li><a class="svc-card" href="/ar/services/ui-ux-design/">
-          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="30" height="24" rx="3"/><path d="M6 15h30M14 15v17"/><path d="M30 28l3 14 4-5 6 3-8-10z" class="mk"/></svg></span>
+          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="30" height="24" rx="3"/><path d="M6 15h30M14 15v17"/><path class="u-cur mk" d="M30 28l3 14 4-5 6 3-8-10z"/></svg></span>
           <h3>تصميم الواجهات وتجربة المستخدم</h3>
           <p>مسارات وشاشات يسهل فهمها واستخدامها.</p>
           <span class="more">اعرف المزيد</span>
         </a></li>
         <li><a class="svc-card" href="/ar/services/quality-assurance/">
-          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11z"/><path d="M17 24l5 5 9-10"/></svg></span>
+          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11z"/><path class="q-tick" pathLength="1" d="M17 24l5 5 9-10"/></svg></span>
           <h3>ضمان الجودة</h3>
           <p>اختبار يرافق كل إصدار، لا يأتي بعده.</p>
           <span class="more">اعرف المزيد</span>
         </a></li>
         <li><a class="svc-card" href="/ar/services/call-center-support/">
-          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 28v-5a14 14 0 0 1 28 0v5"/><rect x="6" y="26" width="8" height="12" rx="3"/><rect x="34" y="26" width="8" height="12" rx="3"/><path d="M38 38c0 5-6 6-12 6"/></svg></span>
+          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="k-ring"><path d="M10 28v-5a14 14 0 0 1 28 0v5"/><rect class="k-cup" x="6" y="26" width="8" height="12" rx="3"/><rect class="k-cup k-r" x="34" y="26" width="8" height="12" rx="3"/><path d="M38 38c0 5-6 6-12 6"/></g></svg></span>
           <h3>عمليات مراكز الاتصال</h3>
           <p>دعم مكتب مساعدة ومركز اتصال بمسار واضح إلى المختصين.</p>
           <span class="more">اعرف المزيد</span>
         </a></li>
         <li><a class="svc-card" href="/ar/services/staff-augmentation/">
-          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="16" r="6"/><path d="M5 38c0-8 5-12 12-12s12 4 12 12"/><circle cx="35" cy="14" r="5" stroke-dasharray="3 3.5"/><path d="M33 26c6 0 10 4 10 11" stroke-dasharray="3 3.5"/></svg></span>
+          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="16" r="6"/><path d="M5 38c0-8 5-12 12-12s12 4 12 12"/><g class="s-new"><circle cx="35" cy="14" r="5" stroke-dasharray="3 3.5"/><path d="M33 26c6 0 10 4 10 11" stroke-dasharray="3 3.5"/></g></svg></span>
           <h3>تعزيز الفريق بكفاءات إضافية</h3>
           <p>مهندسون ومختبرون ووكلاء دعم يُضافون إلى فريقك.</p>
           <span class="more">اعرف المزيد</span>
         </a></li>
         <li><a class="svc-card" href="/ar/services/digital-marketing/">
-          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 40h34"/><path d="M11 34V24M20 34V18M29 34V22M38 34V10"/><path d="M11 18l9-8 9 5 9-9"/><path d="M33 6h5v5"/></svg></span>
+          <span class="svc-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 40h34"/><g class="m-bars"><path d="M11 34V24"/><path d="M20 34V18"/><path d="M29 34V22"/><path d="M38 34V10"/></g><path d="M11 18l9-8 9 5 9-9"/><path d="M33 6h5v5"/></svg></span>
           <h3>التسويق الرقمي والنمو</h3>
           <p>تسويق قائم على الأداء وتحسين محركات البحث وإعلانات مدفوعة، بالاعتماد على البيانات.</p>
           <span class="more">اعرف المزيد</span>
