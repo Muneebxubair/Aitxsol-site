@@ -12,7 +12,7 @@ TEXT = {
 "Where AI, IT and Technology become solutions.": "حيث يصبح الذكاء الاصطناعي وتقنية المعلومات حلولاً.",
 # hero
 "AiTxSol is a software, AI and customer support company. We build products, automation and support operations for businesses that want honest estimates, progress they can see, and work they can rely on.":
-"AiTxSol شركة برمجيات وذكاء اصطناعي ودعم عملاء. نبني المنتجات والأتمتة وعمليات الدعم للشركات التي تريد تقديرات صادقة، وتقدّماً تراه بنفسها، وعملاً يمكنها الاعتماد عليه.",
+"AiTxSol شركة برمجيات وذكاء اصطناعي ودعم عملاء. نبني المنتجات والأتمتة وعمليات الدعم للشركات التي تريد تقديرات صادقة، وتقدّماً ترونه بأنفسكم، وعملاً يمكنكم الاعتماد عليه.",
 "Start a conversation": "ابدأ المحادثة",
 "Honest estimates": "تقديرات صادقة", "Visible progress": "تقدّم ظاهر", "Quality above all": "الجودة أولاً",
 # strip

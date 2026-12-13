@@ -137,10 +137,11 @@ nav.main a.gj:hover .gj-i,nav.main a.gj:focus-visible .gj-i,nav.main a.gj[aria-c
 nav.main a.gj[aria-current="page"]{border-bottom:0;padding-bottom:0}
 nav.main a.gj.live .gj-i{display:none}
 nav.main a.gj canvas{display:block;width:64px;height:64px;margin:-12px -10px}
-.mnav a.gj canvas{display:none}
-.mnav a.gj{display:flex;align-items:center;gap:10px}
+.mnav a.gj{display:flex;align-items:center;line-height:0;padding-top:4px;padding-bottom:4px;padding-inline-start:6px}
+.mnav a.gj .gj-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mnav a.gj .gj-i{width:22px;height:29px}
-.mnav a.gj{padding-left:6px}
+.mnav a.gj.live .gj-i{display:none}
+.mnav a.gj canvas{display:block;width:64px;height:64px;margin:-6px -10px}
 @media (prefers-reduced-motion:reduce){.gj-i{transition:none}}
 nav.main a:hover,nav.main a[aria-current="page"]{color:var(--white)}
 nav.main a[aria-current="page"]{border-bottom:2px solid var(--amber);padding-bottom:2px}
@@ -682,7 +683,7 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
     <div class="wrap">
       <div>
         <h1>حيث يصبح الذكاء الاصطناعي وتقنية المعلومات حلولاً.</h1>
-        <p class="lede">AiTxSol شركة برمجيات وذكاء اصطناعي ودعم عملاء. نبني المنتجات والأتمتة وعمليات الدعم للشركات التي تريد تقديرات صادقة، وتقدّماً تراه بنفسها، وعملاً يمكنها الاعتماد عليه.</p>
+        <p class="lede">AiTxSol شركة برمجيات وذكاء اصطناعي ودعم عملاء. نبني المنتجات والأتمتة وعمليات الدعم للشركات التي تريد تقديرات صادقة، وتقدّماً ترونه بأنفسكم، وعملاً يمكنكم الاعتماد عليه.</p>
         <div class="actions">
           <a class="btn btn-amber" href="#contact">ابدأ المحادثة</a>
           <a class="btn btn-light" href="#values">طريقة عملنا</a>
@@ -1532,8 +1533,11 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
 (function(){
   /* the menu jellyfish: same movement as the cursor jellyfish, in gold; it turns to face the cursor */
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-  var a=document.querySelector('nav.main a.gj'); if(!a) return;
+  var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches, targets=[];
+  var dk=document.querySelector('nav.main a.gj'), mb=document.querySelector('#mnav a.gj');
+  if(dk&&fine) targets.push(dk);
+  if(mb) targets.push(mb); /* phone menu: same jellyfish, runs only while the menu is open */
+  targets.forEach(function(a){
   var S=64, dpr=Math.min(window.devicePixelRatio||1,2);
   var c=document.createElement('canvas'); c.setAttribute('aria-hidden','true'); c.width=S*dpr; c.height=S*dpr;
   var g=c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
@@ -1578,6 +1582,7 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
   if('IntersectionObserver' in window)new IntersectionObserver(function(en){visible=en[0].isIntersecting;if(visible)start()}).observe(a);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)start()});
   start();
+  });
 })();
 </script>
 <nav class="mbar" aria-label="تواصل سريع">
