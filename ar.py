@@ -176,8 +176,8 @@ TEXT = {
 "Short, practical tips from our team, shared on LinkedIn. One idea at a time, in plain language.": "نصائح قصيرة وعملية من فريقنا، تُنشر على لينكدإن. فكرة واحدة في كل مرة، بلغة بسيطة.",
 "Sharing what we know matters as much as using it.": "مشاركة ما نعرفه لا تقل أهمية عن استخدامه.",
 "Golden Jellies are our way of sharing practical tips and advice based on our experience.": "Golden Jellies هي طريقتنا في مشاركة نصائح وإرشادات عملية مستمدة من خبرتنا.",
-"LinkedIn shows this post. It loads as you scroll to it.": "تعرض لينكدإن هذا المنشور، ويُحمَّل أثناء تمريرك للوصول إليه.",
-"Show post from LinkedIn": "عرض المنشور من لينكدإن",
+"LinkedIn shows this post. It loads when you choose to show it.": "تعرض لينكدإن هذا المنشور، ويُحمَّل عندما تختار عرضه.",
+"Show post from LinkedIn": "عرض المنشور من لينكدإن", "Show all LinkedIn posts": "عرض كل منشورات لينكدإن",
 "Open on LinkedIn": "افتح على لينكدإن",
 "Search the tips": "ابحث في النصائح",
 "No tips match your search. Try another word.": "لا توجد نصائح مطابقة لبحثك. جرّب كلمة أخرى.",
@@ -202,6 +202,7 @@ TEXT = {
 "AI and automation": "الذكاء الاصطناعي والأتمتة", "Web and mobile apps": "تطبيقات الويب والجوال",
 "Company": "الشركة", "Contact": "اتصل بنا",
 "© 2026 AiTxSol. All rights reserved.": "© 2026 AiTxSol. جميع الحقوق محفوظة.",
+"Privacy policy": "سياسة الخصوصية", "Terms and conditions": "الشروط والأحكام", "Cookie policy": "سياسة ملفات تعريف الارتباط",
 "WhatsApp +92 345 4196569": "واتساب <bdi dir=\"ltr\">+92 345 4196569</bdi>",
 "+92 345 4196569": "<bdi dir=\"ltr\">+92 345 4196569</bdi>",
 "hello@aitxsol.com": "<bdi dir=\"ltr\">hello@aitxsol.com</bdi>",
@@ -358,7 +359,12 @@ import services as _SV
 for _k,_v in _SV.AR_TEXT.items(): TEXT.setdefault(_k,_v)
 for _k,_v in _SV.AR_META.items(): META.setdefault(_k,_v)
 JS["var old={'#team':'/team/','#staff-augmentation':'/services/staff-augmentation/','#digital-marketing':'/services/digital-marketing/'};"]="var old={'#team':'/ar/team/','#staff-augmentation':'/ar/services/staff-augmentation/','#digital-marketing':'/ar/services/digital-marketing/'};"
-PATHS = {'home': ('/', '/ar/'), 'team': ('/team/', '/ar/team/'), 'jellies': ('/golden-jellies/', '/ar/golden-jellies/')}
+ATTR['<span>I agree that Google reCAPTCHA runs when I send this form, to stop spam. It sets cookies and sends technical data to Google. See the <a href="/privacy/">privacy policy</a> and <a href="/cookies/">cookie policy</a>.</span>']='<span>أوافق على تشغيل Google reCAPTCHA عند إرسال هذا النموذج لمنع الرسائل المزعجة. فهو يضبط ملفات تعريف ارتباط ويرسل بيانات تقنية إلى Google. راجع <a href="/privacy/">سياسة الخصوصية</a> و<a href="/cookies/">سياسة ملفات تعريف الارتباط</a>.</span>'
+ATTR['<p>These posts are shown by LinkedIn. LinkedIn may set cookies and collect technical data when a post loads. Nothing loads until you choose to. See the <a href="/cookies/">cookie policy</a>.</p>']='<p>تعرض لينكدإن هذه المنشورات، وقد تضبط ملفات تعريف ارتباط وتجمع بيانات تقنية عند تحميل المنشور. لا يُحمَّل شيء حتى تختار ذلك. راجع <a href="/cookies/">سياسة ملفات تعريف الارتباط</a>.</p>'
+JS["'Please tick the box to allow Google reCAPTCHA, or email us at hello@aitxsol.com instead.'"]="'يرجى وضع علامة على الخانة للسماح بـGoogle reCAPTCHA، أو راسلنا على hello@aitxsol.com.'"
+
+PATHS = {'home': ('/', '/ar/'), 'team': ('/team/', '/ar/team/'), 'jellies': ('/golden-jellies/', '/ar/golden-jellies/'),
+         'privacy': ('/privacy/', '/ar/privacy/'), 'terms': ('/terms/', '/ar/terms/'), 'cookies': ('/cookies/', '/ar/cookies/')}
 for _s in _SV.SERVICES: PATHS['svc-'+_s['slug']] = (f'/services/{_s["slug"]}/', f'/ar/services/{_s["slug"]}/')
 
 def _tr_text(html):
@@ -387,6 +393,7 @@ def arabic(html, page):
     h = h.replace('content="Our team – AiTxSol"', f'content="{TEXT["Our team – AiTxSol"]}"')
     h = h.replace('<span class="cf-count" id="cf-count">', '<span class="cf-count" id="cf-count" dir="ltr">').replace('<span class="cf-count" id="mf-count">', '<span class="cf-count" id="mf-count" dir="ltr">')
     # internal links -> Arabic pages
+    for _l in ('privacy', 'terms', 'cookies'): h = h.replace(f'href="/{_l}/"', f'href="/ar/{_l}/"')
     h = h.replace('href="/team/"', 'href="/ar/team/"').replace('href="/golden-jellies/"', 'href="/ar/golden-jellies/"').replace('href="/services/', 'href="/ar/services/').replace('href="/#', 'href="/ar/#')
     if page != 'home': h = h.replace('href="/"', 'href="/ar/"')
     h = re.sub(r'(<a class="wordmark" href=")(#top|/ar/)(")', lambda m: m.group(1) + ('/ar/' if page != 'home' else '#top') + m.group(3), h)

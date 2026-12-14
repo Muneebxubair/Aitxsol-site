@@ -339,7 +339,29 @@ footer.site h3{margin:0 0 14px;font-family:var(--display);font-weight:500;font-s
 footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 footer.site a{text-decoration:none}
 footer.site a:hover{color:var(--white)}
+footer.site .legal a{text-decoration:underline;text-underline-offset:3px}
+footer.site .legal .ll{display:flex;gap:18px;flex-wrap:wrap}
+.jconsent{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 24px}
+.jconsent p{margin:0;color:var(--steel);font-size:.95rem;max-width:44em}
+.jconsent[hidden]{display:none}
 footer.site .legal{border-top:1px solid #383C42;padding:22px 0 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.88rem}
+
+.lp-hero{background:var(--navy);color:var(--white);padding:84px 0 64px}
+.lp-hero h1{font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:700;max-width:16em}
+.lp-hero p{margin-top:18px;color:#D3D6DB;font-size:1.15rem;max-width:36em}
+.lp{padding:56px 0 96px}
+.lp .wrap{max-width:820px}
+.lp h2{margin:38px 0 10px;font-size:1.3rem;line-height:1.3}
+.lp p,.lp li{line-height:1.7;max-width:none}
+.lp ul{padding-inline-start:1.3em;margin:10px 0}
+.lp li{margin:6px 0}
+.lp .upd{color:var(--steel);font-size:.95rem;margin:0}
+.lp a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.lp a.btn{text-decoration:none}
+.lp .ct{width:100%;border-collapse:collapse;font-size:.93rem;margin:14px 0}
+.lp .ct th,.lp .ct td{border:1px solid var(--line);padding:10px 12px;text-align:start;vertical-align:top}
+.lp .ct th{background:var(--mist);font-weight:600}
+@media (max-width:640px){.lp .ct,.lp .ct tbody,.lp .ct tr,.lp .ct td{display:block;width:100%}.lp .ct thead{position:absolute;left:-9999px}.lp .ct tr{border:1px solid var(--line);border-radius:8px;margin:0 0 12px}.lp .ct td{border:0;border-bottom:1px solid var(--line)}.lp .ct td:last-child{border-bottom:0}}
 
 /* team page */
 .tp-hero{background:var(--navy);color:var(--white);padding:96px 0 84px;position:relative;overflow:hidden}
@@ -472,6 +494,9 @@ html[dir=rtl] .gj-hero::after{background:linear-gradient(270deg,rgba(31,33,36,.7
 .ctabs button[aria-selected="true"]{background:var(--navy);color:var(--white)}
 .ctabs button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .cform input[type=date]{min-height:48px}
+.cform label.cf-consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem;color:var(--steel);line-height:1.45}
+.cform label.cf-consent input{width:20px;height:20px;min-width:20px;margin:1px 0 0;padding:0;accent-color:var(--navy)}
+.cform label.cf-consent a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
 .cform .cf-note{margin:0;max-width:none;text-align:left;font-size:.92rem;color:var(--steel)}
 #book{scroll-margin-top:96px}
 .book-link{margin-top:22px}
@@ -947,6 +972,7 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
         <label><span>الشركة <span class="opt">(اختياري)</span></span><input type="text" name="company" autocomplete="organization"></label>
         <label>ما الذي تبنيه؟<textarea name="message" rows="5" maxlength="1500" required aria-describedby="cf-count"></textarea><span class="cf-count" id="cf-count" dir="ltr">0 / 1500</span></label>
         <div class="hp" aria-hidden="true"><label>اترك هذا الحقل فارغاً<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="cf-consent"><input type="checkbox" class="cf-allow"><span>أوافق على تشغيل Google reCAPTCHA عند إرسال هذا النموذج لمنع الرسائل المزعجة. فهو يضبط ملفات تعريف ارتباط ويرسل بيانات تقنية إلى Google. راجع <a href="/ar/privacy/">سياسة الخصوصية</a> و<a href="/ar/cookies/">سياسة ملفات تعريف الارتباط</a>.</span></label>
         <button class="btn btn-navy" type="submit" id="cf-send">إرسال الرسالة</button>
         <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
       </form>
@@ -958,6 +984,7 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
         <label>التاريخ المفضّل<input type="date" name="date" required></label>
         <label>ما الذي تودّ مناقشته؟<textarea name="message" rows="4" maxlength="600" required aria-describedby="mf-count"></textarea><span class="cf-count" id="mf-count" dir="ltr">0 / 600</span></label>
         <div class="hp" aria-hidden="true"><label>اترك هذا الحقل فارغاً<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="cf-consent"><input type="checkbox" class="cf-allow"><span>أوافق على تشغيل Google reCAPTCHA عند إرسال هذا النموذج لمنع الرسائل المزعجة. فهو يضبط ملفات تعريف ارتباط ويرسل بيانات تقنية إلى Google. راجع <a href="/ar/privacy/">سياسة الخصوصية</a> و<a href="/ar/cookies/">سياسة ملفات تعريف الارتباط</a>.</span></label>
         <button class="btn btn-navy" type="submit" id="mf-send">إرسال طلب الاجتماع</button>
         <p class="cf-note">سنردّ عليك عبر البريد الإلكتروني لتأكيد موعد مناسب لك.</p>
         <p class="cf-status" id="mf-status" role="status" aria-live="polite"></p>
@@ -1010,7 +1037,7 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
         </ul>
       </div>
     </div>
-    <div class="legal"><span>© 2026 AiTxSol. جميع الحقوق محفوظة.</span><span>لاهور، باكستان</span></div>
+    <div class="legal"><span>© 2026 AiTxSol. جميع الحقوق محفوظة.</span><span class="ll"><a href="/ar/privacy/">سياسة الخصوصية</a><a href="/ar/terms/">الشروط والأحكام</a><a href="/ar/cookies/">سياسة ملفات تعريف الارتباط</a></span><span>لاهور، باكستان</span></div>
   </div>
 </footer>
 
@@ -1194,9 +1221,18 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
   var ENDPOINT='/contact.php';
   var SITEKEY='6LebojouAAAAAPTDuVeYsbUutm8X6IytLnQZt1gq', capOn=SITEKEY.indexOf('YOUR_')!==0;
   /* load reCAPTCHA only when the visitor starts using the form (less third-party tracking on page load) */
-  var capP=null;
+  var capP=null, KEY='aitx_recaptcha';
+  function stored(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
+  var boxes=[].slice.call(document.querySelectorAll('.cf-allow'));
+  function allowed(){return boxes.some(function(b){return b.checked})}
+  function syncBoxes(on){boxes.forEach(function(b){b.checked=on})}
+  function remember(on){try{if(on){localStorage.setItem(KEY,'1')}else{localStorage.removeItem(KEY)}}catch(e){}}
+  syncBoxes(stored());
+  boxes.forEach(function(b){b.addEventListener('change',function(){syncBoxes(b.checked); remember(b.checked)})});
+  window.AITX_captchaAllowed=allowed;
+  window.AITX_resetConsent=function(){setTimeout(function(){syncBoxes(stored())},0)};
   function loadCaptcha(){
-    if(!capOn) return Promise.resolve();
+    if(!capOn||!allowed()) return Promise.resolve();
     if(capP) return capP;
     capP=new Promise(function(res){
       var gs=document.createElement('script'); gs.src='https://www.google.com/recaptcha/api.js?render='+SITEKEY; gs.async=true;
@@ -1205,8 +1241,8 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
     return capP;
   }
   window.AITX_loadCaptcha=loadCaptcha;
-  f.addEventListener('focusin',loadCaptcha,{once:true});
-  f.addEventListener('pointerdown',loadCaptcha,{once:true});
+  f.addEventListener('focusin',loadCaptcha); f.addEventListener('pointerdown',loadCaptcha);
+  boxes.forEach(function(b){b.addEventListener('change',loadCaptcha)});
   function getToken(){
     return loadCaptcha().then(function(){ return new Promise(function(res){
       if(!capOn||!window.grecaptcha){res('');return}
@@ -1226,12 +1262,13 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
     var okEmail=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
     bad(f.name,!name); bad(f.email,!okEmail); bad(f.message,!msg);
     if(!name||!okEmail||!msg){say('يرجى كتابة اسمك وعنوان بريد إلكتروني صحيح ورسالة قصيرة.','err'); return}
-    if(d.get('website')||Date.now()-t0<3000){say('شكراً لك، رسالتك في طريقها إلينا.','ok'); f.reset(); return}
+    if(d.get('website')||Date.now()-t0<3000){say('شكراً لك، رسالتك في طريقها إلينا.','ok'); f.reset(); window.AITX_resetConsent(); return}
+    if(capOn&&!allowed()){say('يرجى وضع علامة على الخانة للسماح بـGoogle reCAPTCHA، أو راسلنا على hello@aitxsol.com.','err'); return}
     btn.disabled=true; say('جارٍ الإرسال...');
     getToken().then(function(token){return fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({name:name,email:email,company:(d.get('company')||'').trim(),message:msg,captcha:token})})})
     .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success==='false'||j.success===false){throw new Error('send failed')}})})
-    .then(function(){say('شكراً لك. وصلتنا رسالتك وسنردّ عليك عبر البريد الإلكتروني.','ok'); f.reset(); t0=Date.now()})
+    .then(function(){say('شكراً لك. وصلتنا رسالتك وسنردّ عليك عبر البريد الإلكتروني.','ok'); f.reset(); window.AITX_resetConsent(); t0=Date.now()})
     .catch(function(){say('تعذّر إرسال رسالتك. يرجى مراسلتنا على hello@aitxsol.com.','err')})
     .then(function(){btn.disabled=false});
   });
@@ -1256,7 +1293,7 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
   var ta=f.querySelector('textarea[name=message]'), cc=document.getElementById('mf-count'), LIM=600;
   function count(){var n=ta.value.length; cc.textContent=n+' / '+LIM; cc.className='cf-count'+(n>=LIM?' max':n>=LIM*.9?' warn':'')}
   ta.addEventListener('input',count); f.addEventListener('reset',function(){setTimeout(count,0)}); count();
-  f.addEventListener('focusin',function(){if(window.AITX_loadCaptcha)window.AITX_loadCaptcha()},{once:true});
+  f.addEventListener('focusin',function(){if(window.AITX_loadCaptcha)window.AITX_loadCaptcha()});
   function say(msg,cls){st.textContent=msg; st.className='cf-status'+(cls?' '+cls:'')}
   function bad(el,on){if(on){el.setAttribute('aria-invalid','true')}else{el.removeAttribute('aria-invalid')}}
   f.addEventListener('submit',function(e){
@@ -1266,12 +1303,13 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
     bad(f.name,!name); bad(f.email,!okEmail); bad(f.date,!okDate); bad(f.message,!msg);
     if(!name||!okEmail||!msg){say('يرجى كتابة اسمك وعنوان بريد إلكتروني صحيح وملاحظة قصيرة.','err'); return}
     if(!okDate){say('يرجى اختيار تاريخ ضمن الأيام التسعين القادمة.','err'); return}
-    if(d.get('website')||Date.now()-t0<3000){say('شكراً لك. وصلنا طلب الاجتماع وسنؤكد لك الموعد عبر البريد الإلكتروني.','ok'); f.reset(); return}
+    if(d.get('website')||Date.now()-t0<3000){say('شكراً لك. وصلنا طلب الاجتماع وسنؤكد لك الموعد عبر البريد الإلكتروني.','ok'); f.reset(); if(window.AITX_resetConsent)window.AITX_resetConsent(); return}
+    if(window.AITX_captchaAllowed&&!window.AITX_captchaAllowed()){say('يرجى وضع علامة على الخانة للسماح بـGoogle reCAPTCHA، أو راسلنا على hello@aitxsol.com.','err'); return}
     btn.disabled=true; say('جارٍ الإرسال...');
     (window.AITX_getToken?window.AITX_getToken():Promise.resolve('')).then(function(token){return fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({type:'meeting',name:name,email:email,date:date,message:msg,captcha:token})})})
     .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success==='false'||j.success===false){throw new Error('send failed')}})})
-    .then(function(){say('شكراً لك. وصلنا طلب الاجتماع وسنؤكد لك الموعد عبر البريد الإلكتروني.','ok'); f.reset(); t0=Date.now()})
+    .then(function(){say('شكراً لك. وصلنا طلب الاجتماع وسنؤكد لك الموعد عبر البريد الإلكتروني.','ok'); f.reset(); if(window.AITX_resetConsent)window.AITX_resetConsent(); t0=Date.now()})
     .catch(function(){say('تعذّر إرسال طلبك. يرجى مراسلتنا على hello@aitxsol.com.','err')})
     .then(function(){btn.disabled=false});
   });
@@ -1292,6 +1330,13 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
     none.hidden=shown>0;
   }
   if(q) q.addEventListener('input',filter);
+  var LIKEY='aitx_linkedin', note=document.getElementById('li-note'), liAll=document.getElementById('li-all');
+  function liOK(){try{return localStorage.getItem(LIKEY)==='1'}catch(e){return false}}
+  if(note&&liOK()) note.hidden=true;
+  if(liAll) liAll.addEventListener('click',function(){
+    try{localStorage.setItem(LIKEY,'1')}catch(e){}
+    note.hidden=true; window.dispatchEvent(new Event('aitx-li'));
+  });
   function init(card){
     var b=card.querySelector('.jload'), box=card.querySelector('.jbox'), u=card.getAttribute('data-urn')||'';
     if(!b||!box||!URN.test(u)) return;
@@ -1303,13 +1348,16 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
       f.title=t?t.textContent:'LinkedIn post'; f.setAttribute('loading','lazy'); f.setAttribute('allowfullscreen','');
       box.replaceWith(f);
     }
-    b.addEventListener('click',load);
-    if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){
-        if(es.some(function(e){return e.isIntersecting})){io.disconnect();load()}
-      },{rootMargin:'200px'});
-      io.observe(box);
-    } else { load() }
+    b.addEventListener('click',function(){load()});
+    window.addEventListener('aitx-li',function(){load()});
+    if(liOK()){
+      if('IntersectionObserver' in window){
+        var io=new IntersectionObserver(function(es){
+          if(es.some(function(e){return e.isIntersecting})){io.disconnect();load()}
+        },{rootMargin:'200px'});
+        io.observe(box);
+      } else { load() }
+    }
   }
   var first=grid.querySelector('.jx'), tpl=first?first.cloneNode(true):null;
   grid.querySelectorAll('.jx').forEach(init);
@@ -1321,7 +1369,7 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
     if(!tpl||!posts.length||shown.join(',')===nums(posts)) return;
     var ok=posts.filter(function(p){return p&&typeof p.title==='string'&&URN.test(ar&&p.urn_ar?p.urn_ar:p.urn)});
     if(!ok.length) return;
-    var keep={};
+    var keep=Object.create(null);   /* no inherited keys such as __proto__ */
     grid.querySelectorAll('.jx').forEach(function(c){var h=c.querySelector('h2');if(h&&h.getAttribute('lang')==='ar')keep[c.getAttribute('data-num')]=h.textContent});
     grid.querySelectorAll('.jx').forEach(function(c){c.remove()});
     ok.forEach(function(p){

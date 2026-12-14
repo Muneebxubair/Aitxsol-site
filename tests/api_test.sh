@@ -2,7 +2,7 @@
 # Tests api/posts.php with PHP's built-in server and a throwaway data folder.
 cd "$(dirname "$0")/.."
 php -l api/posts.php >/dev/null || { echo "FAIL api syntax"; exit 1; }
-D=$(mktemp -d); export AITX_DATA_DIR="$D"; P=8791
+D=$(mktemp -d); export AITX_DATA_DIR="$D"; export AITX_TMP_DIR="$D"; P=8791
 php -S 127.0.0.1:$P -t . >/dev/null 2>&1 & S=$!; sleep 1
 U=http://127.0.0.1:$P/api/posts.php; T=testtoken-$RANDOM-$RANDOM
 chk(){ [ "$2" = "$3" ] && echo "PASS  $1" || { echo "FAIL  $1 (got $2, want $3)"; FAILED=1; }; }
@@ -29,5 +29,10 @@ chk "unicode kept" "$(echo "$L" | python3 -c 'import sys,json;print(json.load(sy
 curl -s -o /dev/null -X POST -H "Authorization: Bearer $T" -d '{"num":3,"title":"t","urn":"urn:li:activity:7600000000000000001","published":0}' $U
 chk "unpublish hides post" "$(curl -s $U | python3 -c 'import sys,json;print([p["num"] for p in json.load(sys.stdin)["posts"]])')" "[2]"
 chk "db file not under web root" "$([ -f ./posts.sqlite ] && echo bad || echo ok)" ok
+for i in 1 2 3 4 5 6 7 8; do code -X POST -H "Authorization: Bearer bad$i" -d "$J" $U >/dev/null; done
+chk "locked after 8 wrong tokens (429)" "$(code -X POST -H "Authorization: Bearer bad9" -d "$J" $U)" 429
+chk "lock also stops the right token" "$(code -X POST -H "Authorization: Bearer $T" -d "$J" $U)" 429
+chk "spoofed CF-Connecting-IP does not dodge the lock" "$(code -X POST -H "CF-Connecting-IP: 8.8.8.8" -H "X-Forwarded-For: 8.8.4.4" -H "Authorization: Bearer $T" -d "$J" $U)" 429
+chk "reading the list still works while locked" "$(code $U)" 200
 kill $S 2>/dev/null; rm -rf "$D"
 [ -z "$FAILED" ] || exit 1

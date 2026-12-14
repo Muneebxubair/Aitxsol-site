@@ -88,4 +88,28 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://aitxsol.com/services/digital-marketing/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://aitxsol.com/ar/services/digital-marketing/"/>
   </url>
+  <url><loc>https://aitxsol.com/privacy/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitxsol.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aitxsol.com/ar/privacy/"/>
+  </url>
+  <url><loc>https://aitxsol.com/terms/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitxsol.com/terms/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aitxsol.com/ar/terms/"/>
+  </url>
+  <url><loc>https://aitxsol.com/cookies/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitxsol.com/cookies/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aitxsol.com/ar/cookies/"/>
+  </url>
+  <url><loc>https://aitxsol.com/ar/privacy/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitxsol.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aitxsol.com/ar/privacy/"/>
+  </url>
+  <url><loc>https://aitxsol.com/ar/terms/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitxsol.com/terms/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aitxsol.com/ar/terms/"/>
+  </url>
+  <url><loc>https://aitxsol.com/ar/cookies/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitxsol.com/cookies/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aitxsol.com/ar/cookies/"/>
+  </url>
 </urlset>

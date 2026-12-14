@@ -92,6 +92,33 @@ def service_page(s):
     return p
 SPAGES={s['slug']:service_page(s) for s in SV.SERVICES}
 
+
+# ---- Legal pages (privacy, terms, cookies) ----
+import legal as LG
+def legal_page(slug, lang):
+    d=(LG.AR if lang=='ar' else LG.EN)[slug]
+    p=drop_main(drop_main(src,'<main id="team-view" hidden>'),'<main id="jellies-view" hidden>')
+    i=p.index('<main id="top" class="view-home">'); j=p.index('</main>',i)+len('</main>')
+    p=p[:i]+LG.main_html(slug,lang)+p[j:]
+    assert ROUTE.search(p)
+    js="(function(){\n  window.scrollTo(0,0);\n"+(("  "+LG.RESET_JS[lang]+"\n") if slug=='cookies' else "")+"})();"
+    p=ROUTE.sub(lambda m:js,p)
+    for k in ['contact','engagement','process','services','values','work']: p=p.replace(f'href="#{k}"',f'href="/#{k}"')
+    p=p.replace('href="#top"','href="/"')
+    url=f'https://aitxsol.com/{slug}/'; ti=d['title']; de=d['desc']
+    H=[("<title>AiTxSol – Where AI, IT and Technology become solutions</title>",f"<title>{ti}</title>"),
+    ('content="AiTxSol is a software, AI and customer support company. Honest estimates, visible progress, clear ownership and work built to a high standard."',f'content="{de}"'),
+    ('<link rel="canonical" href="https://aitxsol.com/">',f'<link rel="canonical" href="{url}">'),
+    ('<meta property="og:title" content="AiTxSol – Where AI, IT and Technology become solutions">',f'<meta property="og:title" content="{ti}">'),
+    ('<meta property="og:description" content="Software, AI and customer support delivered with honest estimates, visible progress and clear ownership.">',f'<meta property="og:description" content="{de}">'),
+    ('<meta property="og:url" content="https://aitxsol.com/">',f'<meta property="og:url" content="{url}">'),
+    ('<meta name="twitter:title" content="AiTxSol – Where AI, IT and Technology become solutions">',f'<meta name="twitter:title" content="{ti}">'),
+    ('<meta name="twitter:description" content="Software, AI and customer support delivered with honest estimates, visible progress and clear ownership.">',f'<meta name="twitter:description" content="{de}">')]
+    for a_,b_ in H:
+        assert a_ in p,a_[:60]; p=p.replace(a_,b_,1)
+    return p
+LPAGES={(s_,l_):legal_page(s_,l_) for s_ in LG.SLUGS for l_ in ('en','ar')}
+
 import ar as AR
 import re as _re
 def _twin(html, lang):
@@ -132,7 +159,7 @@ def _render_posts():
         out.append(f'''<article class="jx" data-num="{p['num']}" data-urn="{p['urn']}"{ua} data-keywords="{p['keywords']}"{ka}>
           <h2 lang="en" dir="ltr">{p['title']}</h2>
           <div class="jbox">
-            <p>LinkedIn shows this post. It loads as you scroll to it.</p>
+            <p>LinkedIn shows this post. It loads when you choose to show it.</p>
             <button type="button" class="btn btn-amber jload">Show post from LinkedIn</button>
           </div>
           <a class="jlink" href="https://www.linkedin.com/feed/update/{p['urn']}/" target="_blank" rel="noopener noreferrer">Open on LinkedIn</a>
@@ -151,6 +178,10 @@ for s_ in SV.SERVICES:
 for s_ in SV.SERVICES:
     sl=s_['slug']
     PAGES.append((f'/ar/services/{sl}/',f'ar/services/{sl}/index.html',AR.arabic(SPAGES[sl],'svc-'+sl)))
+for s_ in LG.SLUGS:
+    PAGES.append((f'/{s_}/',f'{s_}/index.html',AR.english_alternates(LPAGES[(s_,'en')],s_)))
+for s_ in LG.SLUGS:
+    PAGES.append((f'/ar/{s_}/',f'ar/{s_}/index.html',AR.arabic(LPAGES[(s_,'ar')],s_)))
 os.makedirs(os.path.join(ROOT,'ar','team'),exist_ok=True)
 os.makedirs(os.path.join(ROOT,'team'),exist_ok=True)
 os.makedirs(os.path.join(ROOT,'golden-jellies'),exist_ok=True)
@@ -161,6 +192,7 @@ for path,f,html in PAGES:
 ALT={'/':'/ar/','/team/':'/ar/team/','/golden-jellies/':'/ar/golden-jellies/','/ar/':'/','/ar/team/':'/team/','/ar/golden-jellies/':'/golden-jellies/'}
 for s_ in SV.SERVICES:
     ALT[f'/services/{s_["slug"]}/']=f'/ar/services/{s_["slug"]}/'; ALT[f'/ar/services/{s_["slug"]}/']=f'/services/{s_["slug"]}/'
+for s_ in LG.SLUGS: ALT[f'/{s_}/']=f'/ar/{s_}/'; ALT[f'/ar/{s_}/']=f'/{s_}/'
 def entry(p):
     en,arp=(p,ALT[p]) if not p.startswith('/ar/') else (ALT[p],p)
     return (f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod>\n'

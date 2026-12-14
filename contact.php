@@ -17,6 +17,8 @@ const MAX_DAYS    = 120;     // furthest-ahead meeting date accepted
 const DAILY_CAP   = 100;     // messages per day, all visitors combined
 const MIN_SCORE   = 0.5;
 
+require_once __DIR__ . '/ipcheck.php';   // real visitor IP; ignores spoofed headers
+
 header_remove('X-Powered-By');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -77,7 +79,7 @@ if ($token === '') out(false, 403);
 $ctx = stream_context_create(['http' => [
     'method'  => 'POST',
     'header'  => "Content-Type: application/x-www-form-urlencoded\r\n",
-    'content' => http_build_query(['secret' => $secret, 'response' => $token, 'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '']),
+    'content' => http_build_query(['secret' => $secret, 'response' => $token, 'remoteip' => aitx_client_ip()]),
     'timeout' => 8,
 ]]);
 $verify = json_decode((string)@file_get_contents('https://www.google.com/recaptcha/api/siteverify', false, $ctx), true);
@@ -99,7 +101,7 @@ function locked_counter($file, callable $fn) {
     return $allowed;
 }
 // 1) one message per IP every 30 seconds
-$ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+$ip = aitx_client_ip();
 $ok = locked_counter($tmp . '/aitxsol_cf_' . hash('sha256', $ip . '|aitxsol'), function ($v) {
     return (time() - (int)$v < 30) ? [false, null] : [true, time()];
 });

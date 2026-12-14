@@ -3,7 +3,7 @@
 # Starts PHP's built-in server against a scratch copy; sends no email and needs no network.
 set -u
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
-W="$(mktemp -d)"; mkdir -p "$W/public_html"; cp "$HERE/contact.php" "$W/public_html/"
+W="$(mktemp -d)"; mkdir -p "$W/public_html"; cp "$HERE/contact.php" "$HERE/ipcheck.php" "$W/public_html/"
 PORT=8099; URL="http://127.0.0.1:$PORT/contact.php"; O='Origin: https://aitxsol.com'; J='Content-Type: application/json'
 php -S 127.0.0.1:$PORT -t "$W/public_html" >/dev/null 2>&1 & PID=$!
 trap 'kill $PID 2>/dev/null; rm -rf "$W"' EXIT
@@ -45,4 +45,5 @@ check "fake captcha token rejected"     403 "$(code -X POST -H "$J" -H "$O" -d "
 check "meeting: valid, bad captcha 403"   403 "$(code -X POST -H "$J" -H "$O" -d "$(m $D1 hi)" $URL)"
 hdrs=$(curl -s --noproxy '*' -D - -o /dev/null $URL)
 if echo "$hdrs" | grep -qi '^x-powered-by'; then echo "FAIL  X-Powered-By still sent"; fail=1; else echo "PASS  no X-Powered-By"; fi
+check "ipcheck.php is not directly reachable" 404 "$(code http://127.0.0.1:$PORT/ipcheck.php)"
 exit $fail

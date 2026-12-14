@@ -8,6 +8,8 @@ declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
+require_once dirname(__DIR__) . '/ipcheck.php';
+$tmpDir = getenv('AITX_TMP_DIR') ?: sys_get_temp_dir();
 $dataDir = getenv('AITX_DATA_DIR') ?: dirname((string)($_SERVER['DOCUMENT_ROOT'] ?? __DIR__)) . '/aitxsol-data';
 $URN = '/^urn:li:(activity|share|ugcPost):\d{10,25}$/';
 
@@ -46,10 +48,28 @@ $cfg = is_file($cfgFile) ? include $cfgFile : [];
 $hash = is_array($cfg) ? (string)($cfg['token_sha256'] ?? '') : '';
 if ($hash === '') out(503, ['error' => 'writes are not configured']);
 
+// Brute-force lock: too many wrong tokens from one address in a short time -> refused outright for a while.
+const MAX_BAD_TOKENS = 8;      // wrong tokens allowed per window
+const LOCK_WINDOW    = 900;    // seconds (15 minutes)
+$ip = aitx_client_ip();
+$failFile = $tmpDir . '/aitxsol_api_fail_' . hash('sha256', $ip . '|aitxsol-api');
+function fail_state(string $file): array {            // [count, window start]
+  $raw = is_file($file) ? trim((string)@file_get_contents($file)) : '';
+  $parts = explode('|', $raw) + [0, 0];
+  $n = (int)$parts[0]; $t = (int)$parts[1];
+  return (time() - $t > LOCK_WINDOW) ? [0, time()] : [$n, $t];
+}
+[$bad, $since] = fail_state($failFile);
+if ($bad >= MAX_BAD_TOKENS) { header('Retry-After: ' . max(1, LOCK_WINDOW - (time() - $since))); out(429, ['error' => 'too many attempts']); }
+
 $auth = (string)($_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? $_SERVER['HTTP_X_API_TOKEN'] ?? '');
 $token = preg_match('/^Bearer\s+(\S+)$/i', $auth, $m) ? $m[1] : $auth;
-// crude brute-force slowdown: fixed delay on any failure
-if ($token === '' || !hash_equals($hash, hash('sha256', $token))) { usleep(400000); out(401, ['error' => 'unauthorized']); }
+if ($token === '' || !hash_equals($hash, hash('sha256', $token))) {
+  @file_put_contents($failFile, ($bad + 1) . '|' . $since, LOCK_EX);   // count it
+  usleep(200000);                                                     // small delay on top of the lock
+  out(401, ['error' => 'unauthorized']);
+}
+@unlink($failFile);                                                   // right token: clear the count
 
 $raw = file_get_contents('php://input');
 if ($raw === false || strlen($raw) > 4096) out(413, ['error' => 'body too large']);
