@@ -1,5 +1,25 @@
 [
   {
+    "num": 17,
+    "title": "Golden Jellies #17: Hand over the story, not just the call",
+    "urn": "urn:li:activity:7539541521990234112",
+    "urn_ar": "urn:li:activity:7539541713086726145",
+    "keywords": "customer support handoff ticket context escalation customer experience service teamwork",
+    "keywords_ar": "دعم العملاء تسليم الحالة التذكرة السياق التصعيد تجربة العميل الخدمة",
+    "published": 1,
+    "title_ar": "Golden Jellies #17: سلّموا القصة كاملة، لا المكالمة فقط"
+  },
+  {
+    "num": 16,
+    "title": "Golden Jellies #16: Define done before you start",
+    "urn": "urn:li:activity:7539179147990958080",
+    "urn_ar": "urn:li:activity:7539179442129178624",
+    "keywords": "project management definition of done scope checklist expectations progress updates teamwork",
+    "keywords_ar": "إدارة المشاريع تعريف الإنجاز النطاق قائمة تحقق التوقعات متابعة التقدم عمل الفريق",
+    "published": 1,
+    "title_ar": "Golden Jellies #16: عرّفوا الإنجاز قبل أن تبدأوا"
+  },
+  {
     "num": 15,
     "title": "Golden Jellies #15: Test the unhappy path too",
     "urn": "urn:li:activity:7538817839843991552",
