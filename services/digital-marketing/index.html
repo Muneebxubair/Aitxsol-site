@@ -606,6 +606,11 @@ html[dir=rtl] .gj-hero::after{background:linear-gradient(270deg,rgba(31,33,36,.7
 @media (min-width:641px){.mnav{display:none!important}}
 @media (prefers-reduced-motion:reduce){.mnav.open{animation:none}.menu-btn span{transition:none}}
 /* mobile polish: bolder hero, proof tiles, thumb-reach contact bar (phones only) */
+.tilt-btn{display:none}
+.cave{display:none}
+@media (pointer:coarse){.cave{display:block;position:fixed;right:4px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:55;width:72px;height:58px;padding:0;margin:0;border:0;background:none;pointer-events:none;opacity:0;transition:opacity .6s,bottom .22s ease;-webkit-tap-highlight-color:transparent}[dir=rtl] .cave,html[lang=ar] .cave{right:auto;left:4px}.cave.on{opacity:1}.cave.full{pointer-events:auto;cursor:pointer}.cave svg{width:100%;height:100%;display:block;overflow:visible}.cave .glow{opacity:0;transition:opacity .5s}.cave.full .glow{opacity:1;animation:cavePulse 2.2s ease-in-out infinite}.cave:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:12px}body.mbar-off .cave,body.mbar-hero .cave{bottom:calc(16px + env(safe-area-inset-bottom))}}
+@keyframes cavePulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media (pointer:coarse){.tilt-btn{display:flex;position:fixed;left:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid #50565F;border-radius:50%;background:#1B1D20;color:#F5B93A;padding:0;cursor:pointer}.tilt-btn svg{width:22px;height:22px}html[lang=ar] .tilt-btn,[dir=rtl] .tilt-btn{left:auto;right:12px}.tilt-btn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}}
 .mbar{display:none}
 @media (max-width:640px){
   .hero .wrap{padding-top:34px;padding-bottom:230px}
@@ -932,27 +937,120 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
 (function(){
   /* small jellyfish that trails the cursor */
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  /* phones and tablets have no cursor: the jellyfish follows the tilt of the device instead */
+  var tiltOK=!fine&&('DeviceOrientationEvent' in window)&&window.matchMedia('(pointer:coarse)').matches;
+  if(!fine&&!tiltOK) return;
   var c=document.createElement('canvas'); c.setAttribute('aria-hidden','true');
   c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;opacity:0;transition:opacity .4s';
   document.body.appendChild(c); var g=c.getContext('2d'), W=0,H=0,dpr=1;
   function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
   size(); addEventListener('resize',size);
   var mx=0,my=0,x=0,y=0,vx=0,vy=0,tilt=0,tv=0,ph=0,sp=0,seen=false,raf=0,last=0,shown=false;
+  /* cave game (phones): swim into the cave and the jellyfish hides there until you tap the cave */
+  var cave=null, cstate='out', al=1, armed=true, dwell=0, CR=46;
   var N=5, L=7, SEG=6, ten=[];
   for(var i=0;i<N;i++){var a=[];for(var j=0;j<L;j++)a.push({x:0,y:0});ten.push(a)}
   addEventListener('pointermove',function(e){
-    if(e.pointerType&&e.pointerType!=='mouse')return;
+    if(!fine||(e.pointerType&&e.pointerType!=='mouse'))return;
     var nx=e.clientX+26, ny=e.clientY+22;
     sp=Math.min(1,sp+Math.hypot(nx-mx,ny-my)/50); mx=nx; my=ny;
     if(!seen){seen=true;x=mx;y=my;for(var i=0;i<N;i++)for(var j=0;j<L;j++){ten[i][j].x=x;ten[i][j].y=y}}
     if(!shown){shown=true;c.style.opacity=1}
     start();
   },{passive:true});
-  document.documentElement.addEventListener('pointerleave',function(){shown=false;c.style.opacity=0});
+  document.documentElement.addEventListener('pointerleave',function(){if(!fine)return;shown=false;c.style.opacity=0});
+  /* tilt: lean the phone left/right and forward/back and the jellyfish swims that way (it eases to the new spot) */
+  function onTilt(e){
+    if(e.gamma==null||e.beta==null) return;
+    gotTilt=true; if(tb){tb.remove();tb=null}
+    var a=(screen.orientation&&screen.orientation.angle)||window.orientation||0, g=e.gamma, b=e.beta, u, v;
+    if(a===90){u=b;v=-g} else if(a===-90||a===270){u=-b;v=g} else if(a===180){u=-g;v=-b} else {u=g;v=b-50}
+    var cl=function(n){return Math.max(-1,Math.min(1,n))};
+    var nx=W/2+cl(u/30)*W*.47, ny=H/2+cl(v/26)*H*.45;
+    if(!cave) makeCave();
+    if(cstate==='in'||cstate==='enter') return;
+    sp=Math.min(1,sp+Math.hypot(nx-mx,ny-my)/160); mx=nx; my=ny;
+    if(!seen){seen=true;x=mx;y=my;for(var i=0;i<N;i++)for(var j=0;j<L;j++){ten[i][j].x=x;ten[i][j].y=y}}
+    if(!shown){shown=true;c.style.opacity=1}
+    start();
+  }
+  var gotTilt=false, tb=null;
+  function cc(){var r=cave.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height*.72}}
+  function makeCave(){
+    if(cave) return;
+    var ar=(document.documentElement.lang==='ar'), NS='http://www.w3.org/2000/svg';
+    cave=document.createElement('button'); cave.type='button'; cave.className='cave';
+    cave.setAttribute('aria-label',ar?'\u0627\u0644\u0643\u0647\u0641: \u0627\u0636\u063a\u0637 \u0644\u062a\u062e\u0631\u062c \u0627\u0644\u0645\u0647\u064a\u0645\u0629':'Cave: tap to let the jellyfish out');
+    cave.tabIndex=-1;
+    var sv=document.createElementNS(NS,'svg'); sv.setAttribute('viewBox','0 0 72 58'); sv.setAttribute('aria-hidden','true'); sv.setAttribute('focusable','false');
+    function P(d,a){var e=document.createElementNS(NS,'path'); e.setAttribute('d',d); for(var k in a) e.setAttribute(k,a[k]); sv.appendChild(e); return e}
+    /* rock mass, mouth, ground */
+    P('M2 56 L5 40 L11 28 L20 17 L32 11 L45 13 L56 21 L64 33 L69 56 Z',{fill:'#15171A',stroke:'#F7792B','stroke-width':'1.6','stroke-linejoin':'round','stroke-opacity':'.8'});
+    P('M20 56 C20 42 26 33 36 33 C46 33 52 42 52 56 Z',{fill:'#07080A',stroke:'#F7792B','stroke-width':'1.3','stroke-opacity':'.55'});
+    P('M14 30 L20 34 M50 24 L56 30 M30 17 L34 22 M60 42 L56 46 M10 46 L15 44',{fill:'none',stroke:'#F7792B','stroke-width':'1','stroke-linecap':'round','stroke-opacity':'.4'});
+    P('M0 56.5 H72',{fill:'none',stroke:'#F7792B','stroke-width':'1.4','stroke-opacity':'.6'});
+    var gl=document.createElementNS(NS,'g'); gl.setAttribute('class','glow');
+    var c1=document.createElementNS(NS,'circle'); c1.setAttribute('cx','36'); c1.setAttribute('cy','47'); c1.setAttribute('r','7'); c1.setAttribute('fill','#F7792B'); c1.setAttribute('fill-opacity','.28');
+    var c2=document.createElementNS(NS,'circle'); c2.setAttribute('cx','33'); c2.setAttribute('cy','46'); c2.setAttribute('r','1.6'); c2.setAttribute('fill','#F5B93A');
+    var c3=document.createElementNS(NS,'circle'); c3.setAttribute('cx','39'); c3.setAttribute('cy','46'); c3.setAttribute('r','1.6'); c3.setAttribute('fill','#F5B93A');
+    gl.appendChild(c1); gl.appendChild(c2); gl.appendChild(c3); sv.appendChild(gl);
+    cave.appendChild(sv);
+    cave.addEventListener('click',leaveCave);
+    document.body.appendChild(cave);
+    requestAnimationFrame(function(){cave.classList.add('on')});
+  }
+  function leaveCave(){
+    if(cstate!=='in') return;
+    var p=cc(); cstate='out'; armed=false; dwell=0; al=0;
+    x=mx=p.x; y=my=p.y-8; vx=vy=0; sp=1;
+    for(var i=0;i<N;i++)for(var j=0;j<L;j++){ten[i][j].x=x;ten[i][j].y=y}
+    cave.classList.remove('full'); cave.tabIndex=-1;
+    shown=true; c.style.opacity=1; start();
+  }
+  function enterCave(){
+    cstate='enter'; dwell=0;
+    var p=cc(); mx=p.x; my=p.y; sp=1;
+  }
+  function enableTilt(){window.addEventListener('deviceorientation',onTilt,true)}
+  if(tiltOK){
+    /* Android and other browsers send tilt straight away. iPhone and iPad (Safari) only send it after a tap, so a small
+       button appears if no tilt data has arrived after a moment. */
+    enableTilt();
+    if(typeof DeviceOrientationEvent.requestPermission==='function'){
+      setTimeout(function(){
+        if(gotTilt) return;
+        tb=document.createElement('button'); tb.type='button'; tb.className='tilt-btn';
+        tb.setAttribute('aria-label',(document.documentElement.lang==='ar')?'\u062a\u062d\u0631\u064a\u0643 \u0627\u0644\u0645\u0647\u064a\u0645\u0629 \u0628\u0645\u064a\u0644\u0627\u0646 \u0627\u0644\u0647\u0627\u062a\u0641':'Let the jellyfish follow your phone tilt');
+        var NS='http://www.w3.org/2000/svg', sv=document.createElementNS(NS,'svg'), p1=document.createElementNS(NS,'path'), p2=document.createElementNS(NS,'path');
+        sv.setAttribute('viewBox','0 0 24 24'); sv.setAttribute('aria-hidden','true'); sv.setAttribute('focusable','false');
+        p1.setAttribute('d','M12 3a6.5 6.5 0 0 0-6.5 6.5h13A6.5 6.5 0 0 0 12 3z'); p1.setAttribute('fill','currentColor');
+        p2.setAttribute('d','M8 11.5c0 3-1 4.5-1 7.5M12 11.5v8M16 11.5c0 3 1 4.5 1 7.5'); p2.setAttribute('fill','none'); p2.setAttribute('stroke','currentColor'); p2.setAttribute('stroke-width','1.6'); p2.setAttribute('stroke-linecap','round');
+        sv.appendChild(p1); sv.appendChild(p2); tb.appendChild(sv);
+        tb.addEventListener('click',function(){
+          DeviceOrientationEvent.requestPermission().then(function(r){ if(r!=='granted'&&tb){tb.remove();tb=null} }).catch(function(){ if(tb){tb.remove();tb=null} });
+        });
+        document.body.appendChild(tb);
+      },1500);
+    }
+  }
   function frame(ts){
     raf=0; var dt=Math.min((ts-last)/1000,.05)||.016; last=ts;
     vx+=((mx-x)*9-vx*4.2)*dt; vy+=((my-y)*9-vy*4.2)*dt; x+=vx*dt; y+=vy*dt;
+    if(cave){
+      var cp=cc(), dc=Math.hypot(x-cp.x,y-cp.y);
+      if(cstate==='out'){
+        if(al<1) al=Math.min(1,al+dt*2.2);
+        if(!armed){ if(dc>CR*2) armed=true }
+        else if(dc<CR){ dwell+=dt; if(dwell>.3) enterCave() } else dwell=0;
+      } else if(cstate==='enter'){
+        al=Math.max(0,al-dt*1.6);
+        if(al<=0 || dc<8 && al<.15){
+          cstate='in'; al=0; g.clearRect(0,0,W,H); c.style.opacity=0; shown=false;
+          cave.classList.add('full'); cave.tabIndex=0; return;
+        }
+      }
+    }
     sp*=Math.pow(.25,dt); ph+=dt*(3+sp*9);
     /* face the direction of travel (bell leads, tentacles trail); drift back upright when slow */
     var spd=Math.hypot(vx,vy), kk=Math.max(0,Math.min(1,(spd-50)/300)), hd=Math.atan2(vy,vx)+Math.PI/2;
@@ -962,7 +1060,7 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
     var p=Math.sin(ph), q=Math.max(0,p), amp=.1+sp*.16;
     var bw=1-amp*q*.5+amp*(1-q)*.15, bh=1+amp*q*.7-amp*(1-q)*.2;
     var R=13;
-    g.clearRect(0,0,W,H);
+    g.clearRect(0,0,W,H); g.globalAlpha=al;
     g.save(); g.translate(x,y-q*amp*10); g.rotate(tilt);
     /* tentacles (rope chain: each point chases the one above it) */
     g.lineCap='round'; g.lineJoin='round';
@@ -994,7 +1092,7 @@ nav.main a.lang:hover{border-color:var(--amber);color:var(--white)}
     g.restore();
     if(!document.hidden) raf=requestAnimationFrame(frame);
   }
-  function start(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
+  function start(){if(cstate==='in')return; if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&seen)start()});
 })();
 (function(){
