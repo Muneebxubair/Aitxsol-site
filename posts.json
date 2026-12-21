@@ -1,5 +1,15 @@
 [
   {
+    "num": 20,
+    "title": "Golden Jellies #20: Test on real devices, not just one",
+    "urn": "urn:li:activity:7540628462626136064",
+    "urn_ar": "urn:li:activity:7540628677575901185",
+    "keywords": "qa testing real devices phones tablet slow connections launch retest",
+    "keywords_ar": "ضمان الجودة اختبار أجهزة حقيقية هاتف جهاز لوحي اتصال بطيء إطلاق إعادة الاختبار",
+    "published": 1,
+    "title_ar": "Golden Jellies #20: اختبروا على أجهزة حقيقية، لا على جهاز واحد"
+  },
+  {
     "num": 19,
     "title": "Golden Jellies #19: Start with intent, not volume",
     "urn": "urn:li:activity:7540266166074810368",
