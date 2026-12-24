@@ -1,5 +1,45 @@
 [
   {
+    "num": 24,
+    "title": "Golden Jellies #24: Measure before you spend",
+    "title_ar": "Golden Jellies #24: قيسوا قبل أن تنفقوا",
+    "urn": "urn:li:activity:7541715791302275072",
+    "urn_ar": "urn:li:activity:7541716028687327232",
+    "keywords": "digital marketing ads tracking qualified leads enquiries landing page",
+    "keywords_ar": "التسويق الرقمي الإعلانات التتبع العملاء المحتملين الاستفسارات صفحة الهبوط",
+    "published": 1
+  },
+  {
+    "num": 23,
+    "title": "Golden Jellies #23: Sketch it before you build it",
+    "title_ar": "Golden Jellies #23: ارسموها قبل أن تبنوها",
+    "urn": "urn:li:activity:7541354541653446656",
+    "urn_ar": "urn:li:activity:7541355239959003136",
+    "keywords": "design sketch interface user flow screens journey",
+    "keywords_ar": "التصميم رسم أولي واجهة تدفق المستخدم الشاشات الرحلة",
+    "published": 1
+  },
+  {
+    "num": 22,
+    "title": "Golden Jellies #22: Ship small, ship often",
+    "title_ar": "Golden Jellies #22: أطلقوا بخطوات صغيرة ومتكررة",
+    "urn": "urn:li:activity:7540991216256020481",
+    "urn_ar": "urn:li:activity:7540991421869248512",
+    "keywords": "releases small changes ship often launch delivery",
+    "keywords_ar": "الإصدارات تغييرات صغيرة إطلاق متكرر تسليم",
+    "published": 1
+  },
+  {
+    "num": 21,
+    "title": "Golden Jellies #21: Keep a human in the loop",
+    "title_ar": "Golden Jellies #21: أبقوا الإنسان في الحلقة",
+    "urn": "urn:li:activity:7540990592143716352",
+    "urn_ar": "urn:li:activity:7540990964778172417",
+    "keywords": "ai human in the loop review automation",
+    "keywords_ar": "الذكاء الاصطناعي الإنسان في الحلقة المراجعة الأتمتة",
+    "published": 1
+  },
+  {
     "num": 20,
     "title": "Golden Jellies #20: Test on real devices, not just one",
     "urn": "urn:li:activity:7540628462626136064",
