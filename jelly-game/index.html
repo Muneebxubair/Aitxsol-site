@@ -70,6 +70,7 @@ html[lang=ar] .card h2{font-family:"IBM Plex Sans Arabic",sans-serif}
 .joy:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:16px}
 @media (pointer:coarse){.joy{display:block}}
 .pop{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,9,11,.78)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .leave{position:absolute;bottom:8px;left:8px;z-index:4;line-height:1.2;font:600 .78rem "Hanken Grotesk",sans-serif;background:rgba(16,18,22,.82);color:#EDEFF1;border:1px solid #50565F;border-radius:999px;padding:6px 12px;cursor:pointer}
 .leave[hidden]{display:none}
 body.bub .joy{visibility:hidden}
@@ -113,6 +114,7 @@ html[lang=ar] .pop h2{font-family:"IBM Plex Sans Arabic",sans-serif}
   </div>
   <div class="joy" id="joy" role="group" aria-label="Joystick"><svg viewBox="0 0 168 150" aria-hidden="true" focusable="false"><ellipse cx="84" cy="124" rx="76" ry="22" fill="#0B0C0F"/><path d="M10 118 Q10 100 30 98 L138 98 Q158 100 158 118 Q158 140 84 142 Q10 140 10 118Z" fill="#26292F" stroke="#454B54" stroke-width="2"/><ellipse cx="84" cy="112" rx="50" ry="14" fill="#14161A" stroke="#383C42" stroke-width="2"/><circle cx="26" cy="116" r="3.5" fill="#6B717A"/><circle cx="142" cy="116" r="3.5" fill="#6B717A"/><line id="jShaft" x1="84" y1="112" x2="84" y2="62" stroke="#C9CDD3" stroke-width="9" stroke-linecap="round"/><g id="jBall"><circle cx="84" cy="52" r="27" fill="#D8343C" stroke="#8E1E25" stroke-width="2.5"/><ellipse cx="75" cy="41" rx="10" ry="6.5" fill="#FF9A9F" opacity=".65" transform="rotate(-25 75 41)"/></g></svg></div>
 </main>
+<div class="sr" id="tipLive" aria-live="polite"></div>
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT" hidden>
   <div class="box">
     <div class="ic" id="popIc"></div>
@@ -391,7 +393,9 @@ function closePop(){
 
 
 /* ---------- secret level: Bubble Reef (five short bubble-shooter stages) ---------- */
-var BUBS=['#F7792B','#22D3EE','#E879F9','#A3E635','#5B8CFF'];
+/* one bubble type per service: its tint plus its icon; each stage uses its own few services so all eight appear */
+var BUBS=['#F7792B','#22D3EE','#E879F9','#A3E635','#5B8CFF','#F5C518','#34D399','#F0525A'];
+var BSET=[[0,1,2],[3,4,5],[6,7,0,1],[2,3,4,5],[6,7,0,1,2]], tipN=[0,0,0,0,0,0,0,0];
 var BSTG=[{rows:4,cols:3,drop:0},{rows:5,cols:3,drop:9},{rows:5,cols:4,drop:8},{rows:6,cols:4,drop:7},{rows:6,cols:5,drop:6}];
 var BN=9, BW=18, BH=18*21/19, RH=1.7320508, BLOSE=9, bub=[], boff=0, bs=null;
 function bhud(){ hud(); if(bs) $('stg').textContent=TX.b_hud+' '+(bs.n+1)+'/'+BSTG.length }
@@ -401,12 +405,12 @@ function cellY(r){ return 1+r*RH }
 function getC(r,c){ return (r>=0&&r<bub.length&&c>=0&&c<bub[r].length)?bub[r][c]:-1 }
 function setC(r,c,v){ while(bub.length<=r){ var a=[],n=rowLen(bub.length); for(var i=0;i<n;i++) a.push(-1); bub.push(a) } bub[r][c]=v }
 function present(){ var seen={},o=[]; bub.forEach(function(r){ r.forEach(function(v){ if(v>=0&&!seen[v]){seen[v]=1;o.push(v)} }) }); return o }
-function pickColor(){ var p=present(); return p.length?p[Math.floor(Math.random()*p.length)]:0 }
+function pickColor(){ var p=present(); return p.length?p[Math.floor(Math.random()*p.length)]:BSET[bs?bs.n:0][0] }
 function fillB(){
   var sp=BSTG[bs.n]; bub=[]; boff=0;
   for(var r=0;r<sp.rows;r++){ var n=rowLen(r), row=[];
     for(var c=0;c<n;c++){
-      var v=Math.floor(Math.random()*sp.cols);
+      var v=BSET[bs.n][Math.floor(Math.random()*BSET[bs.n].length)];
       if(c>0&&Math.random()<.5) v=row[c-1];
       else if(r>0&&Math.random()<.4){ var up=bub[r-1][Math.min(c,bub[r-1].length-1)]; if(up>=0) v=up }
       row.push(v);
@@ -417,7 +421,8 @@ function fillB(){
 function layoutB(){ bs.k=(COLS*ts)/BW }
 function enterBubbles(){
   state='bubbles'; want=[0,0];
-  bs={n:0,phase:'intro',t:2.6,keys:0,pops:[],falls:[],fl:null,ang:-Math.PI/2,sx:BW/2,sy:BH-3.1,cur:0,next:0,miss:0,aimed:false};
+  bs={n:0,phase:'intro',t:2.6,keys:0,pops:[],falls:[],fl:null,ang:-Math.PI/2,sx:BW/2,sy:BH-3.1,cur:0,next:0,miss:0,aimed:false,tip:null};
+  tipN=[0,0,0,0,0,0,0,0];
   fillB(); bs.cur=pickColor(); bs.next=pickColor();
   $('btnLeave').hidden=false; document.body.classList.add('bub'); show(null); bhud(); cv.focus();
 }
@@ -460,7 +465,7 @@ function landB(f){
     neighbours(q[0],q[1]).forEach(function(nb){ if(getC(nb[0],nb[1])===f.c&&!seen[nb[0]+','+nb[1]]) st.push(nb) }) }
   var popped=false;
   if(grp.length>=3){
-    popped=true;
+    popped=true; showTip(f.c);
     grp.forEach(function(q){ bs.pops.push({x:cellX(q[0],q[1]),y:cellY(q[0]),c:bub[q[0]][q[1]],t:.35}); bub[q[0]][q[1]]=-1; score+=10 });
     /* anything no longer joined to the ceiling falls */
     var ok={}, s2=[]; if(bub.length) for(c=0;c<bub[0].length;c++) if(bub[0][c]>=0) s2.push([0,c]);
@@ -484,9 +489,34 @@ function landB(f){
   if(!present().length||present().indexOf(bs.cur)<0) bs.cur=pickColor();
   if(present().indexOf(bs.next)<0) bs.next=pickColor();
 }
+function showTip(k){
+  var sv=SVC[k]; if(!sv||!sv.bullets.length) return;
+  var t=sv.bullets[tipN[k]%sv.bullets.length]; tipN[k]++;
+  bs.tip={n:sv.name,t:t,c:BUBS[k],life:3.4,max:3.4};
+  var lv=$('tipLive'); if(lv) lv.textContent=sv.name+'. '+t;
+}
+function wrapT(txt,maxW){
+  var w=txt.split(' '), lines=[], cur='';
+  w.forEach(function(x){ var tr=cur?cur+' '+x:x; if(cur&&g.measureText(tr).width>maxW){ lines.push(cur); cur=x } else cur=tr });
+  if(cur) lines.push(cur); return lines;
+}
+function drawTip(){
+  var tp=bs.tip; if(!tp) return;
+  var W=COLS*ts, k=bs.k, fam=(LANG==='ar'?'"IBM Plex Sans Arabic","Hanken Grotesk"':'"Hanken Grotesk"')+',sans-serif';
+  var fs=Math.max(13,Math.round(ts*.7)), px=ts*.5, pw=W-2*px, a=Math.min(1,tp.life*2.2,(tp.max-tp.life)*6+.2);
+  g.save(); g.direction=LANG==='ar'?'rtl':'ltr'; g.textAlign='center'; g.textBaseline='alphabetic';
+  g.font='500 '+fs+'px '+fam; var lines=wrapT(tp.t,pw-ts*1.2), lh=fs*1.35, h=ts*.55+fs*1.5+lines.length*lh+ts*.4;
+  var bottom=(cellY(BLOSE)-1.25)*k, top=bottom-h;
+  g.globalAlpha=Math.max(0,a); g.fillStyle='rgba(12,14,18,.9)'; g.strokeStyle=tp.c; g.lineWidth=2;
+  g.beginPath(); if(g.roundRect) g.roundRect(px,top,pw,h,ts*.45); else g.rect(px,top,pw,h); g.fill(); g.stroke();
+  g.fillStyle=tp.c; g.font='700 '+Math.round(fs*1.08)+'px '+fam; g.fillText(tp.n,W/2,top+ts*.45+fs);
+  g.fillStyle='#EDEFF1'; g.font='500 '+fs+'px '+fam;
+  lines.forEach(function(L,i){ g.fillText(L,W/2,top+ts*.45+fs*1.5+(i+1)*lh-fs*.2) });
+  g.restore();
+}
 function topRow(){
   var sp=BSTG[bs.n], p=present(); boff^=1; var n=rowLen(0), row=[];
-  for(var c=0;c<n;c++) row.push(p.length?p[Math.floor(Math.random()*p.length)]:Math.floor(Math.random()*sp.cols));
+  for(var c=0;c<n;c++) row.push(p.length?p[Math.floor(Math.random()*p.length)]:BSET[bs.n][0]);
   bub.unshift(row);
 }
 function stepFl(dt){
@@ -503,6 +533,7 @@ function stepFl(dt){
 function bubUpdate(dt){
   layoutB(); pulse+=dt*4;
   bs.pops=bs.pops.filter(function(o){o.t-=dt;return o.t>0});
+  if(bs.tip){ bs.tip.life-=dt; if(bs.tip.life<=0) bs.tip=null }
   bs.falls.forEach(function(o){o.vy+=38*dt;o.y+=o.vy*dt;o.x+=o.vx*dt}); bs.falls=bs.falls.filter(function(o){return o.y<BH+3});
   if(bs.phase==='intro'){ bs.t-=dt; if(bs.t<=0) bs.phase='aim'; return }
   if(bs.phase==='clear'){ bs.t-=dt; if(bs.t<=0){ bs.n++; startBStage() } return }
@@ -519,6 +550,7 @@ function bubble(x,y,c,r,a){
   g.beginPath(); g.arc(X,Y,R*.94,0,6.283); g.fillStyle=gr; g.fill();
   g.lineWidth=Math.max(1,R*.08); g.strokeStyle='rgba(255,255,255,.55)'; g.stroke();
   g.beginPath(); g.ellipse(X-R*.32,Y-R*.4,R*.3,R*.17,-.6,0,6.283); g.fillStyle='rgba(255,255,255,.7)'; g.fill();
+  var im=imgs[c]; if(im&&im.complete){ var is=R*1.18; g.globalAlpha=(a===undefined?1:a)*.96; g.drawImage(im,X-is/2,Y-is/2,is,is) }
   g.globalAlpha=1;
 }
 function drawBub(){
@@ -539,6 +571,7 @@ function drawBub(){
       if(Math.round(len/.55)%2===0){ g.beginPath(); g.arc(x*k,y*k,Math.max(1.5,ts*.07),0,6.283); g.fill() } }
   }
   if(bs.fl) bubble(bs.fl.x,bs.fl.y,bs.fl.c,1);
+  drawTip();
   /* Elly at the bottom, holding the next bubble */
   jelly.face=[Math.cos(bs.ang),Math.sin(bs.ang)];
   g.save(); g.translate(bs.sx*k,(BH-.85)*k); g.scale(1.55,1.55); drawJelly(0,0); g.restore();
