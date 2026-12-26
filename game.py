@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Jelly Chase: a small Pac-Man style game. The jelly eats dots, grabs a power pill and catches the service icons;
+"""Jelly Chase: a small Pac-Man style game. Elly eats dots, grabs a power pill and catches the service icons;
 each catch opens a popup on how AiTxSol helps with that service, and the game resumes when it is closed.
 Builds /jelly-game/index.html (EN) and /ar/jelly-game/index.html (AR). Service copy comes from services.py."""
 import json, re
@@ -7,29 +7,29 @@ import services as SV
 
 TXT = {
  'en': dict(lang='en', dir='ltr', title='Jelly Chase – AiTxSol', home='/', home_t='Back to AiTxSol',
-   desc='A small game from AiTxSol: guide the jelly, grab a power pill and catch the service icons to see how we help.',
+   desc='A small game from AiTxSol: guide Elly the jelly, grab a power pill and catch the Sols to see how we help.',
    h1='Jelly Chase', score='Score', lives='Lives', met='Services met',
    how_t='How to play',
-   how=['Guide the jelly with the arrow keys, WASD or a swipe.', 'Eat all the dots. Avoid the service icons.',
-        'Grab a glowing pill, then catch a service icon to see how we help with it.'],
+   how=['Guide Elly the jelly with the arrow keys, WASD or a swipe.', 'Eat all the dots and keep away from the Sols, the glowing orbs that carry our services.',
+        'Grab a glowing pill, then catch a Sol to see how we help with that service.'],
    start='Start', again='Play again', resume='Resume', paused='Paused', tap='Tap or press any key to resume.',
    back='Back to the game', how_help='How we help', see='See the full service', cta='Start a conversation', cta_href='/#contact',
-   over_t='Game over', won_t='Reef cleared', over_p='The jelly ran out of lives.', won_p='Every dot is eaten.',
+   over_t='Game over', won_t='Reef cleared', over_p='Elly ran out of lives.', won_p='Every dot is eaten.',
    met_n='You have met %d of %d services.', met_all='You have met all %d services. Thank you for playing.',
    pad='Controls', up='Up', down='Down', left='Left', right='Right', svc_base='/services/',
-   jt='Jelly Chase, a game. Use the arrow keys or swipe to move.'),
+   jt='Jelly Chase, a game starring Elly the jelly. Use the arrow keys or swipe to move.'),
  'ar': dict(lang='ar', dir='rtl', title='مطاردة الجيلي – AiTxSol', home='/ar/', home_t='العودة إلى AiTxSol',
-   desc='لعبة صغيرة من AiTxSol: وجّه الجيلي، والتقط حبة القوة، ثم أمسك أيقونات الخدمات لترى كيف نساعدك.',
+   desc='لعبة صغيرة من AiTxSol: وجّه «إيلي» الجيلي، والتقط حبة القوة، ثم أمسك «السولز» لترى كيف نساعدك.',
    h1='مطاردة الجيلي', score='النقاط', lives='المحاولات', met='الخدمات التي تعرفت عليها',
    how_t='طريقة اللعب',
-   how=['وجّه الجيلي بأسهم لوحة المفاتيح أو WASD أو بالسحب على الشاشة.', 'التهم كل النقاط وابتعد عن أيقونات الخدمات.',
-        'التقط حبة مضيئة، ثم أمسك أيقونة خدمة لترى كيف نساعدك فيها.'],
+   how=['وجّه «إيلي» الجيلي بأسهم لوحة المفاتيح أو WASD أو بالسحب على الشاشة.', 'التهم كل النقاط وابتعد عن «السولز»، الكرات المضيئة التي تحمل خدماتنا.',
+        'التقط حبة مضيئة، ثم أمسك «سول» لترى كيف نساعدك في تلك الخدمة.'],
    start='ابدأ', again='العب مجدداً', resume='متابعة', paused='متوقفة مؤقتاً', tap='المس الشاشة أو اضغط أي مفتاح للمتابعة.',
    back='العودة إلى اللعبة', how_help='كيف نساعدك', see='اطّلع على الخدمة كاملة', cta='ابدأ المحادثة', cta_href='/ar/#contact',
-   over_t='انتهت اللعبة', won_t='تم تنظيف الشعاب', over_p='نفدت محاولات الجيلي.', won_p='التُهمت كل النقاط.',
+   over_t='انتهت اللعبة', won_t='تم تنظيف الشعاب', over_p='نفدت محاولات إيلي.', won_p='التُهمت كل النقاط.',
    met_n='تعرّفت على %d من %d خدمات.', met_all='تعرّفت على كل الخدمات الـ%d. شكراً لعبك معنا.',
    pad='أزرار التحكم', up='أعلى', down='أسفل', left='يسار', right='يمين', svc_base='/ar/services/',
-   jt='مطاردة الجيلي، لعبة. استخدم أسهم لوحة المفاتيح أو اسحب على الشاشة للتحرك.'),
+   jt='مطاردة الجيلي، لعبة بطلتها إيلي. استخدم أسهم لوحة المفاتيح أو اسحب على الشاشة للتحرك.'),
 }
 
 def _icon(slug):
@@ -396,39 +396,54 @@ function drawDots(){
   }
 }
 function drawJelly(){
-  var j=jelly, cx=(j.px+.5)*ts, cy=(j.py+.5)*ts, r=ts*.46;
-  var ang=Math.atan2(j.face[1],j.face[0]);
-  var dyingP=state==='dying'?Math.min(1,1-stateT/1.3):0;
-  g.save(); g.translate(cx,cy); g.rotate(ang);
-  if(state==='dying'){ g.globalAlpha=1-dyingP*.9; g.scale(1-dyingP*.7,1-dyingP*.7) }
-  var m=(state==='play'&&(j.dx||j.dy))?(.1+.32*Math.abs(Math.sin(mouth))):.22;
-  if(state==='dying') m=.1+dyingP*1.2;
-  /* tentacles trail behind (towards -x) */
-  g.strokeStyle='rgba(247,121,43,.85)'; g.lineWidth=Math.max(1.4,ts*.08); g.lineCap='round';
-  for(var i=-1;i<=1;i++){
-    g.beginPath(); var w=Math.sin(clock*9+i*1.7)*ts*.09;
-    g.moveTo(-r*.7,i*r*.5); g.quadraticCurveTo(-r*1.15,i*r*.5+w,-r*1.45,i*r*.5-w); g.stroke();
+  var j=jelly, cx=(j.px+.5)*ts, cy=(j.py+.5)*ts, R=ts*.5, i;
+  /* the bell leads, the tentacles trail behind */
+  var ang=Math.atan2(j.face[1],j.face[0])+Math.PI/2;
+  var dp=state==='dying'?Math.min(1,1-stateT/1.3):0;
+  var moving=state==='play'&&(j.dx||j.dy);
+  var ph=moving?Math.sin(clock*9):Math.sin(clock*3)*.5, q=Math.max(0,ph);
+  var bw=1-.13*q+.04*(1-q), bh=1+.18*q-.07*(1-q);
+  g.save(); g.translate(cx,cy-(moving?q*ts*.05:0)); g.rotate(ang+dp*5);
+  if(state==='dying'){ g.globalAlpha=1-dp*.9; g.scale(1-dp*.6,1-dp*.6) }
+  g.lineCap='round'; g.lineWidth=Math.max(1.4,ts*.07);
+  for(i=-2;i<=2;i++){
+    var x0=i*R*.36, sw=Math.sin(clock*7+i*1.3)*ts*.08*(moving?1.4:.7);
+    g.beginPath(); g.moveTo(x0,R*.12); g.bezierCurveTo(x0+sw,R*.7,x0-sw,R*1.1,x0+sw*.6,R*1.55);
+    g.strokeStyle='rgba(247,121,43,'+(i%2?.6:.9)+')'; g.stroke();
   }
-  g.beginPath(); g.moveTo(0,0); g.arc(0,0,r,m,6.283-m); g.closePath();
-  g.fillStyle='#F7792B'; g.shadowColor='#F7792B'; g.shadowBlur=ts*.45; g.fill(); g.shadowBlur=0;
-  g.beginPath(); g.fillStyle='#1B1D20'; g.arc(-r*.05,-r*.52,ts*.065,0,6.283); g.fill();
+  g.scale(bw,bh);
+  g.beginPath(); g.arc(0,0,R,Math.PI,0); g.quadraticCurveTo(R*.5,R*.3,0,R*.18); g.quadraticCurveTo(-R*.5,R*.3,-R,0); g.closePath();
+  var gr=g.createRadialGradient(-R*.2,-R*.55,R*.1,0,-R*.2,R*1.1); gr.addColorStop(0,'#FFB36B'); gr.addColorStop(1,'#F7792B');
+  g.fillStyle=gr; g.shadowColor='#F7792B'; g.shadowBlur=ts*.5; g.fill(); g.shadowBlur=0;
+  g.lineWidth=Math.max(1.2,ts*.06); g.strokeStyle='#FFC48F'; g.stroke();
+  /* bell highlight, eyes, smile */
+  g.beginPath(); g.arc(0,0,R*.74,Math.PI*1.12,Math.PI*1.45); g.strokeStyle='rgba(255,255,255,.55)'; g.lineWidth=Math.max(1.2,ts*.06); g.stroke();
+  g.fillStyle='#1B1D20';
+  g.beginPath(); g.ellipse(-R*.34,-R*.3,ts*.05,ts*.07,0,0,6.283); g.fill();
+  g.beginPath(); g.ellipse(R*.34,-R*.3,ts*.05,ts*.07,0,0,6.283); g.fill();
+  g.beginPath(); g.arc(0,-R*.22,R*.2,.2*Math.PI,.8*Math.PI); g.strokeStyle='#1B1D20'; g.lineWidth=Math.max(1.2,ts*.05); g.stroke();
   g.restore();
 }
-function ghostPath(cx,cy,r){
-  g.beginPath(); g.moveTo(cx-r,cy+r*.9);
-  g.lineTo(cx-r,cy); g.arc(cx,cy,r,Math.PI,0); g.lineTo(cx+r,cy+r*.9);
-  var n=3, w=2*r/n;
-  for(var i=0;i<n;i++){ var x0=cx+r-i*w; g.quadraticCurveTo(x0-w*.25,cy+r*.55,x0-w*.5,cy+r*.9); g.quadraticCurveTo(x0-w*.75,cy+r*1.25,x0-w,cy+r*.9) }
-  g.closePath();
-}
 function drawGhost(q){
-  var cx=(q.px+.5)*ts, cy=(q.py+.5)*ts-ts*.04, r=ts*.52;
+  var bob=Math.sin(clock*4+q.idx*1.7)*ts*.03;
+  var cx=(q.px+.5)*ts, cy=(q.py+.5)*ts+bob, r=ts*.5, col=COL[q.idx];
   var flash=q.fr&&fright<2&&Math.floor(clock*6)%2===0;
-  ghostPath(cx,cy,r);
-  g.fillStyle=q.fr?(flash?'#F4F6F8':'#243FA8'):'#1B1D20'; g.fill();
-  g.lineWidth=Math.max(1.5,ts*.08); g.strokeStyle=q.fr?(flash?'#F7792B':'#9DB4FF'):COL[q.idx]; g.stroke();
+  var glow=q.fr?'#7F9CFF':col;
+  g.save(); g.shadowColor=glow; g.shadowBlur=ts*.7;
+  var gr=g.createRadialGradient(cx-r*.3,cy-r*.35,r*.08,cx,cy,r);
+  if(q.fr){ if(flash){gr.addColorStop(0,'#FFFFFF');gr.addColorStop(1,'#FFD9BE')} else {gr.addColorStop(0,'#6F90FF');gr.addColorStop(1,'#1F3AA8')} }
+  else { gr.addColorStop(0,'#3B4252'); gr.addColorStop(1,'#14171C') }
+  g.beginPath(); g.arc(cx,cy,r,0,6.283); g.fillStyle=gr; g.fill(); g.shadowBlur=0;
+  g.lineWidth=Math.max(1.6,ts*.09); g.strokeStyle=q.fr?(flash?'#F7792B':'#B7C8FF'):col; g.stroke();
+  /* inner rim and glass highlight */
+  g.beginPath(); g.arc(cx,cy,r*.82,0,6.283); g.lineWidth=Math.max(1,ts*.03); g.strokeStyle=q.fr?'rgba(255,255,255,.35)':'rgba(255,255,255,.14)'; g.stroke();
+  g.beginPath(); g.ellipse(cx-r*.34,cy-r*.46,r*.26,r*.13,-.6,0,6.283); g.fillStyle='rgba(255,255,255,.4)'; g.fill();
+  g.restore();
+  /* a small spark circles each Sol */
+  var a=clock*2.2+q.idx*1.6, sx=cx+Math.cos(a)*r*1.22, sy=cy+Math.sin(a)*r*1.22;
+  g.beginPath(); g.arc(sx,sy,ts*.055,0,6.283); g.fillStyle=glow; g.fill();
   var im=imgs[q.svc], s=ts*.68;
-  if(im&&im.complete){ if(q.fr&&flash){g.globalAlpha=.0} g.drawImage(im,cx-s/2,cy-s*.58,s,s); g.globalAlpha=1 }
+  if(im&&im.complete){ if(q.fr&&flash){g.globalAlpha=0} g.drawImage(im,cx-s/2,cy-s/2,s,s); g.globalAlpha=1 }
 }
 function draw(){
   g.clearRect(0,0,COLS*ts,ROWS*ts);
