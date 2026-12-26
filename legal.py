@@ -20,6 +20,7 @@ EN = {
 <ul>
 <li><strong>Contact form.</strong> Your name, email address, company (optional) and message.</li>
 <li><strong>Meeting request form.</strong> Your name, email address, preferred date and the note you write.</li>
+<li><strong>Jelly Chase high-score form.</strong> Your name, email address and score, and whether you ticked the box to receive news from us.</li>
 <li><strong>Email and WhatsApp.</strong> If you write to us by email or WhatsApp, we receive what you send and the address or number you send it from.</li>
 <li><strong>Technical data.</strong> Like any website, our hosting and security providers handle your IP address, browser type and the pages requested, to deliver the site and keep it safe.</li>
 <li><strong>Spam protection data.</strong> If you tick the reCAPTCHA box on a form, Google receives technical data from your browser (see below).</li>
@@ -28,12 +29,14 @@ EN = {
 <h2>How we use it, and why</h2>
 <ul>
 <li>To reply to your message or meeting request. Our basis is your request to us and our legitimate interest in answering business enquiries.</li>
+<li>To save your Jelly Chase score and show the first three letters of your name, with your score, on the public list. Our basis is your request.</li>
+<li>Only if you tick the news box: to email you news and updates from AiTxSol. Our basis is your consent, which you can withdraw at any time by replying to one of our emails or writing to hello@aitxsol.com.</li>
 <li>To protect the site and the forms from spam and abuse (legitimate interest). For the forms, Google reCAPTCHA runs only with your consent.</li>
 <li>To keep the site running and secure, and to understand in general terms how the site is used (legitimate interest).</li>
 </ul>
 <p>We do not sell your data and we do not use it for advertising or profiling.</p>
 <h2>What happens to your form messages</h2>
-<p>Form messages are sent to our mailbox at hello@aitxsol.com. The website does not keep them in a database. To limit abuse, the server briefly keeps a counter tied to a one-way hash of your IP address. It is used only to limit how often a form can be sent and is not used to identify you.</p>
+<p>Form messages are sent to our mailbox at hello@aitxsol.com. The website does not keep them in a database. The one exception is the Jelly Chase high-score form: we also keep its entries (name, email, score, your choice on the news box, and the date) in a private database on our hosting account, outside the public website, until you ask us to delete them or withdraw your consent. The public list shows only the best scores, each with just the first three letters of the name. Your email address is never shown. To limit abuse, the server briefly keeps a counter tied to a one-way hash of your IP address. It is used only to limit how often a form can be sent and is not used to identify you.</p>
 <h2>Who else handles data</h2>
 <ul>
 <li><strong>Web hosting.</strong> The site is hosted with GoDaddy, which processes server logs and delivers the site.</li>
@@ -137,6 +140,7 @@ AR = {
 <ul>
 <li><strong>نموذج التواصل.</strong> اسمك وبريدك الإلكتروني والشركة (اختياري) ورسالتك.</li>
 <li><strong>نموذج طلب الاجتماع.</strong> اسمك وبريدك الإلكتروني والتاريخ المفضّل والملاحظة التي تكتبها.</li>
+<li><strong>نموذج نتائج مطاردة الجيلي.</strong> اسمك وبريدك الإلكتروني ونتيجتك، وهل وضعت علامة على خانة تلقّي أخبارنا.</li>
 <li><strong>البريد الإلكتروني وواتساب.</strong> إذا راسلتنا بالبريد أو واتساب فإننا نستلم ما ترسله والعنوان أو الرقم الذي أرسلته منه.</li>
 <li><strong>بيانات تقنية.</strong> كأي موقع، يعالج مزوّدو الاستضافة والحماية لدينا عنوان الـIP ونوع المتصفح والصفحات المطلوبة، لتقديم الموقع وحمايته.</li>
 <li><strong>بيانات الحماية من الرسائل المزعجة.</strong> إذا وضعت علامة على خانة reCAPTCHA في أحد النماذج، تتلقى Google بيانات تقنية من متصفحك (انظر أدناه).</li>
@@ -145,12 +149,14 @@ AR = {
 <h2>كيف نستخدمها ولماذا</h2>
 <ul>
 <li>للردّ على رسالتك أو طلب الاجتماع. أساسنا في ذلك طلبك منّا ومصلحتنا المشروعة في الردّ على استفسارات الأعمال.</li>
+<li>لحفظ نتيجتك في مطاردة الجيلي، وإظهار أول ثلاثة أحرف من اسمك مع نتيجتك في القائمة العامة. وأساسنا في ذلك طلبك.</li>
+<li>فقط إذا وضعت علامة على خانة الأخبار: لإرسال أخبار AiTxSol ومستجداتها إلى بريدك. وأساسنا في ذلك موافقتك، ويمكنك سحبها في أي وقت بالردّ على إحدى رسائلنا أو بالكتابة إلى hello@aitxsol.com.</li>
 <li>لحماية الموقع والنماذج من الرسائل المزعجة وإساءة الاستخدام (مصلحة مشروعة). وفي النماذج لا يعمل Google reCAPTCHA إلا بموافقتك.</li>
 <li>لإبقاء الموقع يعمل وآمناً ولفهم كيفية استخدامه بشكل عام (مصلحة مشروعة).</li>
 </ul>
 <p>لا نبيع بياناتك ولا نستخدمها للإعلانات أو لبناء ملفات تعريفية عنك.</p>
 <h2>ما الذي يحدث لرسائل النماذج</h2>
-<p>تُرسل رسائل النماذج إلى صندوق بريدنا hello@aitxsol.com، ولا يحتفظ بها الموقع في قاعدة بيانات. وللحدّ من إساءة الاستخدام يحتفظ الخادم لفترة وجيزة بعدّاد مرتبط ببصمة أحادية الاتجاه (hash) لعنوان الـIP الخاص بك. يُستخدم فقط للحدّ من عدد مرات إرسال النموذج ولا يُستخدم لتحديد هويتك.</p>
+<p>تُرسل رسائل النماذج إلى صندوق بريدنا hello@aitxsol.com، ولا يحتفظ بها الموقع في قاعدة بيانات. والاستثناء الوحيد هو نموذج نتائج مطاردة الجيلي: فنحتفظ أيضاً بمدخلاته (الاسم والبريد الإلكتروني والنتيجة واختيارك في خانة الأخبار والتاريخ) في قاعدة بيانات خاصة على حساب الاستضافة خارج الموقع العام، إلى أن تطلب حذفها أو تسحب موافقتك. وتعرض القائمة العامة أفضل النتائج فقط، مع أول ثلاثة أحرف من الاسم فقط، ولا يظهر بريدك الإلكتروني أبداً. وللحدّ من إساءة الاستخدام يحتفظ الخادم لفترة وجيزة بعدّاد مرتبط ببصمة أحادية الاتجاه (hash) لعنوان الـIP الخاص بك. يُستخدم فقط للحدّ من عدد مرات إرسال النموذج ولا يُستخدم لتحديد هويتك.</p>
 <h2>من يعالج البيانات أيضاً</h2>
 <ul>
 <li><strong>استضافة الموقع.</strong> يُستضاف الموقع لدى GoDaddy التي تعالج سجلات الخادم وتقدّم الموقع.</li>

@@ -191,7 +191,7 @@ os.makedirs(os.path.join(ROOT,'ar','golden-jellies'),exist_ok=True)
 for path,f,html in PAGES:
     os.makedirs(os.path.dirname(os.path.join(ROOT,f)),exist_ok=True)
     open(os.path.join(ROOT,f),'w').write(html)
-ALT={'/jelly-game/':'/ar/jelly-game/','/ar/jelly-game/':'/jelly-game/','/':'/ar/','/team/':'/ar/team/','/golden-jellies/':'/ar/golden-jellies/','/ar/':'/','/ar/team/':'/team/','/ar/golden-jellies/':'/golden-jellies/'}
+ALT={'/jelly-game/':'/ar/jelly-game/','/ar/jelly-game/':'/jelly-game/','/jelly-game/highscores/':'/ar/jelly-game/highscores/','/ar/jelly-game/highscores/':'/jelly-game/highscores/','/':'/ar/','/team/':'/ar/team/','/golden-jellies/':'/ar/golden-jellies/','/ar/':'/','/ar/team/':'/team/','/ar/golden-jellies/':'/golden-jellies/'}
 for s_ in SV.SERVICES:
     ALT[f'/services/{s_["slug"]}/']=f'/ar/services/{s_["slug"]}/'; ALT[f'/ar/services/{s_["slug"]}/']=f'/services/{s_["slug"]}/'
 for s_ in LG.SLUGS: ALT[f'/{s_}/']=f'/ar/{s_}/'; ALT[f'/ar/{s_}/']=f'/{s_}/'

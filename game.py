@@ -17,7 +17,11 @@ TXT = {
    over_t='Game over', won_t='Reef cleared', over_p='Elly ran out of lives.', won_p='Every dot is eaten.',
    met_n='You have met %d of %d services.', met_all='You have met all %d services. Thank you for playing.',
    pad='Controls', up='Up', down='Down', left='Left', right='Right', svc_base='/services/',
-   jt='Jelly Chase, a game starring Elly the jelly. Use the arrow keys or swipe to move.'),
+   jt='Jelly Chase, a game starring Elly the jelly. Use the arrow keys or swipe to move.',
+   stage='Stage', clear_t='Stage cleared', clear_p='Elly swims on to the next stage.', next='Next stage',
+   save='Save my score', board='High scores', joy='Joystick',
+   won_all_t='All 11 stages cleared', won_all_p='Elly has swum through every stage, including the 3D dive.',
+   stages=['Amber Reef','Sunlit Shallows','Lime Kelp','Green Current','Cyan Lagoon','Blue Deep','Violet Drift','Orchid Garden','Red Trench','Pearl Abyss','The 3D Dive']),
  'ar': dict(lang='ar', dir='rtl', title='مطاردة الجيلي – AiTxSol', home='/ar/', home_t='العودة إلى AiTxSol',
    desc='لعبة صغيرة من AiTxSol: وجّه «إيلي» الجيلي، والتقط حبة القوة، ثم أمسك «السولز» لترى كيف نساعدك.',
    h1='مطاردة الجيلي', score='النقاط', lives='المحاولات', met='الخدمات التي تعرفت عليها',
@@ -29,7 +33,11 @@ TXT = {
    over_t='انتهت اللعبة', won_t='تم تنظيف الشعاب', over_p='نفدت محاولات إيلي.', won_p='التُهمت كل النقاط.',
    met_n='تعرّفت على %d من %d خدمات.', met_all='تعرّفت على كل الخدمات الـ%d. شكراً لعبك معنا.',
    pad='أزرار التحكم', up='أعلى', down='أسفل', left='يسار', right='يمين', svc_base='/ar/services/',
-   jt='مطاردة الجيلي، لعبة بطلتها إيلي. استخدم أسهم لوحة المفاتيح أو اسحب على الشاشة للتحرك.'),
+   jt='مطاردة الجيلي، لعبة بطلتها إيلي. استخدم أسهم لوحة المفاتيح أو اسحب على الشاشة للتحرك.',
+   stage='المرحلة', clear_t='اكتملت المرحلة', clear_p='تسبح إيلي إلى المرحلة التالية.', next='المرحلة التالية',
+   save='احفظ نتيجتي', board='أعلى النتائج', joy='عصا التحكم',
+   won_all_t='اكتملت المراحل الـ11', won_all_p='عبرت إيلي كل المراحل، ومنها الغوص ثلاثي الأبعاد.',
+   stages=['الشعاب العنبرية','المياه المشمسة','عشب الجير','التيار الأخضر','البحيرة الفيروزية','الأعماق الزرقاء','الانجراف البنفسجي','حديقة الأوركيد','الخندق الأحمر','لؤلؤ الأعماق','الغوص ثلاثي الأبعاد']),
 }
 
 def _icon(slug):
@@ -84,10 +92,12 @@ canvas{display:block;touch-action:none;border-radius:12px;background:#101216;out
 canvas:focus-visible{box-shadow:0 0 0 2px var(--gold)}
 .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(16,18,22,.86);border-radius:12px;padding:16px;line-height:1.45;z-index:5}
 .ov[hidden]{display:none}
+.ov{overflow:auto}.ov .card{margin:auto}
 .card{max-width:340px;text-align:center}
 .card h2{font-family:"Bricolage Grotesque","Hanken Grotesk",sans-serif;margin:0 0 8px;font-size:1.5rem}
 html[lang=ar] .card h2{font-family:"IBM Plex Sans Arabic",sans-serif}
 .card p,.card li{color:#D5D9DF;font-size:.95rem;margin:6px 0}
+.card .small{font-size:.88rem;margin-top:14px}
 .card ul{list-style:none;padding:0;margin:8px 0 14px;text-align:start}
 .card ul li{padding-inline-start:18px;position:relative}
 .card ul li::before{content:"";position:absolute;inset-inline-start:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--amber)}
@@ -97,12 +107,10 @@ html[lang=ar] .card h2{font-family:"IBM Plex Sans Arabic",sans-serif}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
 .btn:focus-visible,.pad button:focus-visible,.pop .x:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.pad{display:none;margin-top:10px;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px);gap:6px;direction:ltr}
-.pad button{border:1.5px solid #50565F;background:#1B1D20;color:var(--ink);border-radius:14px;font-size:1.3rem;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.pad button:active{background:var(--amber);color:#1B1D20;border-color:var(--amber)}
-.pad .u{grid-column:2;grid-row:1}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
-.pad svg{width:22px;height:22px}
-@media (pointer:coarse){.pad{display:grid}}
+.joy{display:none;margin-top:8px;direction:ltr;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.joy svg{display:block;width:168px;height:150px;touch-action:none;outline:none}
+.joy:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:16px}
+@media (pointer:coarse){.joy{display:block}}
 .pop{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,9,11,.78)}
 .pop[hidden]{display:none}
 .pop .box{position:relative;width:min(460px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--panel);border:1.5px solid var(--amber);border-radius:20px;padding:24px 22px 22px;box-shadow:0 18px 60px rgba(0,0,0,.6)}
@@ -124,31 +132,32 @@ html[lang=ar] .pop h2{font-family:"IBM Plex Sans Arabic",sans-serif}
 JS = r'''
 (function(){
 "use strict";
-var SVC=window.__SVC, TX=window.__TX, LANG=document.documentElement.lang;
-var MAP=[
-"###################",
-"#........#........#",
-"#o##.###.#.###.##o#",
-"#.................#",
-"#.##.#.#####.#.##.#",
-"#....#...#...#....#",
-"####.### # ###.####",
-"   #.#       #.#   ",
-"####.# ##-## #.####",
-"    .  #   #  .    ",
-"####.# ##### #.####",
-"   #.#       #.#   ",
-"####.# ##### #.####",
-"#........#........#",
-"#.##.###.#.###.##.#",
-"#o.#.....P.....#.o#",
-"##.#.#.#####.#.#.##",
-"#....#...#...#....#",
-"#.######.#.######.#",
-"#.................#",
-"###################"];
+var SVC=window.__SVC, TX=window.__TX, LANG=document.documentElement.lang, HS=window.__HS;
+var TOPB=[["#........#","#o##.###.#","#.........","#.##.#.###","#....#...#"],
+["#.........","#o#.#.##.#","#.....##..","#####.##.#","####..##.#"],
+["#.........","#o####.#.#","#.####...#","#..#####..","##.......#"],
+["#.........","#o#.##.#.#","#.#.##....","#....#####","###..#####"],
+["#.........","#o##.#####","#....#####","###.#...##","###...#..."]];
+var BOTB=[["#........#","#.##.###.#","#o.#.....P","##.#.#.###","#....#...#","#.######.#","#........."],
+["#.........","#.##.#..#.","#o.#...#.P","##.#.#...#","##...#####","###.######","###......."],
+["#.........","#.####.##.","#o.##..##P","#..##.###.","#.###.###.","#.###.###.","#........."],
+["#.........","#.##.#####","#o##.###.P","#........#","##.#####..","##..######","##........"],
+["#.........","#.###.#.##","#o#......P","#.#..##.##","#.##......","#.###.####","#........."]];
+var MIDB=["####.### # ###.####","   #.#       #.#   ","####.# ##-## #.####","    .  #   #  .    ","####.# ##### #.####","   #.#       #.#   ","####.# ##### #.####"];
+var PAIRS=[[0,0],[1,1],[2,2],[3,3],[4,4],[4,0],[0,1],[3,2],[2,3],[1,4],[2,1]];
+var PAL=['#F7792B','#F5C518','#A3E635','#34D399','#22D3EE','#5B8CFF','#A78BFA','#E879F9','#F0525A','#E8EEF5','#22D3EE'];
+var STAGES=11, MAP=[];
+function mir(h){return h+h.slice(0,9).split('').reverse().join('')}
+function mapFor(n){
+  var pr=PAIRS[n-1], full='###################', out=[full], i;
+  for(i=0;i<5;i++) out.push(mir(TOPB[pr[0]][i]));
+  for(i=0;i<7;i++) out.push(MIDB[i]);
+  for(i=0;i<7;i++) out.push(mir(BOTB[pr[1]][i]));
+  out.push(full); return out;
+}
+function rgb(h,a){var n=parseInt(h.slice(1),16); return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')'}
 var COLS=19, ROWS=21;
-var grid, dotsLeft, score, lives, learned=[], seq=0;
+var grid, dotsLeft, score, lives, learned=[], seq=0, stage=1, bannerT=0;
 var cv=document.getElementById('cv'), g=cv.getContext('2d'), ts=24, dpr=1;
 var imgs=[], imgsReady=0;
 var COL=['#F7792B','#3FC1C9','#E86AA6','#8FB8FF'];
@@ -162,7 +171,7 @@ SVC.forEach(function(s,i){
 });
 
 function parse(){
-  grid=[]; dotsLeft=0;
+  MAP=mapFor(stage); grid=[]; dotsLeft=0;
   for(var y=0;y<ROWS;y++){grid.push([]);
     for(var x=0;x<COLS;x++){
       var ch=MAP[y].charAt(x), v=0;
@@ -204,12 +213,19 @@ function resetActors(full){
 }
 
 function newGame(keepLearned){
-  parse(); score=0; lives=3; floats=[]; clock=0;
-  resetActors(true); hud();
+  stage=1; score=0; lives=3; beginStage();
+}
+function beginStage(){
+  parse(); floats=[]; clock=0; resetActors(true); bannerT=2.2; hud();
+}
+function gSpeed(){ return stage===11?4.6:Math.min(5.3,4.4+.1*(stage-1)) }
+function frightLen(){ return stage===11?6:Math.max(4,7.5-.35*(stage-1)) }
+function nextStage(){
+  stage++; if(lives<3) lives++; beginStage(); show(null); state='play'; cv.focus();
 }
 
 function hud(){
-  $('score').textContent=score;
+  $('score').textContent=score; $('stg').textContent=stage+'/'+STAGES;
   var L=$('lives').children; for(var i=0;i<L.length;i++) L[i].className=i<lives?'':'off';
   var C=$('chips').children; for(var j=0;j<C.length;j++) C[j].className='chip'+(learned.indexOf(j)>=0?' on':'');
   $('metn').textContent=learned.length+'/'+SVC.length;
@@ -217,7 +233,7 @@ function hud(){
 
 /* ---------- sizing ---------- */
 function size(){
-  var top=document.querySelector('.top').offsetHeight, h=$('hud').offsetHeight, pad=window.matchMedia('(pointer:coarse)').matches?$('pad').offsetHeight+16:0;
+  var top=document.querySelector('.top').offsetHeight, h=$('hud').offsetHeight, pad=window.matchMedia('(pointer:coarse)').matches?$('joy').offsetHeight+12:0;
   var aw=Math.min(window.innerWidth-16,620), ah=window.innerHeight-top-h-pad-24;
   ts=Math.max(14,Math.min(36,Math.floor(Math.min(aw/COLS,ah/ROWS))));
   dpr=Math.min(window.devicePixelRatio||1,2);
@@ -264,7 +280,7 @@ function jUpdate(dt){
   if(dotsLeft<=0) finish(true);
 }
 function power(){
-  fright=7.5; ghosts.forEach(function(q){ if(q.mode==='out'){ q.fr=true; if(q.dx||q.dy){ q.tx=wrapX(q.tx+q.dx); q.ty+=q.dy; q.dx=-q.dx; q.dy=-q.dy; q.t=1-q.t; if(q.t>=1)q.t=0 } } });
+  fright=frightLen(); ghosts.forEach(function(q){ if(q.mode==='out'){ q.fr=true; if(q.dx||q.dy){ q.tx=wrapX(q.tx+q.dx); q.ty+=q.dy; q.dx=-q.dx; q.dy=-q.dy; q.t=1-q.t; if(q.t>=1)q.t=0 } } });
 }
 function gChoose(q){
   var opts=[], rx=-q.dx, ry=-q.dy, i;
@@ -293,7 +309,7 @@ function gUpdate(q,dt){
     if(q.gy<=7){ q.mode='out'; q.tx=9; q.ty=7; q.t=0; q.dx=Math.random()<.5?-1:1; q.dy=0; q.px=9; q.py=7 }
     return;
   }
-  advance(q,q.fr?2.9:4.5,dt,gChoose); setPos(q);
+  advance(q,q.fr?2.9:gSpeed(),dt,gChoose); setPos(q);
   if(q.px<-0.5) q.px+=COLS; if(q.px>COLS-0.5) q.px-=COLS;
 }
 
@@ -301,6 +317,7 @@ function gUpdate(q,dt){
 function update(dt){
   clock+=dt; mouth+=dt*9; pulse+=dt*4;
   floats=floats.filter(function(f){f.t-=dt;return f.t>0});
+  if(bannerT>0&&state==='play'){ bannerT-=dt; return }
   if(state==='play'){
     if(fright>0){ fright-=dt; if(fright<=0){fright=0;ghosts.forEach(function(q){q.fr=false})} }
     jUpdate(dt);
@@ -334,18 +351,23 @@ function die(){
   lives--; hud(); state='dying'; stateT=1.3; fright=0; ghosts.forEach(function(q){q.fr=false});
 }
 function finish(won){
+  if(won&&stage<STAGES){
+    state='clear'; $('clT').textContent=TX.clear_t+' '+stage+'/'+STAGES; $('clP').textContent=TX.clear_p+' '+TX.stage+' '+(stage+1)+': '+TX.stages[stage]+'.';
+    show('clear'); return;
+  }
   state=won?'won':'over';
-  $('ovT').textContent=won?TX.won_t:TX.over_t;
+  $('ovT').textContent=won?TX.won_all_t:TX.over_t;
   var m=learned.length>=SVC.length?TX.met_all.replace('%d',SVC.length):TX.met_n.replace('%d',learned.length).replace('%d',SVC.length);
-  $('ovP').textContent=(won?TX.won_p:TX.over_p)+' '+m;
+  $('ovP').textContent=(won?TX.won_all_p:TX.over_p)+' '+TX.score+': '+score+'. '+TX.stage+' '+stage+'/'+STAGES+'. '+m;
+  try{ sessionStorage.setItem('jc_last',JSON.stringify({s:score,st:stage,w:won?1:0,t:Date.now()})) }catch(e){}
   show('end');
 }
 function show(which){
-  ['start','end','pause'].forEach(function(k){ $('ov-'+k).hidden=(k!==which) });
+  ['start','end','pause','clear'].forEach(function(k){ $('ov-'+k).hidden=(k!==which) });
   if(which){ var b=$('ov-'+which).querySelector('.btn'); if(b) setTimeout(function(){b.focus()},30) }
 }
 function startGame(){
-  newGame(); ['start','end','pause'].forEach(function(k){$('ov-'+k).hidden=true});
+  newGame(); ['start','end','pause','clear'].forEach(function(k){$('ov-'+k).hidden=true});
   state='play'; cv.focus();
 }
 
@@ -369,10 +391,11 @@ function closePop(){
 
 /* ---------- drawing ---------- */
 function drawWalls(){
-  g.fillStyle='#1B1E24';
+  var pc=PAL[stage-1];
+  g.fillStyle=rgb(pc,.12);
   for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++){ if(grid[y][x]===1) g.fillRect(x*ts,y*ts,ts,ts) }
   g.lineCap='round'; g.lineWidth=Math.max(1.5,ts*.09);
-  g.strokeStyle='rgba(247,121,43,.9)'; g.beginPath();
+  g.strokeStyle=rgb(pc,.95); g.beginPath();
   for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++){
     if(grid[y][x]!==1) continue;
     var X=x*ts,Y=y*ts,i=ts*.08;
@@ -395,8 +418,8 @@ function drawDots(){
     g.fill(); g.shadowBlur=0;
   }
 }
-function drawJelly(){
-  var j=jelly, cx=(j.px+.5)*ts, cy=(j.py+.5)*ts, R=ts*.5, i;
+function drawJelly(ox,oy){
+  var j=jelly, cx=ox===undefined?(j.px+.5)*ts:ox, cy=oy===undefined?(j.py+.5)*ts:oy, R=ts*.5, i;
   /* the bell leads, the tentacles trail behind */
   var ang=Math.atan2(j.face[1],j.face[0])+Math.PI/2;
   var dp=state==='dying'?Math.min(1,1-stateT/1.3):0;
@@ -424,9 +447,9 @@ function drawJelly(){
   g.beginPath(); g.arc(0,-R*.22,R*.2,.2*Math.PI,.8*Math.PI); g.strokeStyle='#1B1D20'; g.lineWidth=Math.max(1.2,ts*.05); g.stroke();
   g.restore();
 }
-function drawGhost(q){
+function drawGhost(q,ox,oy){
   var bob=Math.sin(clock*4+q.idx*1.7)*ts*.03;
-  var cx=(q.px+.5)*ts, cy=(q.py+.5)*ts+bob, r=ts*.5, col=COL[q.idx];
+  var cx=ox===undefined?(q.px+.5)*ts:ox, cy=(oy===undefined?(q.py+.5)*ts:oy)+bob, r=ts*.5, col=COL[q.idx];
   var flash=q.fr&&fright<2&&Math.floor(clock*6)%2===0;
   var glow=q.fr?'#7F9CFF':col;
   g.save(); g.shadowColor=glow; g.shadowBlur=ts*.7;
@@ -445,13 +468,91 @@ function drawGhost(q){
   var im=imgs[q.svc], s=ts*.68;
   if(im&&im.complete){ if(q.fr&&flash){g.globalAlpha=0} g.drawImage(im,cx-s/2,cy-s/2,s,s); g.globalAlpha=1 }
 }
+/* ---------- stage 11: the 3D dive ---------- */
+function draw3d(){
+  var W=COLS*ts, H=ROWS*ts, pc=PAL[stage-1], i, x, y;
+  var gr=g.createLinearGradient(0,0,0,H); gr.addColorStop(0,'#04060B'); gr.addColorStop(1,'#0C1220');
+  g.fillStyle=gr; g.fillRect(0,0,W,H);
+  var jx=jelly.px+.5, jy=jelly.py+.5, cam={x:jx,y:jy+3.6,z:6.6};
+  var len=Math.hypot(6,6.6), fy=-6/len, fz=-6.6/len, FL=W*.78, cy0=H*.58;
+  function pr(X,Y,Z){
+    var py=Y-cam.y, pz=Z-cam.z, zc=py*fy+pz*fz, yc=py*fz+pz*(-fy);
+    return {x:W/2+FL*(X-cam.x)/zc, y:cy0-FL*yc/zc, z:zc, k:FL/zc};
+  }
+  var y0=Math.max(0,Math.floor(jy)-13), y1=Math.min(ROWS-1,Math.floor(jy)+4);
+  /* floor and grid lines */
+  var f=[pr(0,y0,0),pr(COLS,y0,0),pr(COLS,y1+1,0),pr(0,y1+1,0)];
+  if(f.every(function(q){return q.z>.4})){
+    g.beginPath(); g.moveTo(f[0].x,f[0].y); for(i=1;i<4;i++) g.lineTo(f[i].x,f[i].y); g.closePath(); g.fillStyle='#0A0E17'; g.fill();
+  }
+  g.lineWidth=1; g.strokeStyle=rgb(pc,.14); g.beginPath();
+  for(y=y0;y<=y1+1;y++){ var a=pr(Math.max(0,jx-7),y,0), b=pr(Math.min(COLS,jx+7),y,0); if(a.z>.4&&b.z>.4){g.moveTo(a.x,a.y);g.lineTo(b.x,b.y)} }
+  for(x=Math.max(0,Math.floor(jx)-7);x<=Math.min(COLS,Math.ceil(jx)+7);x++){ var c=pr(x,y0,0), d=pr(x,y1+1,0); if(c.z>.4&&d.z>.4){g.moveTo(c.x,c.y);g.lineTo(d.x,d.y)} }
+  g.stroke();
+  var HW=.55, sprites=[];
+  function mc(a){var n=parseInt(pc.slice(1),16),r=n>>16,gg=(n>>8)&255,b=n&255; return 'rgb('+Math.round(10+(r-10)*a)+','+Math.round(14+(gg-14)*a)+','+Math.round(23+(b-23)*a)+')'}
+  ghosts.forEach(function(q){sprites.push({t:0,q:q,y:q.py})}); sprites.push({t:1,y:jelly.py});
+  function face(pts,fill,stroke){
+    for(var k=0;k<pts.length;k++) if(pts[k].z<.4) return;
+    g.beginPath(); g.moveTo(pts[0].x,pts[0].y); for(var k2=1;k2<pts.length;k2++) g.lineTo(pts[k2].x,pts[k2].y); g.closePath();
+    g.fillStyle=fill; g.fill(); g.strokeStyle=stroke; g.lineWidth=Math.max(1,ts*.07); g.stroke();
+  }
+  function open(a,b){ if(b<0||b>=ROWS) return false; a=wrapX(a); return grid[b][a]!==1 }
+  for(y=y0;y<=y1;y++){
+    /* dots on this row */
+    for(x=0;x<COLS;x++){
+      var v=grid[y][x]; if(v!==2&&v!==3) continue;
+      var q=pr(x+.5,y+.5,.14); if(q.z<.4) continue;
+      g.beginPath();
+      if(v===2){ g.fillStyle='#F3E3C2'; g.arc(q.x,q.y,q.k*.07,0,6.283) }
+      else { g.fillStyle='#F5B93A'; g.shadowColor='#F5B93A'; g.shadowBlur=q.k*.4; g.arc(q.x,q.y,q.k*(.17+.04*Math.sin(pulse)),0,6.283) }
+      g.fill(); g.shadowBlur=0;
+    }
+    /* walls on this row, far to near sideways */
+    var xs=[]; for(x=0;x<COLS;x++) if(grid[y][x]===1) xs.push(x);
+    xs.sort(function(a,b){return Math.abs(b+.5-cam.x)-Math.abs(a+.5-cam.x)});
+    xs.forEach(function(x){
+      var X=x,X1=x+1,Y=y,Y1=y+1;
+      if(cam.x<X&&open(x-1,y)) face([pr(X,Y,0),pr(X,Y1,0),pr(X,Y1,HW),pr(X,Y,HW)],mc(.2),rgb(pc,.75));
+      if(cam.x>X1&&open(x+1,y)) face([pr(X1,Y,0),pr(X1,Y1,0),pr(X1,Y1,HW),pr(X1,Y,HW)],mc(.2),rgb(pc,.75));
+      if(open(x,y+1)) face([pr(X,Y1,0),pr(X1,Y1,0),pr(X1,Y1,HW),pr(X,Y1,HW)],mc(.34),rgb(pc,.95));
+      face([pr(X,Y,HW),pr(X1,Y,HW),pr(X1,Y1,HW),pr(X,Y1,HW)],mc(.5),pc);
+    });
+    /* sprites standing in this row */
+    sprites.forEach(function(sp){
+      if(Math.round(sp.y)!==y) return;
+      if(sp.t===0){ var q=sp.q; if(q.mode==='house'||q.mode==='exit'){} bill(q.px+.5,q.py+.5,function(){drawGhost(q,0,0)}) }
+      else bill(jelly.px+.5,jelly.py+.5,function(){drawJelly(0,0)});
+    });
+  }
+  function bill(X,Y,fn){
+    var base=pr(X,Y,0), c=pr(X,Y,.5); if(base.z<.4) return;
+    g.save(); g.translate(base.x,base.y); g.scale(1,.38); g.beginPath(); g.arc(0,0,base.k*.36,0,6.283); g.fillStyle='rgba(0,0,0,.45)'; g.fill(); g.restore();
+    g.save(); g.translate(c.x,c.y); var sc=c.k/ts; g.scale(sc,sc); fn(); g.restore();
+  }
+  var fg=g.createLinearGradient(0,0,0,H*.42); fg.addColorStop(0,'rgba(4,6,11,1)'); fg.addColorStop(1,'rgba(4,6,11,0)'); g.fillStyle=fg; g.fillRect(0,0,W,H*.42);
+  g.font='700 '+Math.round(ts*.55)+'px "Hanken Grotesk",sans-serif'; g.textAlign='center'; g.fillStyle='#F5B93A';
+  floats.forEach(function(fl){ var q=pr(fl.x+.5,fl.y+.5,.9+(1-fl.t)*.6); if(q.z<.4) return; g.globalAlpha=Math.min(1,fl.t*1.6); g.fillText(fl.s,q.x,q.y); }); g.globalAlpha=1;
+}
+function drawBanner(){
+  if(bannerT<=0||state!=='play') return;
+  var a=Math.min(1,bannerT*1.5), W=COLS*ts, H=ROWS*ts, pc=PAL[stage-1];
+  g.save(); g.globalAlpha=a; g.fillStyle='rgba(12,14,18,.78)'; g.fillRect(0,H*.40,W,ts*3.4);
+  g.fillStyle=pc; g.fillRect(0,H*.40,W,2); g.fillRect(0,H*.40+ts*3.4-2,W,2);
+  g.textAlign='center'; g.fillStyle='#EDEFF1'; g.font='700 '+Math.round(ts*1.1)+'px "Bricolage Grotesque","Hanken Grotesk",sans-serif';
+  g.fillText(TX.stage+' '+stage,W/2,H*.40+ts*1.35);
+  g.fillStyle=pc; g.font='600 '+Math.round(ts*.8)+'px "Hanken Grotesk",sans-serif';
+  g.fillText(TX.stages[stage-1],W/2,H*.40+ts*2.5); g.restore();
+}
 function draw(){
+  if(stage===STAGES){ draw3d(); drawBanner(); return }
   g.clearRect(0,0,COLS*ts,ROWS*ts);
   drawWalls(); drawDots();
-  ghosts.forEach(drawGhost);
+  ghosts.forEach(function(q){drawGhost(q)});
   drawJelly();
   g.font='700 '+Math.round(ts*.55)+'px "Hanken Grotesk",sans-serif'; g.textAlign='center'; g.fillStyle='#F5B93A';
   floats.forEach(function(f){ g.globalAlpha=Math.min(1,f.t*1.6); g.fillText(f.s,(f.x+.5)*ts,(f.y-(1-f.t)*.8)*ts+ts*.3) }); g.globalAlpha=1;
+  drawBanner();
 }
 
 var last=0;
@@ -484,10 +585,22 @@ function swipe(e){
     want=Math.abs(dx)>Math.abs(dy)?[dx>0?1:-1,0]:[0,dy>0?1:-1]; sx=t.clientX; sy=t.clientY;
   }
 }
-[['pu',[0,-1]],['pd',[0,1]],['pl',[-1,0]],['pr',[1,0]]].forEach(function(p){
-  var b=$(p[0]); b.addEventListener('pointerdown',function(e){e.preventDefault();want=p[1]});
-  b.addEventListener('click',function(){want=p[1]});
-});
+(function(){
+  var el=$('joy'), svg=el.querySelector('svg'), ball=$('jBall'), sh=$('jShaft'), act=null, R=30;
+  function put(dx,dy){ ball.setAttribute('transform','translate('+dx+' '+dy+')'); sh.setAttribute('x2',84+dx); sh.setAttribute('y2',62+dy*.95) }
+  function move(e){
+    var r=svg.getBoundingClientRect(), k=168/r.width, dx=(e.clientX-(r.left+84/k))*k, dy=(e.clientY-(r.top+52/k))*k, m=Math.hypot(dx,dy);
+    if(m>R){dx=dx/m*R;dy=dy/m*R}
+    put(dx,dy*.8);
+    if(m>12){ want=Math.abs(dx)>Math.abs(dy)?[dx>0?1:-1,0]:[0,dy>0?1:-1] }
+  }
+  svg.addEventListener('pointerdown',function(e){ e.preventDefault(); act=e.pointerId; try{svg.setPointerCapture(act)}catch(x){} move(e) });
+  svg.addEventListener('pointermove',function(e){ if(e.pointerId===act){ e.preventDefault(); move(e) } });
+  function end(e){ if(e.pointerId===act){ act=null; put(0,0) } }
+  svg.addEventListener('pointerup',end); svg.addEventListener('pointercancel',end); svg.addEventListener('lostpointercapture',end);
+})();
+$('btnNext').addEventListener('click',nextStage);
+$('btnSave').addEventListener('click',function(){ location.href=HS });
 $('btnStart').addEventListener('click',startGame);
 $('btnAgain').addEventListener('click',startGame);
 $('btnResume').addEventListener('click',resume);
@@ -496,7 +609,7 @@ $('pop').addEventListener('click',function(e){ if(e.target===$('pop')) closePop(
 window.addEventListener('resize',function(){size()});
 
 /* ---------- start ---------- */
-parse(); resetActors(true); learned=[]; score=0; lives=3; size(); hud(); state='ready'; show('start');
+stage=1; parse(); resetActors(true); learned=[]; score=0; lives=3; size(); hud(); state='ready'; show('start');
 requestAnimationFrame(loop);
 })();
 '''
@@ -504,15 +617,21 @@ requestAnimationFrame(loop);
 def _page(lang):
     t = TXT[lang]; i = 0 if lang == 'en' else 1
     me = '/jelly-game/' if lang == 'en' else '/ar/jelly-game/'
+    hs = me + 'highscores/'
     other = '/ar/jelly-game/' if lang == 'en' else '/jelly-game/'
     data = _data(i)
     tx = {k: v for k, v in t.items() if isinstance(v, (str, list))}
     chips = ''.join(f'<span class="chip" title="{s["name"][i]}">{_chip(s["slug"])}</span>' for s in SV.SERVICES)
     how = ''.join(f'<li>{h}</li>' for h in t['how'])
     arrow = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'
-    ar_ = lambda p: f'<path d="{p}"/>'
-    pad = lambda cls, idn, lab, d: f'<button type="button" class="{cls}" id="{idn}" aria-label="{lab}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">{ar_(d)}</svg></button>'
-    padh = (pad('u', 'pu', t['up'], 'M6 15l6-6 6 6') + pad('l', 'pl', t['left'], 'M15 6l-6 6 6 6') + pad('d', 'pd', t['down'], 'M6 9l6 6 6-6') + pad('r', 'pr', t['right'], 'M9 6l6 6-6 6'))
+    joy = ('<svg viewBox="0 0 168 150" aria-hidden="true" focusable="false">'
+           '<ellipse cx="84" cy="124" rx="76" ry="22" fill="#0B0C0F"/>'
+           '<path d="M10 118 Q10 100 30 98 L138 98 Q158 100 158 118 Q158 140 84 142 Q10 140 10 118Z" fill="#26292F" stroke="#454B54" stroke-width="2"/>'
+           '<ellipse cx="84" cy="112" rx="50" ry="14" fill="#14161A" stroke="#383C42" stroke-width="2"/>'
+           '<circle cx="26" cy="116" r="3.5" fill="#6B717A"/><circle cx="142" cy="116" r="3.5" fill="#6B717A"/>'
+           '<line id="jShaft" x1="84" y1="112" x2="84" y2="62" stroke="#C9CDD3" stroke-width="9" stroke-linecap="round"/>'
+           '<g id="jBall"><circle cx="84" cy="52" r="27" fill="#D8343C" stroke="#8E1E25" stroke-width="2.5"/>'
+           '<ellipse cx="75" cy="41" rx="10" ry="6.5" fill="#FF9A9F" opacity=".65" transform="rotate(-25 75 41)"/></g></svg>')
     alt_l = 'ar' if lang == 'en' else 'en'
     alts = (f'<link rel="alternate" hreflang="en" href="https://aitxsol.com/jelly-game/">\n<link rel="alternate" hreflang="ar" href="https://aitxsol.com/ar/jelly-game/">\n'
             f'<link rel="alternate" hreflang="x-default" href="https://aitxsol.com/jelly-game/">\n')
@@ -537,6 +656,7 @@ def _page(lang):
   <h1>{t['h1']}</h1>
 </header>
 <div class="hud" id="hud">
+  <span>{t['stage']}: <b id="stg">1/11</b></span>
   <span>{t['score']}: <b id="score">0</b></span>
   <span>{t['lives']}: <span class="lives" id="lives" aria-hidden="true"><i></i><i></i><i></i></span></span>
   <span class="met"><span>{t['met']}: <b id="metn">0/8</b></span><span class="chips" id="chips" aria-hidden="true">{chips}</span></span>
@@ -545,10 +665,11 @@ def _page(lang):
   <div class="board">
     <canvas id="cv" tabindex="0" role="img" aria-label="{t['jt']}"></canvas>
     <div class="ov" id="ov-start"><div class="card"><h2>{t['how_t']}</h2><ul>{how}</ul><button class="btn" id="btnStart" type="button">{t['start']}</button></div></div>
-    <div class="ov" id="ov-end" hidden><div class="card"><h2 id="ovT"></h2><p id="ovP"></p><div class="row"><button class="btn" id="btnAgain" type="button">{t['again']}</button><a class="btn ghost" href="{t['cta_href']}">{t['cta']}</a></div></div></div>
+    <div class="ov" id="ov-end" hidden><div class="card"><h2 id="ovT"></h2><p id="ovP"></p><div class="row"><button class="btn" id="btnSave" type="button">{t['save']}</button><button class="btn ghost" id="btnAgain" type="button">{t['again']}</button></div><p class="small"><a href="{hs}">{t['board']}</a> &middot; <a href="{t['cta_href']}">{t['cta']}</a></p></div></div>
+    <div class="ov" id="ov-clear" hidden><div class="card"><h2 id="clT"></h2><p id="clP"></p><button class="btn" id="btnNext" type="button">{t['next']}</button></div></div>
     <div class="ov" id="ov-pause" hidden><div class="card"><h2 id="ovPT"></h2><p>{t['tap']}</p><button class="btn" id="btnResume" type="button">{t['resume']}</button></div></div>
   </div>
-  <div class="pad" id="pad" role="group" aria-label="{t['pad']}">{padh}</div>
+  <div class="joy" id="joy" role="group" aria-label="{t['joy']}">{joy}</div>
 </main>
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT" hidden>
   <div class="box">
@@ -561,11 +682,165 @@ def _page(lang):
     <button class="btn x" id="popX" type="button">{t['back']}</button>
   </div>
 </div>
-<script>window.__SVC={svcjson};window.__TX={txjson};</script>
+<script>window.__SVC={svcjson};window.__TX={txjson};window.__HS={json.dumps(hs)};</script>
 <script>{JS}</script>
 </body>
 </html>
 '''
 
+HS = {
+ 'en': dict(title='High scores – Jelly Chase – AiTxSol', desc='The Jelly Chase high scores, and a place to save your own.', h1='High scores',
+   sub_play='Play Jelly Chase', your='Your score', stage='Stage', of='of 11',
+   intro='Save your score to get on the list. We use your email to say well done and, only if you tick the box, to send you news.',
+   name='Your name', name_h='Only the first 3 letters appear on the list, like an old arcade machine.', email='Email address',
+   news='Send me news and updates from AiTxSol by email. I can unsubscribe at any time.',
+   cap='I agree that Google reCAPTCHA runs when I send this form, to stop spam. It sets cookies and sends technical data to Google. See the <a href="/privacy/">privacy policy</a> and <a href="/cookies/">cookie policy</a>.',
+   privacy='We use your name and email to save your score and, if you tick the news box, to email you. Your email is never shown on the list. See the <a href="/privacy/">privacy policy</a>.',
+   save='Save my score', saving='Saving...', top='Top 10', empty='No scores yet. Be the first.', loading='Loading...', fail_load='The list could not be loaded just now.',
+   bad='Please enter your name and a valid email address.', badname='Please choose a different name.', needcap='Please tick the box to allow Google reCAPTCHA, or email us at hello@aitxsol.com instead.',
+   ok='Saved. Thank you for playing.', ok_rank='Saved. You are number %d on the list.', err='We could not save your score. Please try again, or email hello@aitxsol.com.',
+   none='Play a round and come back here to save your score.', anon='Anonymous jelly', home='/', home_t='Back to AiTxSol', game='/jelly-game/',
+   th_name='Player', th_score='Score', th_stage='Stage', lang='en', dir='ltr', me='/jelly-game/highscores/'),
+ 'ar': dict(title='أعلى النتائج – مطاردة الجيلي – AiTxSol', desc='أعلى نتائج مطاردة الجيلي، ومكان لحفظ نتيجتك.', h1='أعلى النتائج',
+   sub_play='العب مطاردة الجيلي', your='نتيجتك', stage='المرحلة', of='من 11',
+   intro='احفظ نتيجتك لتظهر في القائمة. نستخدم بريدك الإلكتروني لنشكرك، ولإرسال أخبارنا إليك فقط إذا وضعت علامة على الخانة.',
+   name='اسمك', name_h='تظهر أول 3 أحرف فقط من اسمك في القائمة، كما في ألعاب الأركيد القديمة.', email='البريد الإلكتروني',
+   news='أرسلوا إليّ الأخبار والمستجدات من AiTxSol عبر البريد الإلكتروني. ويمكنني إلغاء الاشتراك في أي وقت.',
+   cap='أوافق على تشغيل Google reCAPTCHA عند إرسال هذا النموذج لمنع الرسائل المزعجة. فهو يضبط ملفات تعريف ارتباط ويرسل بيانات تقنية إلى Google. راجع <a href="/ar/privacy/">سياسة الخصوصية</a> و<a href="/ar/cookies/">سياسة ملفات تعريف الارتباط</a>.',
+   privacy='نستخدم اسمك وبريدك الإلكتروني لحفظ نتيجتك، ولمراسلتك إن وضعت علامة على خانة الأخبار. ولا يظهر بريدك في القائمة أبداً. راجع <a href="/ar/privacy/">سياسة الخصوصية</a>.',
+   save='احفظ نتيجتي', saving='جارٍ الحفظ...', top='أفضل 10', empty='لا توجد نتائج بعد. كن الأول.', loading='جارٍ التحميل...', fail_load='تعذّر تحميل القائمة الآن.',
+   bad='يرجى إدخال اسمك وبريد إلكتروني صحيح.', badname='يرجى اختيار اسم آخر.', needcap='يرجى وضع علامة على الخانة للسماح بـGoogle reCAPTCHA، أو راسلنا على hello@aitxsol.com.',
+   ok='تم الحفظ. شكراً لعبك معنا.', ok_rank='تم الحفظ. ترتيبك %d في القائمة.', err='تعذّر حفظ نتيجتك. حاول مجدداً أو راسلنا على hello@aitxsol.com.',
+   none='العب جولة ثم عد إلى هنا لحفظ نتيجتك.', anon='جيلي مجهول', home='/ar/', home_t='العودة إلى AiTxSol', game='/ar/jelly-game/',
+   th_name='اللاعب', th_score='النقاط', th_stage='المرحلة', lang='ar', dir='rtl', me='/ar/jelly-game/highscores/'),
+}
+HS_CSS = r"""
+.wrap{width:min(560px,100%);margin:0 auto;padding:18px 16px 40px}
+.wrap h2{font-family:"Bricolage Grotesque","Hanken Grotesk",sans-serif;font-size:1.3rem;margin:26px 0 10px}
+html[lang=ar] .wrap h2{font-family:"IBM Plex Sans Arabic",sans-serif}
+.wrap p{color:#D5D9DF;line-height:1.55;margin:0 0 12px}
+.score-card{border:1.5px solid var(--amber);border-radius:18px;padding:16px 18px;background:var(--panel);margin-bottom:16px}
+.score-card .big{font-family:"Bricolage Grotesque",sans-serif;font-size:2.2rem;font-weight:700;color:var(--gold);line-height:1.1}
+.fld{display:block;margin:12px 0}.fld span{display:block;font-weight:600;margin-bottom:5px}.fld small{display:block;color:var(--mute);margin-top:4px}
+.fld input{width:100%;min-height:46px;padding:0 14px;border-radius:12px;border:1.5px solid #50565F;background:#101216;color:var(--ink);font:inherit;font-size:1rem}
+.fld input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.fld input[aria-invalid=true]{border-color:#F0525A}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0;color:#D5D9DF;font-size:.93rem;line-height:1.45}
+.chk input{width:20px;height:20px;min-width:20px;margin:1px 0 0;accent-color:var(--amber)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.st{min-height:1.4em;margin:12px 0 0;font-weight:600}.st.err{color:#FF8A8F}.st.ok{color:#8BE0A4}
+table.bd{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.bd th{text-align:start;color:var(--mute);font-weight:600;font-size:.85rem;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.bd td{padding:10px 8px;border-bottom:1px solid #2A2D33}
+table.bd td.n{color:var(--gold);width:2.2em}
+table.bd td.tag{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;font-weight:700}
+.small{font-size:.86rem;color:var(--mute)}
+"""
+HS_JS = r"""
+(function(){
+"use strict";
+var TX=window.__TX, $=function(i){return document.getElementById(i)}, SITEKEY='6LebojouAAAAAPTDuVeYsbUutm8X6IytLnQZt1gq', KEY='aitx_recaptcha', capP=null;
+function last(){ try{ var j=JSON.parse(sessionStorage.getItem('jc_last')||'null'); if(j&&typeof j.s==='number'&&j.s>0) return j }catch(e){} return null }
+function stored(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
+function board(){
+  var body=$('bdBody'); body.textContent=TX.loading;
+  fetch('/scores.php',{headers:{'Accept':'application/json'}}).then(function(r){return r.json()}).then(function(j){
+    var tb=$('bdTable'), tbody=tb.querySelector('tbody'); while(tbody.firstChild) tbody.removeChild(tbody.firstChild);
+    var rows=(j&&j.scores)||[];
+    if(!rows.length){ body.textContent=TX.empty; tb.hidden=true; return }
+    rows.forEach(function(r,i){ var tr=document.createElement('tr');
+      [i+1,r.n||TX.anon,r.s,r.st+'/11'].forEach(function(v,k){ var td=document.createElement('td'); if(k===0) td.className='n'; if(k===1) td.className='tag'; td.textContent=v; tr.appendChild(td) });
+      tbody.appendChild(tr) });
+    body.textContent=''; tb.hidden=false;
+  }).catch(function(){ body.textContent=TX.fail_load });
+}
+board();
+var cur=last(), f=$('hsForm');
+if(!cur){ $('noScore').hidden=false; return }
+f.hidden=false; $('scoreCard').hidden=false; $('sc').textContent=cur.s; $('stg').textContent=cur.st;
+var allow=$('cap'); allow.checked=stored();
+allow.addEventListener('change',function(){ try{ if(allow.checked) localStorage.setItem(KEY,'1'); else localStorage.removeItem(KEY) }catch(e){} load() });
+function load(){
+  if(!allow.checked) return Promise.resolve();
+  if(capP) return capP;
+  capP=new Promise(function(res){ var s=document.createElement('script'); s.src='https://www.google.com/recaptcha/api.js?render='+SITEKEY; s.async=true; s.onload=function(){res()}; s.onerror=function(){res()}; document.head.appendChild(s) });
+  return capP;
+}
+f.addEventListener('focusin',load); f.addEventListener('pointerdown',load);
+function token(){ return load().then(function(){ return new Promise(function(res){
+  if(!window.grecaptcha){res('');return}
+  var done=false,t=setTimeout(function(){if(!done){done=true;res('')}},8000);
+  grecaptcha.ready(function(){ grecaptcha.execute(SITEKEY,{action:'score'}).then(function(tk){if(!done){done=true;clearTimeout(t);res(tk)}}).catch(function(){if(!done){done=true;clearTimeout(t);res('')}}) });
+}) }) }
+var st=$('hsStatus'), btn=$('hsSend'), t0=Date.now();
+function say(m,c){ st.textContent=m; st.className='st'+(c?' '+c:'') }
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=f.elements.name.value.trim(), email=f.elements.email.value.trim(), ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+  f.elements.name.setAttribute('aria-invalid',name?'false':'true'); f.elements.email.setAttribute('aria-invalid',ok?'false':'true');
+  if(!name||!ok){ say(TX.bad,'err'); return }
+  if(f.elements.website.value||Date.now()-t0<2500){ say(TX.ok,'ok'); return }
+  if(!allow.checked){ say(TX.needcap,'err'); return }
+  btn.disabled=true; say(TX.saving);
+  token().then(function(tk){ return fetch('/scores.php',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({name:name,email:email,newsletter:f.elements.newsletter.checked,score:cur.s,stage:cur.st,captcha:tk})}) })
+  .then(function(r){ return r.json().catch(function(){return {}}).then(function(j){ if(!r.ok||!j.success){ var er=new Error('x'); er.name_bad=(j.reason==='name'); throw er } return j }) })
+  .then(function(j){ say(j.rank?TX.ok_rank.replace('%d',j.rank):TX.ok,'ok'); try{sessionStorage.removeItem('jc_last')}catch(e){} f.querySelectorAll('input,button').forEach(function(el){el.disabled=true}); board() })
+  .catch(function(er){ say(er&&er.name_bad?TX.badname:TX.err,'err'); btn.disabled=false });
+});
+})();
+"""
+
+def _hs_page(lang):
+    t = HS[lang]
+    tx = {k: v for k, v in t.items() if isinstance(v, str)}
+    txjson = json.dumps(tx, ensure_ascii=False).replace('</', '<\\/')
+    arrow = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'
+    alts = ('<link rel="alternate" hreflang="en" href="https://aitxsol.com/jelly-game/highscores/">\n<link rel="alternate" hreflang="ar" href="https://aitxsol.com/ar/jelly-game/highscores/">\n'
+            '<link rel="alternate" hreflang="x-default" href="https://aitxsol.com/jelly-game/highscores/">\n')
+    return f"""<!doctype html>
+<html lang="{t['lang']}" dir="{t['dir']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{t['title']}</title>
+<meta name="description" content="{t['desc']}">
+<meta name="theme-color" content="#14161A">
+<link rel="canonical" href="https://aitxsol.com{t['me']}">
+{alts}<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>{CSS}{HS_CSS}</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="{t['game']}">{arrow}<span>{t['sub_play']}</span></a>
+  <h1>{t['h1']}</h1>
+</header>
+<main class="wrap">
+  <p id="noScore" hidden>{t['none']}</p>
+  <div class="score-card" id="scoreCard" hidden><div>{t['your']}</div><div class="big" id="sc">0</div><div>{t['stage']} <b id="stg">1</b> {t['of']}</div></div>
+  <form id="hsForm" hidden novalidate>
+    <p>{t['intro']}</p>
+    <label class="fld"><span>{t['name']}</span><input name="name" type="text" maxlength="24" autocomplete="given-name" required><small>{t['name_h']}</small></label>
+    <label class="fld"><span>{t['email']}</span><input name="email" type="email" maxlength="200" autocomplete="email" inputmode="email" required></label>
+    <label class="hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+    <label class="chk"><input type="checkbox" name="newsletter"><span>{t['news']}</span></label>
+    <label class="chk"><input type="checkbox" id="cap"><span>{t['cap']}</span></label>
+    <p class="small">{t['privacy']}</p>
+    <button class="btn" id="hsSend" type="submit">{t['save']}</button>
+    <p class="st" id="hsStatus" role="status" aria-live="polite"></p>
+  </form>
+  <h2>{t['top']}</h2>
+  <p id="bdBody"></p>
+  <table class="bd" id="bdTable" hidden><thead><tr><th>#</th><th>{t['th_name']}</th><th>{t['th_score']}</th><th>{t['th_stage']}</th></tr></thead><tbody></tbody></table>
+  <p style="margin-top:22px"><a class="btn ghost" href="{t['game']}">{t['sub_play']}</a></p>
+</main>
+<script>window.__TX={txjson};</script>
+<script>{HS_JS}</script>
+</body>
+</html>
+"""
+
 def pages():
-    return {'jelly-game/index.html': _page('en'), 'ar/jelly-game/index.html': _page('ar')}
+    return {'jelly-game/index.html': _page('en'), 'ar/jelly-game/index.html': _page('ar'),
+            'jelly-game/highscores/index.html': _hs_page('en'), 'ar/jelly-game/highscores/index.html': _hs_page('ar')}

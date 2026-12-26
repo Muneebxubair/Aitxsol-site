@@ -120,4 +120,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://aitxsol.com/jelly-game/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://aitxsol.com/ar/jelly-game/"/>
   </url>
+  <url><loc>https://aitxsol.com/jelly-game/highscores/</loc><lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitxsol.com/jelly-game/highscores/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aitxsol.com/ar/jelly-game/highscores/"/>
+  </url>
+  <url><loc>https://aitxsol.com/ar/jelly-game/highscores/</loc><lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aitxsol.com/jelly-game/highscores/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aitxsol.com/ar/jelly-game/highscores/"/>
+  </url>
 </urlset>

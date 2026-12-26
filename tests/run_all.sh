@@ -6,20 +6,22 @@ cd "$(dirname "$0")/.."
 python3 build.py
 php -l contact.php
 php -l ipcheck.php
+php -l scores.php
 php tests/ip_test.php
 bash tests/contact_test.sh
+bash tests/scores_test.sh
 bash tests/api_test.sh
 echo "Static checks:"
-! grep -nE "innerHTML|document\.write|eval\(|insertAdjacentHTML" index.html team/index.html golden-jellies/index.html services/*/index.html ar/services/*/index.html privacy/index.html terms/index.html cookies/index.html ar/privacy/index.html ar/terms/index.html ar/cookies/index.html jelly-game/index.html ar/jelly-game/index.html && echo "PASS no dangerous DOM sinks"
+! grep -nE "innerHTML|document\.write|eval\(|insertAdjacentHTML" index.html team/index.html golden-jellies/index.html services/*/index.html ar/services/*/index.html privacy/index.html terms/index.html cookies/index.html ar/privacy/index.html ar/terms/index.html ar/cookies/index.html jelly-game/index.html ar/jelly-game/index.html jelly-game/highscores/index.html ar/jelly-game/highscores/index.html && echo "PASS no dangerous DOM sinks"
 ! grep -n "fonts.googleapis\|fonts.gstatic" index.html team/index.html golden-jellies/index.html && echo "PASS no Google Fonts requests"
-for f in index.html team/index.html golden-jellies/index.html ar/index.html ar/team/index.html ar/golden-jellies/index.html services/*/index.html ar/services/*/index.html privacy/index.html terms/index.html cookies/index.html ar/privacy/index.html ar/terms/index.html ar/cookies/index.html jelly-game/index.html ar/jelly-game/index.html; do [ "$(grep -c '<h1' $f)" = 1 ] || { echo "FAIL h1 count in $f"; exit 1; }; done; echo "PASS one h1 per page"
+for f in index.html team/index.html golden-jellies/index.html ar/index.html ar/team/index.html ar/golden-jellies/index.html services/*/index.html ar/services/*/index.html privacy/index.html terms/index.html cookies/index.html ar/privacy/index.html ar/terms/index.html ar/cookies/index.html jelly-game/index.html ar/jelly-game/index.html jelly-game/highscores/index.html ar/jelly-game/highscores/index.html; do [ "$(grep -c '<h1' $f)" = 1 ] || { echo "FAIL h1 count in $f"; exit 1; }; done; echo "PASS one h1 per page"
 ! grep -n "<iframe" golden-jellies/index.html ar/golden-jellies/index.html && echo "PASS no LinkedIn iframe in static HTML (built by script after the visitor chooses)"
 ! grep -nP 'data-urn="(?!urn:li:(activity|share|ugcPost):[0-9]+")' golden-jellies/index.html && echo "PASS embed ids well-formed"
 
 cat > /tmp/svc_check.py <<'PY'
 import re,glob,os,sys
 root=os.getcwd(); bad=0
-pages=['index.html','team/index.html','golden-jellies/index.html','ar/index.html','ar/team/index.html','ar/golden-jellies/index.html']+sorted(glob.glob('services/*/index.html')+glob.glob('ar/services/*/index.html'))+['privacy/index.html','terms/index.html','cookies/index.html','ar/privacy/index.html','ar/terms/index.html','ar/cookies/index.html','jelly-game/index.html','ar/jelly-game/index.html']
+pages=['index.html','team/index.html','golden-jellies/index.html','ar/index.html','ar/team/index.html','ar/golden-jellies/index.html']+sorted(glob.glob('services/*/index.html')+glob.glob('ar/services/*/index.html'))+['privacy/index.html','terms/index.html','cookies/index.html','ar/privacy/index.html','ar/terms/index.html','ar/cookies/index.html','jelly-game/index.html','ar/jelly-game/index.html','jelly-game/highscores/index.html','ar/jelly-game/highscores/index.html']
 def exists(p):
     p=p.split('#')[0].split('?')[0]
     if not p.startswith('/'): return True
@@ -40,7 +42,7 @@ home=open('index.html').read()
 if '<title>AiTxSol – Where AI, IT and Technology become solutions</title>' not in home: print('FAIL home title changed'); bad+=1
 if home.count('class="svc-card"')!=8: print('FAIL home grid cards'); bad+=1
 sm=open('sitemap.xml').read()
-if sm.count('<loc>')!=30: print('FAIL sitemap url count',sm.count('<loc>')); bad+=1
+if sm.count('<loc>')!=32: print('FAIL sitemap url count',sm.count('<loc>')); bad+=1
 sys.exit(1 if bad else 0)
 PY
 for f in index.html ar/index.html; do grep -q 'class="cf-allow"' $f || { echo "FAIL consent checkbox missing in $f"; exit 1; }; done; echo "PASS reCAPTCHA consent checkbox on both home pages"
