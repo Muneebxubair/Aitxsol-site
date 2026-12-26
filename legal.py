@@ -44,6 +44,7 @@ EN = {
 <li><strong>Google reCAPTCHA.</strong> Used on the forms, only if you tick the box on the form. Google&rsquo;s own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">terms</a> apply.</li>
 <li><strong>LinkedIn.</strong> Posts on the Golden Jellies page are shown by LinkedIn and load only after you choose to show them. LinkedIn&rsquo;s <a href="https://www.linkedin.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a> applies to what it collects.</li>
 <li><strong>Email provider.</strong> Messages you send us are handled by our email service.</li>
+<li><strong>MailerLite.</strong> If you tick the news box on the high-score form, your name and email address are added to our newsletter list at MailerLite, which sends our newsletters. MailerLite&rsquo;s <a href="https://www.mailerlite.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a> applies to that list. Every email carries an unsubscribe link.</li>
 </ul>
 <p>The site uses its own fonts and images, so no data is sent to a font or image service when you browse.</p>
 <h2>International transfers</h2>
@@ -164,6 +165,7 @@ AR = {
 <li><strong>Google reCAPTCHA.</strong> يُستخدم في النماذج فقط إذا وضعت علامة على الخانة في النموذج. وتسري <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">سياسة الخصوصية</a> و<a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">شروط</a> Google.</li>
 <li><strong>لينكدإن.</strong> تعرض لينكدإن المنشورات في صفحة Golden Jellies ولا تُحمَّل إلا بعد أن تختار عرضها. وتسري <a href="https://www.linkedin.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">سياسة خصوصية لينكدإن</a> على ما تجمعه.</li>
 <li><strong>مزوّد البريد الإلكتروني.</strong> تُعالَج الرسائل التي ترسلها إلينا عبر خدمة البريد لدينا.</li>
+<li><strong>MailerLite.</strong> إذا حددت خانة الأخبار في نموذج أعلى النتائج، تُضاف بياناتك (الاسم والبريد الإلكتروني) إلى قائمتنا البريدية لدى MailerLite التي ترسل نشراتنا. تسري <a href="https://www.mailerlite.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">سياسة الخصوصية</a> الخاصة بها على هذه القائمة. تتضمن كل رسالة رابطًا لإلغاء الاشتراك.</li>
 </ul>
 <p>يستخدم الموقع خطوطه وصوره الخاصة، فلا تُرسل أي بيانات إلى خدمة خطوط أو صور أثناء التصفح.</p>
 <h2>نقل البيانات دولياً</h2>

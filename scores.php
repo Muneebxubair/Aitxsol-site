@@ -224,5 +224,20 @@ $headers = [
 ];
 $sent = @mail('hello@aitxsol.com', '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $headers), '-fhello@aitxsol.com');
 
+// 4) Newsletter sign-ups only (box ticked): add the person to MailerLite. Inert unless ~/mailerlite-token.txt exists
+//    (the API token lives outside the web root; it is never in this file). Optional ~/mailerlite-group.txt holds a group id.
+//    Failures are ignored so a MailerLite outage never blocks saving a score.
+$mlTok = @trim((string)@file_get_contents($home . '/mailerlite-token.txt'));
+if ($news && $mlTok !== '' && function_exists('curl_init')) {
+    $ml = ['email' => $email, 'fields' => ['name' => $name]];
+    $grp = @trim((string)@file_get_contents($home . '/mailerlite-group.txt'));
+    if (preg_match('/^\d+$/', $grp)) $ml['groups'] = [$grp];
+    $ch = curl_init('https://connect.mailerlite.com/api/subscribers');
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 6, CURLOPT_CONNECTTIMEOUT => 4,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'Accept: application/json', 'Authorization: Bearer ' . $mlTok],
+        CURLOPT_POSTFIELDS => json_encode($ml)]);
+    @curl_exec($ch); @curl_close($ch);
+}
+
 if ($stored || $sent) out(true, 200, ['rank' => $rank]);
 out(false, 500);
