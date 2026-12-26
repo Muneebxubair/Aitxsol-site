@@ -394,6 +394,7 @@ def arabic(html, page):
     h = h.replace('<span class="cf-count" id="cf-count">', '<span class="cf-count" id="cf-count" dir="ltr">').replace('<span class="cf-count" id="mf-count">', '<span class="cf-count" id="mf-count" dir="ltr">')
     # internal links -> Arabic pages
     for _l in ('privacy', 'terms', 'cookies'): h = h.replace(f'href="/{_l}/"', f'href="/ar/{_l}/"')
+    h = h.replace('href="/jelly-game/" aria-label="Play Jelly Chase, a small game" title="Jelly Chase"', 'href="/ar/jelly-game/" aria-label="\u0627\u0644\u0639\u0628 \u00ab\u0645\u0637\u0627\u0631\u062f\u0629 \u0627\u0644\u062c\u064a\u0644\u064a\u00bb\u060c \u0644\u0639\u0628\u0629 \u0635\u063a\u064a\u0631\u0629" title="\u0645\u0637\u0627\u0631\u062f\u0629 \u0627\u0644\u062c\u064a\u0644\u064a"')
     h = h.replace('href="/team/"', 'href="/ar/team/"').replace('href="/golden-jellies/"', 'href="/ar/golden-jellies/"').replace('href="/services/', 'href="/ar/services/').replace('href="/#', 'href="/ar/#')
     if page != 'home': h = h.replace('href="/"', 'href="/ar/"')
     h = re.sub(r'(<a class="wordmark" href=")(#top|/ar/)(")', lambda m: m.group(1) + ('/ar/' if page != 'home' else '#top') + m.group(3), h)

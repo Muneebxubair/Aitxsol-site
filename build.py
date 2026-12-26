@@ -182,6 +182,8 @@ for s_ in LG.SLUGS:
     PAGES.append((f'/{s_}/',f'{s_}/index.html',AR.english_alternates(LPAGES[(s_,'en')],s_)))
 for s_ in LG.SLUGS:
     PAGES.append((f'/ar/{s_}/',f'ar/{s_}/index.html',AR.arabic(LPAGES[(s_,'ar')],s_)))
+import game as GM
+for _f,_h in GM.pages().items(): PAGES.append(('/'+_f[:-10],_f,_h))
 os.makedirs(os.path.join(ROOT,'ar','team'),exist_ok=True)
 os.makedirs(os.path.join(ROOT,'team'),exist_ok=True)
 os.makedirs(os.path.join(ROOT,'golden-jellies'),exist_ok=True)
@@ -189,7 +191,7 @@ os.makedirs(os.path.join(ROOT,'ar','golden-jellies'),exist_ok=True)
 for path,f,html in PAGES:
     os.makedirs(os.path.dirname(os.path.join(ROOT,f)),exist_ok=True)
     open(os.path.join(ROOT,f),'w').write(html)
-ALT={'/':'/ar/','/team/':'/ar/team/','/golden-jellies/':'/ar/golden-jellies/','/ar/':'/','/ar/team/':'/team/','/ar/golden-jellies/':'/golden-jellies/'}
+ALT={'/jelly-game/':'/ar/jelly-game/','/ar/jelly-game/':'/jelly-game/','/':'/ar/','/team/':'/ar/team/','/golden-jellies/':'/ar/golden-jellies/','/ar/':'/','/ar/team/':'/team/','/ar/golden-jellies/':'/golden-jellies/'}
 for s_ in SV.SERVICES:
     ALT[f'/services/{s_["slug"]}/']=f'/ar/services/{s_["slug"]}/'; ALT[f'/ar/services/{s_["slug"]}/']=f'/services/{s_["slug"]}/'
 for s_ in LG.SLUGS: ALT[f'/{s_}/']=f'/ar/{s_}/'; ALT[f'/ar/{s_}/']=f'/{s_}/'
