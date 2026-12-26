@@ -1,5 +1,15 @@
 [
   {
+    "num": 25,
+    "title": "Golden Jellies #25: Test the everyday paths first",
+    "title_ar": "Golden Jellies #25: ابدأوا باختبار المسارات اليومية",
+    "urn": "urn:li:activity:7542078169546301442",
+    "urn_ar": "urn:li:activity:7542078408390828032",
+    "keywords": "qa software testing release checklist real devices slow connection everyday flows",
+    "keywords_ar": "ضمان الجودة اختبار البرمجيات الإصدار قائمة التحقق الأجهزة الحقيقية الاتصال البطيء",
+    "published": 1
+  },
+  {
     "num": 24,
     "title": "Golden Jellies #24: Measure before you spend",
     "title_ar": "Golden Jellies #24: قيسوا قبل أن تنفقوا",
