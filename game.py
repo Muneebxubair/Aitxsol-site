@@ -10,6 +10,7 @@ TXT = {
    desc='A small game from AiTxSol: guide Elly the jelly, grab a power pill and catch the Sols to see how we help.',
    h1='Jelly Chase', score='Score', lives='Lives', met='Services met',
    how_t='How to play',
+   how_alt='Elly the jellyfish chasing glowing Sols that carry AiTxSol services',
    how=['Guide Elly the jelly with the arrow keys, WASD or a swipe.', 'Eat all the dots and keep away from the Sols, the glowing orbs that carry our services.',
         'Grab a glowing pill, then catch a Sol to see how we help with that service.'],
    start='Start', again='Play again', resume='Resume', paused='Paused', tap='Tap or press any key to resume.',
@@ -26,6 +27,7 @@ TXT = {
    desc='لعبة صغيرة من AiTxSol: وجّه «إيلي» الجيلي، والتقط حبة القوة، ثم أمسك «السولز» لترى كيف نساعدك.',
    h1='مطاردة الجيلي', score='النقاط', lives='المحاولات', met='الخدمات التي تعرفت عليها',
    how_t='طريقة اللعب',
+   how_alt='إيلي قنديل البحر تطارد كرات «السولز» المضيئة التي تحمل خدمات AiTxSol',
    how=['وجّه «إيلي» الجيلي بأسهم لوحة المفاتيح أو WASD أو بالسحب على الشاشة.', 'التهم كل النقاط وابتعد عن «السولز»، الكرات المضيئة التي تحمل خدماتنا.',
         'التقط حبة مضيئة، ثم أمسك «سول» لترى كيف نساعدك في تلك الخدمة.'],
    start='ابدأ', again='العب مجدداً', resume='متابعة', paused='متوقفة مؤقتاً', tap='المس الشاشة أو اضغط أي مفتاح للمتابعة.',
@@ -93,11 +95,14 @@ canvas:focus-visible{box-shadow:0 0 0 2px var(--gold)}
 .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(16,18,22,.86);border-radius:12px;padding:16px;line-height:1.45;z-index:5}
 .ov[hidden]{display:none}
 .ov{overflow:auto}.ov .card{margin:auto}
-.card{max-width:340px;text-align:center}
+.card{max-width:360px;text-align:center}
 .card h2{font-family:"Bricolage Grotesque","Hanken Grotesk",sans-serif;margin:0 0 8px;font-size:1.5rem}
 html[lang=ar] .card h2{font-family:"IBM Plex Sans Arabic",sans-serif}
 .card p,.card li{color:#D5D9DF;font-size:.95rem;margin:6px 0}
 .card .small{font-size:.88rem;margin-top:14px}
+.card .hero{display:block;width:100%;height:auto;aspect-ratio:640/378;border-radius:12px;margin:0 0 12px;border:1px solid rgba(247,121,43,.35)}
+@media (max-width:520px){.card .hero{width:56%;margin:0 auto 8px}}
+@media (max-height:560px){.card .hero{display:none}}
 .card ul{list-style:none;padding:0;margin:8px 0 14px;text-align:start}
 .card ul li{padding-inline-start:18px;position:relative}
 .card ul li::before{content:"";position:absolute;inset-inline-start:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--amber)}
@@ -664,7 +669,7 @@ def _page(lang):
 <main class="stage">
   <div class="board">
     <canvas id="cv" tabindex="0" role="img" aria-label="{t['jt']}"></canvas>
-    <div class="ov" id="ov-start"><div class="card"><h2>{t['how_t']}</h2><ul>{how}</ul><button class="btn" id="btnStart" type="button">{t['start']}</button></div></div>
+    <div class="ov" id="ov-start"><div class="card"><img class="hero" src="/img/jelly-chase-howto.jpg" width="640" height="378" alt="{t['how_alt']}" decoding="async"><h2>{t['how_t']}</h2><ul>{how}</ul><button class="btn" id="btnStart" type="button">{t['start']}</button></div></div>
     <div class="ov" id="ov-end" hidden><div class="card"><h2 id="ovT"></h2><p id="ovP"></p><div class="row"><button class="btn" id="btnSave" type="button">{t['save']}</button><button class="btn ghost" id="btnAgain" type="button">{t['again']}</button></div><p class="small"><a href="{hs}">{t['board']}</a> &middot; <a href="{t['cta_href']}">{t['cta']}</a></p></div></div>
     <div class="ov" id="ov-clear" hidden><div class="card"><h2 id="clT"></h2><p id="clP"></p><button class="btn" id="btnNext" type="button">{t['next']}</button></div></div>
     <div class="ov" id="ov-pause" hidden><div class="card"><h2 id="ovPT"></h2><p>{t['tap']}</p><button class="btn" id="btnResume" type="button">{t['resume']}</button></div></div>

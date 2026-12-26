@@ -48,11 +48,14 @@ canvas:focus-visible{box-shadow:0 0 0 2px var(--gold)}
 .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(16,18,22,.86);border-radius:12px;padding:16px;line-height:1.45;z-index:5}
 .ov[hidden]{display:none}
 .ov{overflow:auto}.ov .card{margin:auto}
-.card{max-width:340px;text-align:center}
+.card{max-width:360px;text-align:center}
 .card h2{font-family:"Bricolage Grotesque","Hanken Grotesk",sans-serif;margin:0 0 8px;font-size:1.5rem}
 html[lang=ar] .card h2{font-family:"IBM Plex Sans Arabic",sans-serif}
 .card p,.card li{color:#D5D9DF;font-size:.95rem;margin:6px 0}
 .card .small{font-size:.88rem;margin-top:14px}
+.card .hero{display:block;width:100%;height:auto;aspect-ratio:640/378;border-radius:12px;margin:0 0 12px;border:1px solid rgba(247,121,43,.35)}
+@media (max-width:520px){.card .hero{width:56%;margin:0 auto 8px}}
+@media (max-height:560px){.card .hero{display:none}}
 .card ul{list-style:none;padding:0;margin:8px 0 14px;text-align:start}
 .card ul li{padding-inline-start:18px;position:relative}
 .card ul li::before{content:"";position:absolute;inset-inline-start:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--amber)}
