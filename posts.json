@@ -1,5 +1,25 @@
 [
   {
+    "num": 27,
+    "title": "Golden Jellies #27: Automate the boring step first",
+    "title_ar": "Golden Jellies #27: ابدؤوا بأتمتة الخطوة المملّة",
+    "urn": "urn:li:activity:7542440538583629824",
+    "urn_ar": "urn:li:activity:7542440725733609472",
+    "keywords": "ai automation repetitive tasks workflow manual data team time",
+    "keywords_ar": "الذكاء الاصطناعي الأتمتة المهام المتكررة سير العمل البيانات الفريق الوقت",
+    "published": 1
+  },
+  {
+    "num": 26,
+    "title": "Golden Jellies #26: Solve it on the first call",
+    "title_ar": "Golden Jellies #26: احلّوها من المكالمة الأولى",
+    "urn": "urn:li:activity:7542440044272369664",
+    "urn_ar": "urn:li:activity:7542440321876566016",
+    "keywords": "call center support first call resolution customers escalation repeat calls",
+    "keywords_ar": "مركز الاتصال الدعم الحل من المكالمة الأولى العملاء التصعيد المكالمات المتكررة",
+    "published": 1
+  },
+  {
     "num": 25,
     "title": "Golden Jellies #25: Test the everyday paths first",
     "title_ar": "Golden Jellies #25: ابدأوا باختبار المسارات اليومية",
