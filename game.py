@@ -127,7 +127,7 @@ html[lang=ar] .card h2{font-family:"IBM Plex Sans Arabic",sans-serif}
 .pop{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,9,11,.78)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .leave{position:absolute;bottom:8px;left:8px;z-index:4;line-height:1.2;font:600 .78rem "Hanken Grotesk",sans-serif;background:rgba(16,18,22,.82);color:#EDEFF1;border:1px solid #50565F;border-radius:999px;padding:6px 12px;cursor:pointer}
-.leave[hidden]{display:none}
+.leave[hidden],.btn[hidden]{display:none}
 body.bub .joy{visibility:hidden}
 .pop[hidden]{display:none}
 .pop .box{position:relative;width:min(460px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--panel);border:1.5px solid var(--amber);border-radius:20px;padding:24px 22px 22px;box-shadow:0 18px 60px rgba(0,0,0,.6)}
