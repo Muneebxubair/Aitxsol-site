@@ -1,5 +1,15 @@
 [
   {
+    "num": 30,
+    "title": "Golden Jellies #30: Rehearse the rollback before release day",
+    "title_ar": "Golden Jellies #30: تدرّبوا على التراجع قبل يوم الإطلاق",
+    "urn": "urn:li:activity:7543527793075101696",
+    "urn_ar": "urn:li:activity:7543528144352309248",
+    "keywords": "devops release rollback plan testing monitoring deployment pipeline checklist",
+    "keywords_ar": "ديف أوبس الإصدار التراجع خطة الاختبار المراقبة النشر قائمة",
+    "published": 1
+  },
+  {
     "num": 29,
     "title": "Golden Jellies #29: Define done before you start",
     "title_ar": "Golden Jellies #29: اتفقوا على معنى «الإنجاز» قبل أن تبدؤوا",
