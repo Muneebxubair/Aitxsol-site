@@ -1,5 +1,15 @@
 [
   {
+    "num": 31,
+    "title": "Golden Jellies #31: Test the unhappy path too",
+    "title_ar": "Golden Jellies #31: اختبروا مسار الخطأ أيضًا",
+    "urn": "urn:li:activity:7543890018684174336",
+    "urn_ar": "urn:li:activity:7543890251883110400",
+    "keywords": "qa software testing unhappy path error handling release checklist edge cases",
+    "keywords_ar": "ضمان الجودة اختبار البرمجيات مسار الخطأ معالجة الأخطاء الإطلاق قائمة فحص",
+    "published": 1
+  },
+  {
     "num": 30,
     "title": "Golden Jellies #30: Rehearse the rollback before release day",
     "title_ar": "Golden Jellies #30: تدرّبوا على التراجع قبل يوم الإطلاق",
